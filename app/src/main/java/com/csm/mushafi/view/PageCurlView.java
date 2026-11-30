@@ -166,11 +166,9 @@ public final class PageCurlView extends View {
         return Math.max(lo, Math.min(hi, v));
     }
 
-    /** يقصّ مضلّعاً بنصف مستوى: يُبقي النقاط التي (P-M)·n بإشارة sign. */
-    private static float[] clipPoly(float[] poly, float mx, float my, float nx, float ny, int sign) {
-        float[] out = new float[poly.length * 2 + 4];
+    /** يقصّ مضلّعاً (xy متتالية) بنصف مستوى ويكتب الناتج في out؛ يعيد عدد النقاط. */
+    private static int clipPoly(float[] poly, int n, float[] out, float mx, float my, float nx, float ny, int sign) {
         int count = 0;
-        int n = poly.length / 2;
         for (int i = 0; i < n; i++) {
             float x1 = poly[2 * i];
             float y1 = poly[2 * i + 1];
@@ -190,14 +188,12 @@ public final class PageCurlView extends View {
                 count++;
             }
         }
-        float[] res = new float[count * 2];
-        System.arraycopy(out, 0, res, 0, count * 2);
-        return res;
+        return count;
     }
 
-    private static Path pathOf(float[] p) {
-        Path path = new Path();
-        for (int i = 0; i < p.length / 2; i++) {
+    private static void fillPath(Path path, float[] p, int n) {
+        path.reset();
+        for (int i = 0; i < n; i++) {
             if (i == 0) {
                 path.moveTo(p[0], p[1]);
             } else {
@@ -205,8 +201,44 @@ public final class PageCurlView extends View {
             }
         }
         path.close();
-        return path;
     }
+
+    /** يضبط تدرّجاً وحدوياً (0→1 على المحور السيني) ليبدأ من (mx,my) ويمتد بالمتجه (vx,vy). */
+    private void aim(LinearGradient g, float mx, float my, float vx, float vy) {
+        values[Matrix.MSCALE_X] = vx;
+        values[Matrix.MSKEW_X] = -vy;
+        values[Matrix.MTRANS_X] = mx;
+        values[Matrix.MSKEW_Y] = vy;
+        values[Matrix.MSCALE_Y] = vx;
+        values[Matrix.MTRANS_Y] = my;
+        values[Matrix.MPERSP_0] = 0f;
+        values[Matrix.MPERSP_1] = 0f;
+        values[Matrix.MPERSP_2] = 1f;
+        gm.setValues(values);
+        g.setLocalMatrix(gm);
+    }
+
+    private static LinearGradient unit(int[] colors, float[] stops) {
+        return new LinearGradient(0f, 0f, 1f, 0f, colors, stops, Shader.TileMode.CLAMP);
+    }
+
+    // كائنات الرسم تُنشأ مرة واحدة (لا تخصيص أثناء الإطار حتى لا يتقطّع التقليب)
+    private final float[] rectBuf = new float[8];
+    private final float[] keptBuf = new float[24];
+    private final float[] cornerBuf = new float[24];
+    private final float[] flapBuf = new float[24];
+    private final float[] pt = new float[2];
+    private final Path keptPath = new Path();
+    private final Path cornerPath = new Path();
+    private final Path flapPath = new Path();
+    private final LinearGradient gUnder = unit(
+            new int[]{Color.argb(110, 0, 0, 0), Color.TRANSPARENT}, null);
+    private final LinearGradient gKept = unit(
+            new int[]{Color.argb(95, 0, 0, 0), Color.TRANSPARENT}, null);
+    private final LinearGradient gFlap = unit(
+            new int[]{Color.argb(150, 0, 0, 0), Color.argb(0, 0, 0, 0),
+                    Color.argb(60, 255, 255, 255), Color.argb(0, 255, 255, 255)},
+            new float[]{0f, 0.45f, 0.62f, 1f});
 
     @Override
     protected void onDraw(Canvas canvas) {
@@ -227,21 +259,30 @@ public final class PageCurlView extends View {
         float ny = dyv / dist;
         float mx = (ax + fx) / 2f;
         float my = (ay + fy) / 2f;
-        float[] rect = {0, 0, w, 0, w, h, 0, h};
-        float[] kept = clipPoly(rect, mx, my, nx, ny, 1);
-        float[] corner = clipPoly(rect, mx, my, nx, ny, -1);
-        if (kept.length < 6) {
+        rectBuf[0] = 0;
+        rectBuf[1] = 0;
+        rectBuf[2] = w;
+        rectBuf[3] = 0;
+        rectBuf[4] = w;
+        rectBuf[5] = h;
+        rectBuf[6] = 0;
+        rectBuf[7] = h;
+        int keptN = clipPoly(rectBuf, 4, keptBuf, mx, my, nx, ny, 1);
+        int cornerN = clipPoly(rectBuf, 4, cornerBuf, mx, my, nx, ny, -1);
+        if (keptN < 3) {
             return;
         }
         float density = getResources().getDisplayMetrics().density;
         float soft = Math.max(26f * density, w * 0.07f);
+        fillPath(keptPath, keptBuf, keptN);
 
         // ظلّ خطّ الطيّ على الصفحة التي تحتها (جهة الزاوية)
-        if (corner.length >= 6) {
+        if (cornerN >= 3) {
+            fillPath(cornerPath, cornerBuf, cornerN);
             canvas.save();
-            canvas.clipPath(pathOf(corner));
-            shade.setShader(new LinearGradient(mx, my, mx - nx * soft * 1.4f, my - ny * soft * 1.4f,
-                    Color.argb(110, 0, 0, 0), Color.TRANSPARENT, Shader.TileMode.CLAMP));
+            canvas.clipPath(cornerPath);
+            aim(gUnder, mx, my, -nx * soft * 1.4f, -ny * soft * 1.4f);
+            shade.setShader(gUnder);
             canvas.drawPaint(shade);
             shade.setShader(null);
             canvas.restore();
@@ -249,16 +290,16 @@ public final class PageCurlView extends View {
 
         // الجزء المثبّت من الصفحة العليا
         canvas.save();
-        canvas.clipPath(pathOf(kept));
+        canvas.clipPath(keptPath);
         canvas.drawBitmap(top, 0, 0, bitmapPaint);
         // ظلّ الجزء المنقلب على الجزء المثبّت قرب الطيّ
-        shade.setShader(new LinearGradient(mx, my, mx + nx * soft * 1.2f, my + ny * soft * 1.2f,
-                Color.argb(95, 0, 0, 0), Color.TRANSPARENT, Shader.TileMode.CLAMP));
+        aim(gKept, mx, my, nx * soft * 1.2f, ny * soft * 1.2f);
+        shade.setShader(gKept);
         canvas.drawPaint(shade);
         shade.setShader(null);
 
         // الجزء المنقلب (ظهر الورقة): انعكاس منطقة الزاوية حول خطّ الطيّ
-        if (corner.length >= 6) {
+        if (cornerN >= 3) {
             float c2 = 2f * (nx * mx + ny * my);
             values[Matrix.MSCALE_X] = 1f - 2f * nx * nx;
             values[Matrix.MSKEW_X] = -2f * nx * ny;
@@ -271,15 +312,14 @@ public final class PageCurlView extends View {
             values[Matrix.MPERSP_2] = 1f;
             mirror.setValues(values);
 
-            // ظلّ ناعم لحافة الجزء المنقلب على الصفحة تحته
-            float[] flapPoly = new float[corner.length];
-            for (int i = 0; i < corner.length / 2; i++) {
-                float[] pt = {corner[2 * i], corner[2 * i + 1]};
+            for (int i = 0; i < cornerN; i++) {
+                pt[0] = cornerBuf[2 * i];
+                pt[1] = cornerBuf[2 * i + 1];
                 mirror.mapPoints(pt);
-                flapPoly[2 * i] = pt[0];
-                flapPoly[2 * i + 1] = pt[1];
+                flapBuf[2 * i] = pt[0];
+                flapBuf[2 * i + 1] = pt[1];
             }
-            Path flapPath = pathOf(flapPoly);
+            fillPath(flapPath, flapBuf, cornerN);
             line.setColor(Color.argb(26, 0, 0, 0));
             for (int k = 3; k >= 1; k--) {
                 line.setStrokeWidth(k * 5f * density);
@@ -288,15 +328,13 @@ public final class PageCurlView extends View {
 
             canvas.save();
             canvas.concat(mirror);
-            canvas.clipPath(pathOf(corner));
+            canvas.clipPath(cornerPath);
             fill.setColor(paper);
             canvas.drawPaint(fill);
             canvas.drawBitmap(top, 0, 0, ghostPaint);
             // انحناء الورقة عند الطيّ: ظلّ عميق عند الخط ثم لمعة ثم رجوع للون الورق
-            shade.setShader(new LinearGradient(mx, my, mx - nx * soft, my - ny * soft,
-                    new int[]{Color.argb(150, 0, 0, 0), Color.argb(0, 0, 0, 0),
-                            Color.argb(60, 255, 255, 255), Color.argb(0, 255, 255, 255)},
-                    new float[]{0f, 0.45f, 0.62f, 1f}, Shader.TileMode.CLAMP));
+            aim(gFlap, mx, my, -nx * soft, -ny * soft);
+            shade.setShader(gFlap);
             canvas.drawPaint(shade);
             shade.setShader(null);
             canvas.restore();
