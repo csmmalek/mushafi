@@ -165,4 +165,10 @@
     <string name="sound_on">صوت</string>
     <string name="sound_off">كتم</string>
     <string name="reader_menu">قائمة التحكم</string>
+    <string name="tab_surah">السور</string>
+    <string name="tab_juz">الأجزاء</string>
+    <string name="tab_hizb">الأحزاب</string>
+    <string name="juz_format">الجزء %s</string>
+    <string name="hizb_format">الحزب %s</string>
+    <string name="index_page_format">صفحة %s</string>
 </resources>

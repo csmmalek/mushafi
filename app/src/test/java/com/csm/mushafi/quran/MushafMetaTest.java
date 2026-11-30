@@ -57,4 +57,26 @@ public class MushafMetaTest {
         }
         MushafMeta.parse("{\"names\":" + names + "],\"pages\":" + pages + "]}");
     }
+
+    @Test
+    public void juzAndHizbIndexIsCompleteAndConsistent() throws Exception {
+        MushafMeta meta = meta();
+        assertTrue(meta.hasJuzIndex());
+        assertEquals(1, meta.firstPageOfJuz(1));
+        assertEquals(1, meta.firstPageOfHizb(1));
+        int previousJuz = 0;
+        for (int j = 1; j <= 30; j++) {
+            int page = meta.firstPageOfJuz(j);
+            assertTrue("juz " + j + " must start after juz " + (j - 1), page > previousJuz);
+            assertEquals(j, meta.juzOfPage(page));
+            previousJuz = page;
+        }
+        for (int h = 1; h <= 60; h++) {
+            int page = meta.firstPageOfHizb(h);
+            assertEquals("hizb " + h + " belongs to juz " + ((h + 1) / 2), (h + 1) / 2, meta.juzOfPage(page));
+        }
+        for (int p = 1; p <= 604; p++) {
+            assertEquals((meta.hizbOfPage(p) + 1) / 2, meta.juzOfPage(p));
+        }
+    }
 }
