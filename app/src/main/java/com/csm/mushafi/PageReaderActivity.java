@@ -79,6 +79,9 @@ import java.util.concurrent.Executors;
  */
 public class PageReaderActivity extends BaseActivity {
 
+    /** يفتح المصحف عند أول آية في صفحة معيّنة (للتنقل بين الأجزاء والأحزاب). */
+    public static final String EXTRA_PAGE = "com.csm.mushafi.PAGE";
+
     private final ExecutorService io = Executors.newSingleThreadExecutor();
     private final Handler main = new Handler(Looper.getMainLooper());
 
@@ -214,10 +217,20 @@ public class PageReaderActivity extends BaseActivity {
                         loadedTexts[s][row.ayah - 1] = row.text;
                     }
                 }
+                int startSurah = surah;
+                int startAyah = ayah;
+                int startPage = getIntent().getIntExtra(EXTRA_PAGE, 0);
+                if (startPage >= 1 && startPage <= MushafMeta.PAGES && !loaded.ayahsOnPage(startPage).isEmpty()) {
+                    int[] first = loaded.ayahsOnPage(startPage).get(0);
+                    startSurah = first[0];
+                    startAyah = first[1];
+                }
+                final int fs = startSurah;
+                final int fa = startAyah;
                 main.post(() -> {
                     muqattaat = loadedMuq;
                     lines = linesFinal;
-                    start(loaded, loadedTexts, surah, ayah);
+                    start(loaded, loadedTexts, fs, fa);
                 });
             } catch (Exception e) {
                 main.post(() -> positionText.setText(R.string.quran_error_generic));

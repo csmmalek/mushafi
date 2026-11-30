@@ -17,10 +17,14 @@ public final class MushafMeta {
     private final String[] names;
     private final int[][] pages;
     private final List<List<int[]>> byPage;
+    private final int[] juzByPage;
+    private final int[] hizbByPage;
 
-    private MushafMeta(String[] names, int[][] pages) {
+    private MushafMeta(String[] names, int[][] pages, int[] juzByPage, int[] hizbByPage) {
         this.names = names;
         this.pages = pages;
+        this.juzByPage = juzByPage;
+        this.hizbByPage = hizbByPage;
         this.byPage = new ArrayList<>(PAGES + 1);
         for (int p = 0; p <= PAGES; p++) {
             byPage.add(new ArrayList<>());
@@ -35,6 +39,8 @@ public final class MushafMeta {
     private static final class Raw {
         String[] names;
         int[][] pages;
+        int[] juz;
+        int[] hizb;
     }
 
     /** يقرأ البيانات ويرفضها إن كانت ناقصة أو غير مرتبة. */
@@ -63,7 +69,56 @@ public final class MushafMeta {
                 throw new IllegalArgumentException("page " + p + " has no ayah");
             }
         }
-        return new MushafMeta(raw.names, raw.pages);
+        return new MushafMeta(raw.names, raw.pages, checkedIndex(raw.juz, 30), checkedIndex(raw.hizb, 60));
+    }
+
+    /** فهرس الصفحات إلى الجزء/الحزب: اختياري، لكن إن وُجد فيجب أن يكون كاملاً ومتصاعداً. */
+    private static int[] checkedIndex(int[] values, int max) {
+        if (values == null) {
+            return null;
+        }
+        if (values.length != PAGES || values[0] != 1 || values[PAGES - 1] != max) {
+            throw new IllegalArgumentException("page index must cover " + PAGES + " pages up to " + max);
+        }
+        for (int i = 1; i < PAGES; i++) {
+            if (values[i] < values[i - 1] || values[i] > values[i - 1] + 1) {
+                throw new IllegalArgumentException("page index jumps at page " + (i + 1));
+            }
+        }
+        return values;
+    }
+
+    public boolean hasJuzIndex() {
+        return juzByPage != null && hizbByPage != null;
+    }
+
+    /** رقم الجزء (1-30) الذي تقع فيه الصفحة. */
+    public int juzOfPage(int page) {
+        return juzByPage[page - 1];
+    }
+
+    /** رقم الحزب (1-60) الذي تقع فيه الصفحة. */
+    public int hizbOfPage(int page) {
+        return hizbByPage[page - 1];
+    }
+
+    /** أول صفحة يبدأ عندها الجزء. */
+    public int firstPageOfJuz(int juz) {
+        return firstPage(juzByPage, juz);
+    }
+
+    /** أول صفحة يبدأ عندها الحزب. */
+    public int firstPageOfHizb(int hizb) {
+        return firstPage(hizbByPage, hizb);
+    }
+
+    private static int firstPage(int[] byPage, int n) {
+        for (int i = 0; i < PAGES; i++) {
+            if (byPage[i] == n) {
+                return i + 1;
+            }
+        }
+        throw new IllegalArgumentException("no page for index " + n);
     }
 
     public String name(int surah) {
