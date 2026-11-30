@@ -158,6 +158,18 @@ public class ScreenshotTest {
             Thread.sleep(800);
             shell("screencap -p /sdcard/shots/index_juz.png");
         }
+        ReviewStore reviews = new ReviewStore(ctx);
+        reviews.rate(2, 255, false);
+        reviews.rate(18, 10, false);
+        reviews.rate(36, 1, true);
+        try (ActivityScenario<ReviewActivity> s = ActivityScenario.launch(new Intent(ctx, ReviewActivity.class))) {
+            Thread.sleep(1500);
+            shell("screencap -p /sdcard/shots/review.png");
+        }
+        try (ActivityScenario<MainActivity> s = ActivityScenario.launch(new Intent(ctx, MainActivity.class))) {
+            Thread.sleep(2000);
+            shell("screencap -p /sdcard/shots/main_review.png");
+        }
         Intent juz2 = new Intent(ctx, PageReaderActivity.class);
         juz2.putExtra(PageReaderActivity.EXTRA_PAGE, 22);
         try (ActivityScenario<PageReaderActivity> s = ActivityScenario.launch(juz2)) {

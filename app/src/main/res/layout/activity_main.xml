@@ -136,6 +136,12 @@
             android:text="@string/btn_settings" />
 
         <Button
+            android:id="@+id/btn_review"
+            style="@style/TileCard"
+            android:drawableTop="@drawable/ic_review"
+            android:text="@string/btn_review" />
+
+        <Button
             android:id="@+id/btn_help"
             style="@style/TileCard"
             android:drawableTop="@drawable/ic_help"

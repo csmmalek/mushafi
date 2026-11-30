@@ -75,6 +75,8 @@ public class MainActivity extends BaseActivity {
                 startActivity(new Intent(this, TasbihActivity.class)));
         findViewById(R.id.btn_adhkar).setOnClickListener(v ->
                 startActivity(new Intent(this, AdhkarActivity.class)));
+        findViewById(R.id.btn_review).setOnClickListener(v ->
+                startActivity(new Intent(this, ReviewActivity.class)));
         findViewById(R.id.btn_help).setOnClickListener(v ->
                 startActivity(new Intent(this, HelpActivity.class)));
         btnSettings.setOnClickListener(v -> startActivity(new Intent(this, SettingsActivity.class)));
@@ -87,6 +89,10 @@ public class MainActivity extends BaseActivity {
     @Override
     protected void onResume() {
         super.onResume();
+        int dueCount = new ReviewStore(this).due().size();
+        ((Button) findViewById(R.id.btn_review)).setText(dueCount > 0
+                ? getString(R.string.btn_review_count, ArabicDigits.format(dueCount))
+                : getString(R.string.btn_review));
         showContinueLabel();
     }
 

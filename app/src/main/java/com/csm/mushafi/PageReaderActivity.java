@@ -1039,8 +1039,10 @@ public class PageReaderActivity extends BaseActivity {
                         (dialog, which) -> {
                             if (which == 0) {
                                 quiz.put(key, Q_RIGHT);
+                                new ReviewStore(this).rate(surah, ayah, true);
                             } else if (which == 1) {
                                 quiz.put(key, Q_WRONG);
+                                new ReviewStore(this).rate(surah, ayah, false);
                             } else {
                                 quiz.remove(key);
                             }
