@@ -46,6 +46,7 @@ public final class PageCurlView extends View {
     private final Paint shade = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Paint line = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Matrix mirror = new Matrix();
+    private final Matrix gm = new Matrix();
     private final float[] values = new float[9];
 
     public PageCurlView(Context context, AttributeSet attrs) {
