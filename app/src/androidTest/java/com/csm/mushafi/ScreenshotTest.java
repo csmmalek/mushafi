@@ -152,6 +152,18 @@ public class ScreenshotTest {
             Thread.sleep(800);
             shell("screencap -p /sdcard/shots/reader_menu.png");
         }
+        try (ActivityScenario<SurahListActivity> s = ActivityScenario.launch(new Intent(ctx, SurahListActivity.class))) {
+            Thread.sleep(1500);
+            s.onActivity(a -> a.findViewById(R.id.tab_juz).performClick());
+            Thread.sleep(800);
+            shell("screencap -p /sdcard/shots/index_juz.png");
+        }
+        Intent juz2 = new Intent(ctx, PageReaderActivity.class);
+        juz2.putExtra(PageReaderActivity.EXTRA_PAGE, 22);
+        try (ActivityScenario<PageReaderActivity> s = ActivityScenario.launch(juz2)) {
+            Thread.sleep(3500);
+            shell("screencap -p /sdcard/shots/juz2_page22.png");
+        }
     }
 
     private static long downTime;
