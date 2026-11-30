@@ -171,4 +171,11 @@
     <string name="juz_format">الجزء %s</string>
     <string name="hizb_format">الحزب %s</string>
     <string name="index_page_format">صفحة %s</string>
+    <string name="btn_review">مراجعة اليوم</string>
+    <string name="btn_review_count">مراجعة اليوم (%s)</string>
+    <string name="review_stats">مستحقة اليوم %1$s · متقنة %2$s · المجموع %3$s</string>
+    <string name="review_none_yet">لا توجد آيات بعد. في وضع الاختبار قيّم نفسك على كل آية (أصبت / أخطأت) فتظهر هنا حين يحين موعد مراجعتها.</string>
+    <string name="review_all_done">أنهيت مراجعة اليوم. ستظهر آيات جديدة هنا حين يحين موعدها.</string>
+    <string name="review_row_title">سورة %1$s، الآية %2$s</string>
+    <string name="review_box">المستوى %s</string>
 </resources>
