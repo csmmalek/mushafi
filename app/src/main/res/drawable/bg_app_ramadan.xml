@@ -20,6 +20,5 @@
     <item>
         <bitmap android:src="@drawable/pattern_geometric" android:tileMode="repeat" />
     </item>
-    <item android:gravity="top|start" android:width="150dp" android:height="150dp" android:top="64dp" android:start="24dp" android:drawable="@drawable/moon_glow" />
     <item android:gravity="bottom|fill_horizontal" android:height="150dp" android:drawable="@drawable/skyline_mosque" />
 </layer-list>
