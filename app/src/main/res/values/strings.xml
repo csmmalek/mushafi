@@ -256,4 +256,7 @@
     <string name="prayer_hours">ساعة</string>
     <string name="prayer_minutes">دقيقة</string>
     <string name="ramadan_greeting">رمضان كريم</string>
+    <string name="prayer_salawat_voice">نطق الصلاة على النبي ﷺ صوتياً</string>
+    <string name="prayer_salawat_voice_test">تجربة الصوت</string>
+    <string name="prayer_voice_note">يعتمد على صوت عربي مثبّت في جهازك (إعدادات النظام ← تحويل النص إلى كلام).</string>
 </resources>

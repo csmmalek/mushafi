@@ -72,6 +72,13 @@ public final class DuaPicker {
         return t.substring(2, end).trim();
     }
 
+    /** أول جملة من نص الصلاة على النبي (قبل أول فاصلة) لتُنطق صوتياً. */
+    public static String shortSalawat(String full) {
+        int cut = full.indexOf('،');
+        String s = cut > 0 ? full.substring(0, cut) : full;
+        return s.trim();
+    }
+
     static String extractSalawat(String json) throws Exception {
         JSONArray cats = new JSONArray(json);
         for (int i = 0; i < cats.length(); i++) {

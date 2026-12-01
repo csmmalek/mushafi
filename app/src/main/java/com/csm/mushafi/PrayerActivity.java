@@ -176,6 +176,27 @@ public class PrayerActivity extends BaseActivity {
         body.addView(section(getString(R.string.prayer_reminders)));
         body.addView(chip(getString(R.string.prayer_salawat) + ": " + every(prefs.salawatMinutes()), v ->
                 pickInterval(true)));
+        SwitchCompat voice = new SwitchCompat(this);
+        voice.setText(R.string.prayer_salawat_voice);
+        voice.setTextColor(primary);
+        voice.setTextSize(15);
+        voice.setChecked(prefs.salawatVoice());
+        voice.setOnCheckedChangeListener((b, on) -> prefs.setSalawatVoice(on));
+        LinearLayout.LayoutParams vlp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        vlp.topMargin = dp(10);
+        voice.setLayoutParams(vlp);
+        body.addView(voice);
+        body.addView(chip(getString(R.string.prayer_salawat_voice_test), v -> {
+            String full = com.csm.mushafi.prayer.DuaPicker.salawatText(this);
+            if (full != null) {
+                try {
+                    startForegroundService(new Intent(this, com.csm.mushafi.prayer.SalawatVoiceService.class)
+                            .putExtra("text", com.csm.mushafi.prayer.DuaPicker.shortSalawat(full)));
+                } catch (RuntimeException ignored) {
+                }
+            }
+        }));
+        body.addView(text(getString(R.string.prayer_voice_note), 12, muted, false));
         body.addView(chip(getString(R.string.prayer_dua_float) + ": " + every(prefs.duaMinutes()), v ->
                 pickInterval(false)));
         if (!Settings.canDrawOverlays(this)) {
