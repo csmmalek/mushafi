@@ -5,6 +5,34 @@
         <item name="colorPrimaryDark">@color/emerald_rich</item>
         <item name="colorAccent">?attr/accent</item>
         <item name="android:layoutDirection">rtl</item>
+        <item name="android:windowAnimationStyle">@style/Mushafi.WindowAnim</item>
+        <item name="switchStyle">@style/Mushafi.Switch</item>
+        <item name="alertDialogTheme">@style/Mushafi.Dialog</item>
+    </style>
+    <style name="Mushafi.WindowAnim" parent="@android:style/Animation.Activity">
+        <item name="android:activityOpenEnterAnimation">@anim/screen_in</item>
+        <item name="android:activityOpenExitAnimation">@anim/screen_out_hold</item>
+        <item name="android:activityCloseEnterAnimation">@anim/screen_back_in</item>
+        <item name="android:activityCloseExitAnimation">@anim/screen_out</item>
+    </style>
+    <style name="Mushafi.DialogAnim" parent="@android:style/Animation.Dialog">
+        <item name="android:windowEnterAnimation">@anim/dialog_in</item>
+        <item name="android:windowExitAnimation">@anim/dialog_out</item>
+    </style>
+    <style name="Mushafi.Switch" parent="Widget.AppCompat.CompoundButton.Switch">
+        <item name="android:thumb">@drawable/switch_thumb</item>
+        <item name="track">@drawable/switch_track</item>
+        <item name="showText">false</item>
+        <item name="switchMinWidth">52dp</item>
+    </style>
+    <style name="Mushafi.Dialog" parent="Theme.AppCompat.Dialog.Alert">
+        <item name="android:windowBackground">@drawable/bg_dialog</item>
+        <item name="android:textColorPrimary">?attr/textPrimary</item>
+        <item name="android:textColorSecondary">?attr/textMuted</item>
+        <item name="colorAccent">?attr/accent</item>
+        <item name="buttonBarButtonStyle">@style/Widget.AppCompat.Button.ButtonBar.AlertDialog</item>
+        <item name="android:windowAnimationStyle">@style/Mushafi.DialogAnim</item>
+        <item name="android:layoutDirection">rtl</item>
     </style>
     <style name="Theme.Mushafi.Emerald" parent="Theme.Mushafi">
         <item name="appBackground">@drawable/bg_app_emerald</item>

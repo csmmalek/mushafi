@@ -68,6 +68,15 @@
             android:text="@string/tab_hizb" />
     </LinearLayout>
 
+    <View
+        android:id="@+id/tab_indicator"
+        android:layout_width="64dp"
+        android:layout_height="3dp"
+        android:layout_marginStart="12dp"
+        android:layout_marginBottom="6dp"
+        android:background="@drawable/bg_tab_indicator"
+        android:importantForAccessibility="no" />
+
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/surah_list"
         android:layout_width="match_parent"

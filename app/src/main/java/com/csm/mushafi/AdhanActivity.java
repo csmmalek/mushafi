@@ -10,6 +10,7 @@ import android.widget.Button;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
+import com.csm.mushafi.view.Motion;
 import com.csm.mushafi.prayer.AdhanCatalogue;
 import com.csm.mushafi.prayer.AdhanDownloader;
 import com.csm.mushafi.prayer.PrayerPrefs;
@@ -143,6 +144,7 @@ public class AdhanActivity extends BaseActivity implements AdhanDownloader.Liste
             card.addView(actions);
             body.addView(card);
         }
+        Motion.attachPress(body);
     }
 
     private void togglePreview(AdhanCatalogue.Entry e) {

@@ -18,10 +18,11 @@ import android.view.ViewGroup;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.LinearLayout;
-import android.widget.Switch;
+import androidx.appcompat.widget.SwitchCompat;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import com.csm.mushafi.view.Motion;
 import com.csm.mushafi.prayer.AdhanCatalogue;
 import com.csm.mushafi.prayer.Notifier;
 import com.csm.mushafi.prayer.PrayerPrefs;
@@ -195,6 +196,7 @@ public class PrayerActivity extends BaseActivity {
         if (!Notifier.canPost(this)) {
             body.addView(text(getString(R.string.prayer_notif_denied), 13, muted, false));
         }
+        Motion.attachPress(body);
     }
 
     private View prayerRow(int i, long time, int primary, int muted) {
@@ -212,7 +214,7 @@ public class PrayerActivity extends BaseActivity {
         tm.setTextSize(18);
         tm.setTextColor(primary);
         tm.setPadding(dp(12), 0, dp(12), 0);
-        Switch sw = new Switch(this);
+        SwitchCompat sw = new SwitchCompat(this);
         sw.setChecked(prefs.alertOn(i));
         sw.setContentDescription(getString(R.string.prayer_alerts) + " " + Notifier.prayerName(this, i));
         sw.setOnCheckedChangeListener((b, on) -> {
