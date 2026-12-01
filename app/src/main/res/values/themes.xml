@@ -51,6 +51,23 @@
         <item name="android:windowLightStatusBar">false</item>
         <item name="android:windowLightNavigationBar">false</item>
     </style>
+    <style name="Theme.Mushafi.Ramadan" parent="Theme.Mushafi">
+        <item name="appBackground">@drawable/bg_app_ramadan</item>
+        <item name="android:windowBackground">@drawable/bg_app_ramadan</item>
+        <item name="glassTop">#38FFE7A8</item>
+        <item name="glassBottom">#12F5C65A</item>
+        <item name="glassStroke">#B3F5C65A</item>
+        <item name="glassGloss">#26FFFFFF</item>
+        <item name="textPrimary">#FFF6E0</item>
+        <item name="textMuted">#CFC4A6</item>
+        <item name="accent">#F5C65A</item>
+        <item name="accentSoft">#FFE9A8</item>
+        <item name="onAccent">#1B1445</item>
+        <item name="android:statusBarColor">#0E0F34</item>
+        <item name="android:navigationBarColor">#070A22</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+    </style>
     <style name="Theme.Mushafi.Night" parent="Theme.Mushafi">
         <item name="appBackground">@drawable/bg_app_night</item>
         <item name="android:windowBackground">@drawable/bg_app_night</item>

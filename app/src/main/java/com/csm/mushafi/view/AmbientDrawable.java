@@ -24,6 +24,31 @@ public final class AmbientDrawable extends Drawable {
     private ValueAnimator anim;
     private float t;
 
+    private float[] starX;
+    private float[] starY;
+    private float[] starR;
+    private int[] starK;
+    private int starColor;
+    private final Paint starPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+
+    /** نجوم تتلألأ ببطء (حلقة متكاملة مع دورة الحركة). */
+    public AmbientDrawable withStars(int color, float density) {
+        java.util.Random r = new java.util.Random(7);
+        int n = 34;
+        starX = new float[n];
+        starY = new float[n];
+        starR = new float[n];
+        starK = new int[n];
+        for (int i = 0; i < n; i++) {
+            starX[i] = r.nextFloat();
+            starY[i] = r.nextFloat() * 0.85f;
+            starR[i] = (0.6f + r.nextFloat() * 1.4f) * density;
+            starK[i] = 2 + r.nextInt(5);
+        }
+        starColor = color;
+        return this;
+    }
+
     public AmbientDrawable(Drawable base, int colorA, int colorB) {
         this.base = base;
         this.colorA = colorA;
@@ -69,6 +94,15 @@ public final class AmbientDrawable extends Drawable {
         }
         float r = Math.max(w, h) * 0.55f;
         glow(c, unitA, w * (0.80f + 0.12f * (float) Math.sin(t)), h * (0.12f + 0.06f * (float) Math.cos(t)), r);
+        if (starX != null) {
+            starPaint.setColor(starColor);
+            int a0 = android.graphics.Color.alpha(starColor);
+            for (int i = 0; i < starX.length; i++) {
+                float tw = 0.5f + 0.5f * (float) Math.sin(t * starK[i] + i);
+                starPaint.setAlpha((int) (a0 * (0.25f + 0.75f * tw)));
+                c.drawCircle(starX[i] * w, starY[i] * h, starR[i] * (0.8f + 0.4f * tw), starPaint);
+            }
+        }
         glow(c, unitB, w * (0.15f + 0.10f * (float) Math.cos(t * 1.0f)), h * (0.90f - 0.06f * (float) Math.sin(t)), r * 1.1f);
     }
 

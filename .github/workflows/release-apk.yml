@@ -53,8 +53,16 @@ jobs:
           KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
         run: |
+          USE_KEY=0
           if [[ -n "$KEYSTORE_BASE64" ]]; then
-            echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/mushafi.jks"
+            if printf '%s' "$KEYSTORE_BASE64" | tr -d '[:space:]' | base64 -d > "$RUNNER_TEMP/mushafi.jks" 2>/dev/null \
+               && keytool -list -keystore "$RUNNER_TEMP/mushafi.jks" -storepass "$KEYSTORE_PASSWORD" >/dev/null 2>&1; then
+              USE_KEY=1
+            else
+              echo "::warning::KEYSTORE_BASE64 is not a valid base64 keystore or the password is wrong; building a debug-signed APK instead."
+            fi
+          fi
+          if [[ "$USE_KEY" == "1" ]]; then
             export MUSHAFI_KEYSTORE="$RUNNER_TEMP/mushafi.jks"
             export MUSHAFI_KEYSTORE_PASSWORD="$KEYSTORE_PASSWORD"
             export MUSHAFI_KEY_ALIAS="$KEY_ALIAS"

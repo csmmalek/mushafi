@@ -47,6 +47,10 @@ public abstract class BaseActivity extends AppCompatActivity {
                 ambient = new AmbientDrawable(base,
                         ColorUtils.setAlphaComponent(themeColor(R.attr.accent), 0x30),
                         ColorUtils.setAlphaComponent(themeColor(R.attr.textMuted), 0x26));
+                if (appliedAppTheme == AppThemes.RAMADAN) {
+                    ambient.withStars(ColorUtils.setAlphaComponent(themeColor(R.attr.accentSoft), 0xE0),
+                            getResources().getDisplayMetrics().density);
+                }
                 getWindow().setBackgroundDrawable(ambient);
                 root.setBackground(null);
             }

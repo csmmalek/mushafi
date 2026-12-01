@@ -87,6 +87,13 @@
                 android:buttonTint="?attr/accent"
                 android:text="@string/app_theme_pearl"
                 android:textColor="?attr/textPrimary" />
+            <RadioButton
+                android:id="@+id/app_theme_5"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:buttonTint="?attr/accent"
+                android:text="@string/app_theme_ramadan"
+                android:textColor="?attr/textPrimary" />
         </RadioGroup>
 
         <TextView

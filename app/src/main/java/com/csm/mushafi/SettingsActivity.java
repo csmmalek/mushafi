@@ -101,7 +101,7 @@ public class SettingsActivity extends BaseActivity {
 
     private void bindReadingSettings() {
         ReadingPrefs reading = new ReadingPrefs(this);
-        int[] appIds = {R.id.app_theme_0, R.id.app_theme_1, R.id.app_theme_2, R.id.app_theme_3, R.id.app_theme_4};
+        int[] appIds = {R.id.app_theme_0, R.id.app_theme_1, R.id.app_theme_2, R.id.app_theme_3, R.id.app_theme_4, R.id.app_theme_5};
         RadioGroup appGroup = findViewById(R.id.settings_app_theme);
         appGroup.check(appIds[reading.appTheme()]);
         appGroup.setOnCheckedChangeListener((g, checkedId) -> {
