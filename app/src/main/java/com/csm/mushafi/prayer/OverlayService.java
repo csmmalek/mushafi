@@ -68,7 +68,7 @@ public class OverlayService extends Service {
         bubble.setGravity(Gravity.CENTER_VERTICAL);
         bubble.setLayoutDirection(View.LAYOUT_DIRECTION_RTL);
         GradientDrawable bg = new GradientDrawable();
-        bg.setColor(0xF01B1445);
+        bg.setColor(0xF00B1F4B);
         bg.setCornerRadius(32 * d);
         bg.setStroke((int) (1.2f * d), 0xFFF5C65A);
         bubble.setBackground(bg);
@@ -82,7 +82,7 @@ public class OverlayService extends Service {
 
         TextView tv = new TextView(this);
         tv.setText(text);
-        tv.setTextColor(0xFFFFF6E0);
+        tv.setTextColor(0xFFFFFFFF);
         tv.setTextSize(16);
         tv.setLineSpacing(0, 1.25f);
         tv.setGravity(Gravity.CENTER_VERTICAL | Gravity.START);
