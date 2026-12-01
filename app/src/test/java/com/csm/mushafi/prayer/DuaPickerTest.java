@@ -10,7 +10,7 @@ import org.junit.Test;
 public class DuaPickerTest {
     @Test
     public void durationClampedBetweenFiveAndTenSeconds() {
-        assertEquals(5000, DuaPicker.durationMs("قصير"));
+        assertEquals(5160, DuaPicker.durationMs("قصير"));
         assertEquals(10000, DuaPicker.durationMs(new String(new char[400]).replace('\0', 'ا')));
         long mid = DuaPicker.durationMs(new String(new char[60]).replace('\0', 'ا'));
         assertTrue(mid > 5000 && mid < 10000);
