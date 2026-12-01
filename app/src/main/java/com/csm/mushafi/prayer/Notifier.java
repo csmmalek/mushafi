@@ -32,6 +32,7 @@ public final class Notifier {
     public static final int ID_OVERLAY = 4104;
     public static final int ID_DUA = 4105;
     public static final int ID_SALAWAT_VOICE = 4106;
+    public static final int ID_WIRD = 4107;
 
     private Notifier() {
     }
@@ -93,6 +94,10 @@ public final class Notifier {
     }
 
     public static void notifyText(Context c, int id, String title, String text) {
+        notifyOpening(c, id, title, text, null);
+    }
+
+    public static void notifyOpening(Context c, int id, String title, String text, Intent target) {
         if (!canPost(c)) {
             return;
         }
@@ -103,7 +108,8 @@ public final class Notifier {
                 .setContentText(text)
                 .setStyle(new NotificationCompat.BigTextStyle().bigText(text))
                 .setAutoCancel(true)
-                .setContentIntent(open(c))
+                .setContentIntent(target == null ? open(c)
+                        : PendingIntent.getActivity(c, id, target, PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT))
                 .build();
         NotificationManagerCompat.from(c).notify(id, n);
     }

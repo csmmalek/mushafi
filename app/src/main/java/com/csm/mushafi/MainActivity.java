@@ -77,6 +77,10 @@ public class MainActivity extends BaseActivity {
                 startActivity(new Intent(this, AdhkarActivity.class)));
         findViewById(R.id.btn_review).setOnClickListener(v ->
                 startActivity(new Intent(this, ReviewActivity.class)));
+        findViewById(R.id.btn_qibla).setOnClickListener(v ->
+                startActivity(new Intent(this, QiblaActivity.class)));
+        findViewById(R.id.btn_calendar).setOnClickListener(v ->
+                startActivity(new Intent(this, WirdActivity.class)));
         findViewById(R.id.btn_prayer).setOnClickListener(v ->
                 startActivity(new Intent(this, PrayerActivity.class)));
         findViewById(R.id.btn_help).setOnClickListener(v ->

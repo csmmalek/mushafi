@@ -26,6 +26,13 @@ public class PrayerReceiver extends BroadcastReceiver {
             case PrayerScheduler.ACTION_DUA:
                 onDua(context);
                 break;
+            case PrayerScheduler.ACTION_WIRD:
+                onWird(context);
+                break;
+            case PrayerScheduler.ACTION_WIDGET:
+                PrayerScheduler.scheduleWidget(context);
+                com.csm.mushafi.widget.PrayerWidgetProvider.refresh(context);
+                break;
             default:
                 PrayerScheduler.rescheduleAll(context);
                 break;
@@ -89,5 +96,27 @@ public class PrayerReceiver extends BroadcastReceiver {
             }
         }
         Notifier.notifyText(c, Notifier.ID_DUA, c.getString(R.string.notif_dua_title), text);
+    }
+
+    private void onWird(Context c) {
+        PrayerScheduler.scheduleWird(c);
+        com.csm.mushafi.plan.PlanPrefs plan = new com.csm.mushafi.plan.PlanPrefs(c);
+        if (!plan.active()) {
+            return;
+        }
+        int day = plan.dayIndex(java.time.LocalDate.now());
+        if (day < 1 || day > plan.days() || plan.isDone(day)) {
+            return;
+        }
+        int[] pages = com.csm.mushafi.PrayerPlanHelper.pagesFor(c, plan.days(), day);
+        if (pages == null) {
+            return;
+        }
+        String text = c.getString(R.string.wird_notif_text, com.csm.mushafi.quran.ArabicDigits.format(day),
+                com.csm.mushafi.quran.ArabicDigits.format(pages[0]), com.csm.mushafi.quran.ArabicDigits.format(pages[1]));
+        Intent open = new Intent(c, com.csm.mushafi.PageReaderActivity.class)
+                .putExtra(com.csm.mushafi.PageReaderActivity.EXTRA_PAGE, pages[0])
+                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+        Notifier.notifyOpening(c, Notifier.ID_WIRD, c.getString(R.string.wird_notif_title), text, open);
     }
 }

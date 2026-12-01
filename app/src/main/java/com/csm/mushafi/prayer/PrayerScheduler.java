@@ -14,10 +14,14 @@ public final class PrayerScheduler {
     public static final String ACTION_PRAYER = "com.csm.mushafi.PRAYER";
     public static final String ACTION_SALAWAT = "com.csm.mushafi.SALAWAT";
     public static final String ACTION_DUA = "com.csm.mushafi.DUA";
+    public static final String ACTION_WIRD = "com.csm.mushafi.WIRD";
+    public static final String ACTION_WIDGET = "com.csm.mushafi.WIDGET";
 
     private static final int RC_PRAYER = 21;
     private static final int RC_SALAWAT = 22;
     private static final int RC_DUA = 23;
+    private static final int RC_WIRD = 24;
+    private static final int RC_WIDGET = 25;
 
     /** لا تذكيرات (صلاة على النبي/أدعية عائمة) بين هذه الساعات المحلية. */
     public static final int QUIET_FROM_HOUR = 23;
@@ -30,6 +34,38 @@ public final class PrayerScheduler {
         schedulePrayer(c);
         scheduleReminder(c, ACTION_SALAWAT, RC_SALAWAT, new PrayerPrefs(c).salawatMinutes());
         scheduleReminder(c, ACTION_DUA, RC_DUA, new PrayerPrefs(c).duaMinutes());
+        scheduleWird(c);
+        scheduleWidget(c);
+        com.csm.mushafi.widget.PrayerWidgetProvider.refresh(c);
+    }
+
+    /** تذكير الورد اليومي في الوقت المحدد من الخطة. */
+    public static void scheduleWird(Context c) {
+        com.csm.mushafi.plan.PlanPrefs plan = new com.csm.mushafi.plan.PlanPrefs(c);
+        int m = plan.reminderMinutes();
+        if (!plan.active() || m < 0) {
+            cancel(c, ACTION_WIRD, RC_WIRD);
+            return;
+        }
+        Calendar cal = Calendar.getInstance();
+        cal.set(Calendar.HOUR_OF_DAY, m / 60);
+        cal.set(Calendar.MINUTE, m % 60);
+        cal.set(Calendar.SECOND, 0);
+        cal.set(Calendar.MILLISECOND, 0);
+        if (cal.getTimeInMillis() <= System.currentTimeMillis() + 1000) {
+            cal.add(Calendar.DAY_OF_MONTH, 1);
+        }
+        set(c, intent(c, ACTION_WIRD), RC_WIRD, cal.getTimeInMillis(), false);
+    }
+
+    /** يحدّث الويدجت عند دخول وقت الصلاة التالية (أياً كانت). */
+    public static void scheduleWidget(Context c) {
+        long[] n = next(new PrayerPrefs(c), System.currentTimeMillis(), false);
+        if (n == null) {
+            cancel(c, ACTION_WIDGET, RC_WIDGET);
+            return;
+        }
+        set(c, intent(c, ACTION_WIDGET), RC_WIDGET, n[1] + 2000, false);
     }
 
     /** الصلاة التالية: {الفهرس، الوقت}، أو null بلا موقع. onlyAlerts يقتصر على المفعّلة. */

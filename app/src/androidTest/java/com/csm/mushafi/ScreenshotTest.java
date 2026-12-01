@@ -178,6 +178,17 @@ public class ScreenshotTest {
             Thread.sleep(1500);
             shell("screencap -p /sdcard/shots/prayer.png");
         }
+        new com.csm.mushafi.plan.PlanPrefs(ctx).begin(java.time.LocalDate.now(), 30);
+        try (ActivityScenario<com.csm.mushafi.QiblaActivity> s = ActivityScenario.launch(
+                new Intent(ctx, com.csm.mushafi.QiblaActivity.class))) {
+            Thread.sleep(1200);
+            shell("screencap -p /sdcard/shots/qibla.png");
+        }
+        try (ActivityScenario<com.csm.mushafi.WirdActivity> s = ActivityScenario.launch(
+                new Intent(ctx, com.csm.mushafi.WirdActivity.class))) {
+            Thread.sleep(1200);
+            shell("screencap -p /sdcard/shots/wird.png");
+        }
         try (ActivityScenario<com.csm.mushafi.AdhanActivity> s = ActivityScenario.launch(
                 new Intent(ctx, com.csm.mushafi.AdhanActivity.class))) {
             Thread.sleep(1500);

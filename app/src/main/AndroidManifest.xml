@@ -87,6 +87,22 @@
             android:name=".PrayerActivity"
             android:exported="false" />
         <activity
+            android:name=".QiblaActivity"
+            android:exported="false" />
+        <activity
+            android:name=".WirdActivity"
+            android:exported="false" />
+        <receiver
+            android:name=".widget.PrayerWidgetProvider"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_prayer_info" />
+        </receiver>
+        <activity
             android:name=".AdhanActivity"
             android:exported="false" />
         <receiver

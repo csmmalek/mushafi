@@ -177,6 +177,18 @@
             android:text="@string/btn_review" />
 
         <Button
+            android:id="@+id/btn_qibla"
+            style="@style/TileCard"
+            android:drawableTop="@drawable/ic_qibla"
+            android:text="@string/btn_qibla" />
+
+        <Button
+            android:id="@+id/btn_calendar"
+            style="@style/TileCard"
+            android:drawableTop="@drawable/ic_calendar"
+            android:text="@string/btn_calendar" />
+
+        <Button
             android:id="@+id/btn_prayer"
             style="@style/TileCard"
             android:drawableTop="@drawable/ic_prayer"
