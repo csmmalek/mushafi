@@ -42,8 +42,8 @@ public final class PrayerScheduler {
         cal.setTimeInMillis(now);
         long[] best = null;
         for (int add = 0; add <= 1; add++) {
-            long[] t = PrayerTimes.compute(cal.get(Calendar.YEAR), cal.get(Calendar.MONTH) + 1,
-                    cal.get(Calendar.DAY_OF_MONTH), p.lat(), p.lon(), tz, p.method(), p.asrFactor());
+            long[] t = timesFor(p, cal.get(Calendar.YEAR), cal.get(Calendar.MONTH) + 1,
+                    cal.get(Calendar.DAY_OF_MONTH));
             if (t != null) {
                 for (int i = 0; i < PrayerTimes.COUNT; i++) {
                     if (t[i] > now + 1000 && (!onlyAlerts || p.alertOn(i)) && (best == null || t[i] < best[1])) {
@@ -54,6 +54,23 @@ public final class PrayerScheduler {
             cal.add(Calendar.DAY_OF_MONTH, 1);
         }
         return best;
+    }
+
+    /** أوقات اليوم مع التعديلات اليدوية. */
+    public static long[] timesFor(PrayerPrefs p, int y, int m, int d) {
+        long[] t = PrayerTimes.compute(y, m, d, p.lat(), p.lon(), TimeZone.getDefault(), p.method(), p.asrFactor());
+        return applyOffsets(t, p.offsets());
+    }
+
+    public static long[] applyOffsets(long[] t, int[] offsetMinutes) {
+        if (t == null) {
+            return null;
+        }
+        long[] r = new long[t.length];
+        for (int i = 0; i < t.length; i++) {
+            r[i] = t[i] + (i < offsetMinutes.length ? offsetMinutes[i] : 0) * 60_000L;
+        }
+        return r;
     }
 
     public static void schedulePrayer(Context c) {

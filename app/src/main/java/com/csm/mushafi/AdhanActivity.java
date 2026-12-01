@@ -27,6 +27,8 @@ public class AdhanActivity extends BaseActivity implements AdhanDownloader.Liste
     private MediaPlayer preview;
     private String previewId;
     private final Map<String, String> status = new HashMap<>();
+    private final Map<String, TextView> subs = new HashMap<>();
+    private String filter = "";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -35,6 +37,21 @@ public class AdhanActivity extends BaseActivity implements AdhanDownloader.Liste
         prefs = new PrayerPrefs(this);
         body = findViewById(R.id.adhan_body);
         findViewById(R.id.btn_back).setOnClickListener(v -> finish());
+        ((android.widget.EditText) findViewById(R.id.adhan_search)).addTextChangedListener(new android.text.TextWatcher() {
+            @Override
+            public void beforeTextChanged(CharSequence c, int a, int b, int d) {
+            }
+
+            @Override
+            public void onTextChanged(CharSequence c, int a, int b, int d) {
+                filter = c.toString().trim();
+                render();
+            }
+
+            @Override
+            public void afterTextChanged(android.text.Editable e) {
+            }
+        });
     }
 
     @Override
@@ -71,6 +88,7 @@ public class AdhanActivity extends BaseActivity implements AdhanDownloader.Liste
 
     private void render() {
         body.removeAllViews();
+        subs.clear();
         List<AdhanCatalogue.Entry> all = AdhanCatalogue.load(this);
         int primary = attr(R.attr.textPrimary);
         int muted = attr(R.attr.textMuted);
@@ -80,6 +98,9 @@ public class AdhanActivity extends BaseActivity implements AdhanDownloader.Liste
         note.setTextColor(muted);
         body.addView(note);
         for (AdhanCatalogue.Entry e : all) {
+            if (!filter.isEmpty() && !e.name.contains(filter)) {
+                continue;
+            }
             boolean have = AdhanCatalogue.isDownloaded(this, e);
             LinearLayout card = new LinearLayout(this);
             card.setOrientation(LinearLayout.VERTICAL);
@@ -105,6 +126,7 @@ public class AdhanActivity extends BaseActivity implements AdhanDownloader.Liste
             sub.setText(st != null ? st : (sel + selF + getString(R.string.adhan_size_format,
                     ArabicDigits.format(Math.max(1, Math.round(e.bytes / 1048576f * 10) / 10)))));
             card.addView(sub);
+            subs.put(e.id, sub);
 
             LinearLayout actions = new LinearLayout(this);
             actions.setOrientation(LinearLayout.HORIZONTAL);
@@ -185,9 +207,11 @@ public class AdhanActivity extends BaseActivity implements AdhanDownloader.Liste
 
     @Override
     public void onProgress(String id, int percent) {
-        status.put(id, getString(R.string.adhan_downloading_format, ArabicDigits.format(percent)));
-        if (!isFinishing() && !isDestroyed()) {
-            render();
+        String t = getString(R.string.adhan_downloading_format, ArabicDigits.format(percent));
+        status.put(id, t);
+        TextView tv = subs.get(id);
+        if (tv != null) {
+            tv.setText(t);
         }
     }
 

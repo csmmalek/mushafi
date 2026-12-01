@@ -29,6 +29,22 @@
             android:layout_height="1dp" />
     </LinearLayout>
 
+    <EditText
+        android:id="@+id/adhan_search"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:layout_marginStart="16dp"
+        android:layout_marginEnd="16dp"
+        android:background="@drawable/bg_row"
+        android:hint="@string/adhan_search_hint"
+        android:imeOptions="actionSearch"
+        android:inputType="text"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        android:textColor="?attr/textPrimary"
+        android:textColorHint="?attr/textMuted"
+        android:textSize="16sp" />
+
     <ScrollView
         android:layout_width="match_parent"
         android:layout_height="0dp"

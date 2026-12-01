@@ -259,4 +259,15 @@
     <string name="prayer_salawat_voice">نطق الصلاة على النبي ﷺ صوتياً</string>
     <string name="prayer_salawat_voice_test">تجربة الصوت</string>
     <string name="prayer_voice_note">يعتمد على صوت عربي مثبّت في جهازك (إعدادات النظام ← تحويل النص إلى كلام).</string>
+    <string name="prayer_pick_city">اختيار المدينة</string>
+    <string name="prayer_pick_country">اختر الدولة</string>
+    <string name="prayer_city_format">المدينة: %1$s (تغيير)</string>
+    <string name="prayer_gps_note">الموقع الحالي من الجهاز</string>
+    <string name="prayer_tap_to_adjust">اضغط على وقت أي صلاة لتعديله يدوياً بالدقائق.</string>
+    <string name="prayer_adjust_title">تعديل وقت %1$s</string>
+    <string name="prayer_adjust_reset">إعادة الضبط</string>
+    <string name="prayer_voice_pick">اختيار ملف صوتي للصلاة على النبي</string>
+    <string name="prayer_voice_remove">حذف الملف الصوتي المختار</string>
+    <string name="prayer_voice_failed">تعذّر استخدام الملف (الحد الأقصى 8 م.ب).</string>
+    <string name="adhan_search_hint">ابحث باسم المؤذن</string>
 </resources>

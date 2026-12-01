@@ -104,4 +104,30 @@ public final class PrayerPrefs {
     public void setSalawatVoice(boolean on) {
         p.edit().putBoolean("salawat_voice", on).apply();
     }
+
+    /** اسم المدينة المختارة (فارغ إن كان الموقع من GPS). */
+    public String city() {
+        return p.getString("city", "");
+    }
+
+    public void setCity(String name) {
+        p.edit().putString("city", name).apply();
+    }
+
+    /** تعديل يدوي لوقت الصلاة بالدقائق (سالب = أبكر)، بين -60 و+60. */
+    public int offset(int prayer) {
+        return p.getInt("offset_" + prayer, 0);
+    }
+
+    public void setOffset(int prayer, int minutes) {
+        p.edit().putInt("offset_" + prayer, Math.max(-60, Math.min(60, minutes))).apply();
+    }
+
+    public int[] offsets() {
+        int[] o = new int[PrayerTimes.COUNT];
+        for (int i = 0; i < o.length; i++) {
+            o[i] = offset(i);
+        }
+        return o;
+    }
 }

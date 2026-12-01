@@ -1,119 +1,1831 @@
 {
- "source": "https://github.com/abodehq/Athan-MP3",
- "commit": "cf1a9dd4f1e5e10009439099c5af74479ad332c0",
- "note": "No license is stated in the source repository; names come from file names.",
+ "source": "https://github.com/Kiwifu/adhan-mp3",
+ "commit": "b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b",
+ "note": "The source repository describes the files as free for Islamic apps, prayer-time software and personal use, but states no formal licence. Arabic names come from the file names.",
  "items": [
   {
-   "id": "a01",
-   "name": "Abed Albase6",
+   "id": "k001",
+   "name": "آدم أبو سخرة",
    "fajr": false,
-   "bytes": 403584,
-   "sha256": "73bffee51e6f2d24acd52dd5eb9a1e74d3b3cd3ef6bee2db3f9aec62e6da2fef",
-   "url": "https://raw.githubusercontent.com/abodehq/Athan-MP3/cf1a9dd4f1e5e10009439099c5af74479ad332c0/Sounds/Athan%20Abed%20Albase6.mp3"
+   "bytes": 1736363,
+   "sha256": "2bf711a8c2cfafe806968409da9b2f11e76ca98ba806ddfc513ce67d226a9bbe",
+   "url": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/Adam_Abu_Sakhra_%28%D8%A2%D8%AF%D9%85_%D8%A3%D8%A8%D9%88_%D8%B3%D8%AE%D8%B1%D8%A9%29.mp3"
   },
   {
-   "id": "a02",
-   "name": "Ahmad Nuyne3",
+   "id": "k002",
+   "name": "أبو العينين شعيشع - القاهرة",
    "fajr": false,
-   "bytes": 422016,
-   "sha256": "7deb1fff70cee6a848acc2aaf342a5353aec6828e5e57c63f595be8ea5c6c36c",
-   "url": "https://raw.githubusercontent.com/abodehq/Athan-MP3/cf1a9dd4f1e5e10009439099c5af74479ad332c0/Sounds/Athan%20Ahmad%20Nuyne3.mp3"
+   "bytes": 477002,
+   "sha256": "402e1694043248b0b68a3cfc8b16d32b9cd3f4ae90b50003b324b0ebf3b38e15",
+   "url": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/Abul_Ainain_Shuaisha_-_Cairo_%28%D8%A3%D8%A8%D9%88_%D8%A7%D9%84%D8%B9%D9%8A%D9%86%D9%8A%D9%86_%D8%B4%D8%B9%D9%8A%D8%B4%D8%B9_-_%D8%A7%D9%84%D9%82%D8%A7%D9%87%D8%B1%D8%A9%29.mp3"
   },
   {
-   "id": "a03",
-   "name": "Al-fajer - Malek chebae",
+   "id": "k003",
+   "name": "أبو ياسر الجزائري",
+   "fajr": false,
+   "bytes": 2123971,
+   "sha256": "a4d9203a019c404aa921979505baeaecb177bcafb0c44ab755a52d5e16543524",
+   "url": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/Aby_Yasser_Al_Jazaire_%28%D8%A3%D8%A8%D9%88_%D9%8A%D8%A7%D8%B3%D8%B1_%D8%A7%D9%84%D8%AC%D8%B2%D8%A7%D8%A6%D8%B1%D9%8A%29.mp3"
+  },
+  {
+   "id": "k004",
+   "name": "أحمد البطل",
+   "fajr": false,
+   "bytes": 1199539,
+   "sha256": "9d299beb9088bddc8aed432d3e72622c2edd066f47784978ab3e6dba563052b3",
+   "url": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/Ahmad_Al_Batal_%28%D8%A3%D8%AD%D9%85%D8%AF_%D8%A7%D9%84%D8%A8%D8%B7%D9%84%29.mp3"
+  },
+  {
+   "id": "k005",
+   "name": "أحمد الحداد",
+   "fajr": false,
+   "bytes": 2477560,
+   "sha256": "b9e1ebb1b42fec687fc7cfcc59138fcc79192734045ea1c6807c4bffe6a766a8",
+   "url": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/Ahmed_Al-Haddad_%28%D8%A3%D8%AD%D9%85%D8%AF_%D8%A7%D9%84%D8%AD%D8%AF%D8%A7%D8%AF%29.mp3"
+  },
+  {
+   "id": "k006",
+   "name": "أحمد الحراسيس",
+   "fajr": false,
+   "bytes": 5866437,
+   "sha256": "8be448626a9d318110cb1f53d1dc8ef8bfc7ed02ad6b90804ac5d6baceaa99d1",
+   "url": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/Ahmad_Al_Harasses_%28%D8%A3%D8%AD%D9%85%D8%AF_%D8%A7%D9%84%D8%AD%D8%B1%D8%A7%D8%B3%D9%8A%D8%B3%29.mp3"
+  },
+  {
+   "id": "k007",
+   "name": "أحمد الطرابلسي (١)",
+   "fajr": false,
+   "bytes": 5702213,
+   "sha256": "ac107edb576a0b250b840cb39927607b2f5dff98ff37b10f187149c19edae9b7",
+   "url": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/Ahmd_At-Trablsy_1_%28%D8%A3%D8%AD%D9%85%D8%AF_%D8%A7%D9%84%D8%B7%D8%B1%D8%A7%D8%A8%D9%84%D8%B3%D9%8A%29.mp3"
+  },
+  {
+   "id": "k008",
+   "name": "أحمد الطرابلسي (٢)",
+   "fajr": false,
+   "bytes": 7779102,
+   "sha256": "f563d91da9e1e3c10893601d6cfddedda8a80615775dc0e9ca507a89c98841ec",
+   "url": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/Ahmd_At-Trablsy_2_%28%D8%A3%D8%AD%D9%85%D8%AF_%D8%A7%D9%84%D8%B7%D8%B1%D8%A7%D8%A8%D9%84%D8%B3%D9%8A%29.mp3"
+  },
+  {
+   "id": "k009",
+   "name": "أحمد الطرابلسي (٣)",
+   "fajr": false,
+   "bytes": 6352398,
+   "sha256": "6b6fb44996b1a2989a1e5a99d04e141abd2b4cd6fa0c58ddcae116cf4e66d607",
+   "url": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/Ahmd_At-Trablsy_3_%28%D8%A3%D8%AD%D9%85%D8%AF_%D8%A7%D9%84%D8%B7%D8%B1%D8%A7%D8%A8%D9%84%D8%B3%D9%8A%29.mp3"
+  },
+  {
+   "id": "k010",
+   "name": "أحمد الطرابلسي (٤)",
+   "fajr": false,
+   "bytes": 4109008,
+   "sha256": "cac21b0f884ba230eeca708b195185e34374416a6aa3abaffae5154441260aab",
+   "url": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/Ahmd_At-Trablsy_4_%28%D8%A3%D8%AD%D9%85%D8%AF_%D8%A7%D9%84%D8%B7%D8%B1%D8%A7%D8%A8%D9%84%D8%B3%D9%8A%29.mp3"
+  },
+  {
+   "id": "k011",
+   "name": "أحمد الطرابلسي (٥)",
+   "fajr": false,
+   "bytes": 1038532,
+   "sha256": "15d51abef4e7567e644214027c78d248178670bd68faa234f3e21ccc45a7a398",
+   "url": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/Ahmd_At-Trablsy_5_%28%D8%A3%D8%AD%D9%85%D8%AF_%D8%A7%D9%84%D8%B7%D8%B1%D8%A7%D8%A8%D9%84%D8%B3%D9%8A%29.mp3"
+  },
+  {
+   "id": "k012",
+   "name": "أحمد الطرابلسي - فجر الكويت",
    "fajr": true,
-   "bytes": 2008922,
-   "sha256": "89580ee0304ba7812822ba3b2de0cf4a0534bb4a1ee9220c5c98f9075da318c6",
-   "url": "https://raw.githubusercontent.com/abodehq/Athan-MP3/cf1a9dd4f1e5e10009439099c5af74479ad332c0/Sounds/Athan%20Al-fajer%20-%20Malek%20chebae.mp3"
+   "bytes": 1038532,
+   "sha256": "15d51abef4e7567e644214027c78d248178670bd68faa234f3e21ccc45a7a398",
+   "url": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/Ahmd_At-Trablsy_-_Fajr_Kuwait_%28%D8%A3%D8%AD%D9%85%D8%AF_%D8%A7%D9%84%D8%B7%D8%B1%D8%A7%D8%A8%D9%84%D8%B3%D9%8A_-_%D9%81%D8%AC%D8%B1_%D8%A7%D9%84%D9%83%D9%88%D9%8A%D8%AA%29.mp3"
   },
   {
-   "id": "a04",
-   "name": "Hamad Deghreri",
+   "id": "k013",
+   "name": "أحمد العاني",
    "fajr": false,
-   "bytes": 1295675,
-   "sha256": "90c46eb25feafdbb590752d16a43d5895f8806ca6454bec567a9ab8ce55cb74d",
-   "url": "https://raw.githubusercontent.com/abodehq/Athan-MP3/cf1a9dd4f1e5e10009439099c5af74479ad332c0/Sounds/Athan%20Hamad%20Deghreri.mp3"
+   "bytes": 4240918,
+   "sha256": "af1487762608f6f83999deb48d569b27da14b04c9afe4ad375bab0d0d3ccb975",
+   "url": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/Ahmad_Al_Aane_%28%D8%A3%D8%AD%D9%85%D8%AF_%D8%A7%D9%84%D8%B9%D8%A7%D9%86%D9%8A%29.mp3"
   },
   {
-   "id": "a05",
-   "name": "Hamdan Almalki",
+   "id": "k014",
+   "name": "أحمد العمادي - قطر (١)",
    "fajr": false,
-   "bytes": 4269539,
-   "sha256": "eddf7dfb3b57f08cc3f27ef8d54695e8584faab99824d31835c348698a5e0567",
-   "url": "https://raw.githubusercontent.com/abodehq/Athan-MP3/cf1a9dd4f1e5e10009439099c5af74479ad332c0/Sounds/Athan%20Hamdan%20Almalki.mp3"
+   "bytes": 381080,
+   "sha256": "e56ac9627572b62dbba87821610b55501066492c4c0899614db38a8141b7666f",
+   "url": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/Ahmad_Al_Amade_1_-_Qatar_%28%D8%A3%D8%AD%D9%85%D8%AF_%D8%A7%D9%84%D8%B9%D9%85%D8%A7%D8%AF%D9%8A_-_%D9%82%D8%B7%D8%B1%29.mp3"
   },
   {
-   "id": "a06",
-   "name": "Ibrahim Al-Arkani",
+   "id": "k015",
+   "name": "أحمد العمادي - قطر (٢)",
    "fajr": false,
-   "bytes": 1931182,
-   "sha256": "8414483e630efe001e2c29eee3ff02fb62178f37372bf3ef7f24bd386e5c8462",
-   "url": "https://raw.githubusercontent.com/abodehq/Athan-MP3/cf1a9dd4f1e5e10009439099c5af74479ad332c0/Sounds/Athan%20Ibrahim%20Al-Arkani.mp3"
+   "bytes": 7230102,
+   "sha256": "84b47655e17c71fb11c58b30cedce10114bb8300230c89b5005d90557fbb86f9",
+   "url": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/Ahmad_Al_Amade_2_-_Qatar_%28%D8%A3%D8%AD%D9%85%D8%AF_%D8%A7%D9%84%D8%B9%D9%85%D8%A7%D8%AF%D9%8A_-_%D9%82%D8%B7%D8%B1%29.mp3"
   },
   {
-   "id": "a07",
-   "name": "Majed Al-hamathani",
+   "id": "k016",
+   "name": "أحمد الكردي",
    "fajr": false,
-   "bytes": 1814571,
-   "sha256": "246b2de1a7a4242bd8005f7ea00c5d89472e453c78c710eadd1879e6f0f6f9d4",
-   "url": "https://raw.githubusercontent.com/abodehq/Athan-MP3/cf1a9dd4f1e5e10009439099c5af74479ad332c0/Sounds/Athan%20Majed%20Al-hamathani.mp3"
+   "bytes": 3164421,
+   "sha256": "f04deb009d41c0c60da6330e1235514cfca0831646e8b8ad121a38b6ba6aea48",
+   "url": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/Ahmed_El_Kourdi_%28%D8%A3%D8%AD%D9%85%D8%AF_%D8%A7%D9%84%D9%83%D8%B1%D8%AF%D9%8A%29.mp3"
   },
   {
-   "id": "a08",
-   "name": "Makkah",
+   "id": "k017",
+   "name": "أحمد النفيس",
    "fajr": false,
-   "bytes": 405632,
-   "sha256": "4ab22d15fcea1a70f636b50f21e3f82597fa583ec2a21065373b3bde87482647",
-   "url": "https://raw.githubusercontent.com/abodehq/Athan-MP3/cf1a9dd4f1e5e10009439099c5af74479ad332c0/Sounds/Athan%20Makkah.mp3"
+   "bytes": 3409337,
+   "sha256": "eca0ad96a759b3758c81ea09d4ca8a7a88031b1a3495d7aa53f038bfcfae7257",
+   "url": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/Ahmad_Al_Nafees_%28%D8%A3%D8%AD%D9%85%D8%AF_%D8%A7%D9%84%D9%86%D9%81%D9%8A%D8%B3%29.mp3"
   },
   {
-   "id": "a09",
-   "name": "Mansoor Az-Zahrani",
+   "id": "k018",
+   "name": "أحمد عامر محمد",
    "fajr": false,
-   "bytes": 1532448,
-   "sha256": "b4d596a8d60f3120ed6a3d0709dd63cd589b35d4bcc9a792bfc74da80f2a14f2",
-   "url": "https://raw.githubusercontent.com/abodehq/Athan-MP3/cf1a9dd4f1e5e10009439099c5af74479ad332c0/Sounds/Athan%20Mansoor%20Az-Zahrani.mp3"
+   "bytes": 2868342,
+   "sha256": "8088e2b315f9eda03f2a4a8c4e28862dd733531ca0d50962c040dd7869b3764b",
+   "url": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/Ahmad_Aamer_Muhammad_%28%D8%A3%D8%AD%D9%85%D8%AF_%D8%B9%D8%A7%D9%85%D8%B1_%D9%85%D8%AD%D9%85%D8%AF%29.mp3"
   },
   {
-   "id": "a10",
-   "name": "Mishary Alafasi",
+   "id": "k019",
+   "name": "أحمد علي",
    "fajr": false,
-   "bytes": 1930973,
-   "sha256": "06a9ef43abf7a8907df477a878704d0679d941886273b1a1834e15c2934a1629",
-   "url": "https://raw.githubusercontent.com/abodehq/Athan-MP3/cf1a9dd4f1e5e10009439099c5af74479ad332c0/Sounds/Athan%20Mishary%20Alafasi.mp3"
+   "bytes": 1589801,
+   "sha256": "dbde9152cc351c3857879d90866b44d46afc572f5c9a48b6bc691c86e1e0cb0c",
+   "url": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/Ahmad_Ali_1_%28%D8%A3%D8%AD%D9%85%D8%AF_%D8%B9%D9%84%D9%8A%29.mp3"
   },
   {
-   "id": "a11",
-   "name": "Mohammad Almenshawy",
+   "id": "k020",
+   "name": "أحمد علي - مصر",
+   "fajr": false,
+   "bytes": 3370652,
+   "sha256": "9204b19ffce0579607de0fd19366da1967b1dbe9d77700aef5fb7596f71fbb3d",
+   "url": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/Ahmad_Ali_2_-_Egypt_%28%D8%A3%D8%AD%D9%85%D8%AF_%D8%B9%D9%84%D9%8A_-_%D9%85%D8%B5%D8%B1%29.mp3"
+  },
+  {
+   "id": "k021",
+   "name": "أحمد علي مرتضى",
+   "fajr": false,
+   "bytes": 1504130,
+   "sha256": "75590827f7a7cca738436fdf889d9ea897d912d537a132c269866717ee8048a5",
+   "url": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/Ahmad_Ali_Murtada_%28%D8%A3%D8%AD%D9%85%D8%AF_%D8%B9%D9%84%D9%8A_%D9%85%D8%B1%D8%AA%D8%B6%D9%89%29.mp3"
+  },
+  {
+   "id": "k022",
+   "name": "أحمد فخرو - قطر",
+   "fajr": false,
+   "bytes": 6237325,
+   "sha256": "c0388c83e7ca4c806ccadb6d68d6760525c44363751cf83b32a0305f6cfb3c40",
+   "url": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/Ahmad_Fakhru_-_Qatar_%28%D8%A3%D8%AD%D9%85%D8%AF_%D9%81%D8%AE%D8%B1%D9%88_-_%D9%82%D8%B7%D8%B1%29.mp3"
+  },
+  {
+   "id": "k023",
+   "name": "أحمد نعينع - القاهرة",
+   "fajr": false,
+   "bytes": 424140,
+   "sha256": "98877b9a7d3f14514e6a63c09d5eb5e9c59790ebbbf8cfc0c835d4e00a1c207a",
+   "url": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/Ahmed_Nuinaa_2_-_Cairo_%28%D8%A3%D8%AD%D9%85%D8%AF_%D9%86%D8%B9%D9%8A%D9%86%D8%B9_-_%D8%A7%D9%84%D9%82%D8%A7%D9%87%D8%B1%D8%A9%29.mp3"
+  },
+  {
+   "id": "k024",
+   "name": "أحمد نعينع - مصر",
+   "fajr": false,
+   "bytes": 409592,
+   "sha256": "4bf170d8a8eda15987fff4387c588732794af420b92a96a8193d1e74b852dbae",
+   "url": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/Ahmed_Nuinaa_1_-_Egypt_%28%D8%A3%D8%AD%D9%85%D8%AF_%D9%86%D8%B9%D9%8A%D9%86%D8%B9_-_%D9%85%D8%B5%D8%B1%29.mp3"
+  },
+  {
+   "id": "k025",
+   "name": "أحمد نواف المجلد",
+   "fajr": false,
+   "bytes": 1378902,
+   "sha256": "60f652c95283a532472f0325e824b98ff2cc52986f4889a72fe719bb0942d2f6",
+   "url": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/Ahmad_Nawaf_Al_Mejlad_1_%28%D8%A3%D8%AD%D9%85%D8%AF_%D9%86%D9%88%D8%A7%D9%81_%D8%A7%D9%84%D9%85%D8%AC%D9%84%D8%AF%29.mp3"
+  },
+  {
+   "id": "k026",
+   "name": "أحمد نواف المجلد - الفجر",
+   "fajr": true,
+   "bytes": 1557417,
+   "sha256": "a9f3465dde5a75d7ba4f95106c74a36edaed346cb4c8d9528e7dbf7c96a650dd",
+   "url": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/Ahmad_Nawaf_Al_Mejlad_2_-_Fajr_%28%D8%A3%D8%AD%D9%85%D8%AF_%D9%86%D9%88%D8%A7%D9%81_%D8%A7%D9%84%D9%85%D8%AC%D9%84%D8%AF_-_%D8%A7%D9%84%D9%81%D8%AC%D8%B1%29.mp3"
+  },
+  {
+   "id": "k027",
+   "name": "أخدام بن المداني",
+   "fajr": false,
+   "bytes": 7133527,
+   "sha256": "f5dc9b47192c64a30fffc344edcb674dce94fbd302239458b9521181128aea42",
+   "url": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/Akhdam_Bnu_Al_Madane_%28%D8%A3%D8%AE%D8%AF%D8%A7%D9%85_%D8%A8%D9%86_%D8%A7%D9%84%D9%85%D8%AF%D8%A7%D9%86%D9%8A%29.mp3"
+  },
+  {
+   "id": "k028",
+   "name": "أدهم الشرقاوي",
+   "fajr": false,
+   "bytes": 6157422,
+   "sha256": "0c9d40e31e74cce3f35797c3875466a6e367a584ca06f8337574144c2196161e",
+   "url": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/Adham_Al_Sharqawe_%28%D8%A3%D8%AF%D9%87%D9%85_%D8%A7%D9%84%D8%B4%D8%B1%D9%82%D8%A7%D9%88%D9%8A%29.mp3"
+  },
+  {
+   "id": "k029",
+   "name": "أذان إندونيسيا",
+   "fajr": false,
+   "bytes": 399128,
+   "sha256": "7b7d599e10b290de297d91d9ab0e1e0426f3b1139fd1d3a70f4e84e5aeac7284",
+   "url": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/Adhan_Indonesia_%28%D8%A3%D8%B0%D8%A7%D9%86_%D8%A5%D9%86%D8%AF%D9%88%D9%86%D9%8A%D8%B3%D9%8A%D8%A7%29.mp3"
+  },
+  {
+   "id": "k030",
+   "name": "أذان الحرم المدني - المدينة المنورة (١)",
+   "fajr": false,
+   "bytes": 379784,
+   "sha256": "619605b98536264f6143d0b9d4d2725cf20ee85a827e4c038dc6e42583272958",
+   "url": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/Adhan_Al_Haram_Al_Madani_-_Al_Madinah_1_%28%D8%A3%D8%B0%D8%A7%D9%86_%D8%A7%D9%84%D8%AD%D8%B1%D9%85_%D8%A7%D9%84%D9%85%D8%AF%D9%86%D9%8A_-_%D8%A7%D9%84%D9%85%D8%AF%D9%8A%D9%86%D8%A9_%D8%A7%D9%84%D9%85%D9%86%D9%88%D8%B1%D8%A9%29.mp3"
+  },
+  {
+   "id": "k031",
+   "name": "أذان الحرم المدني - المدينة المنورة (٢)",
+   "fajr": false,
+   "bytes": 475556,
+   "sha256": "487d60878f40cccd218783f4ee2629b7102555e93ede13931b9cdbe3cf74f972",
+   "url": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/Adhan_Al_Haram_Al_Madani_-_Al_Madinah_2_%28%D8%A3%D8%B0%D8%A7%D9%86_%D8%A7%D9%84%D8%AD%D8%B1%D9%85_%D8%A7%D9%84%D9%85%D8%AF%D9%86%D9%8A_-_%D8%A7%D9%84%D9%85%D8%AF%D9%8A%D9%86%D8%A9_%D8%A7%D9%84%D9%85%D9%86%D9%88%D8%B1%D8%A9%29.mp3"
+  },
+  {
+   "id": "k032",
+   "name": "أذان الرياض السعودية",
+   "fajr": false,
+   "bytes": 2938812,
+   "sha256": "bebc56751e0d66699fee9b58034446174db25261b00a522b5a4750e35ef97183",
+   "url": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/Adhan_Riyadh_Saudi_Arabia_%28%D8%A3%D8%B0%D8%A7%D9%86_%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D8%B6_%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A%D8%A9%29.mp3"
+  },
+  {
+   "id": "k033",
+   "name": "أذان الفجر أم القيوين",
+   "fajr": true,
+   "bytes": 384686,
+   "sha256": "6b60540a3a6d02cc0bea80fb8d1c2e1f33a08221d85ddc922742e1f9241158e9",
+   "url": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/Adhan_Fajr_Umm_Al_Quwain_%28%D8%A3%D8%B0%D8%A7%D9%86_%D8%A7%D9%84%D9%81%D8%AC%D8%B1_%D8%A3%D9%85_%D8%A7%D9%84%D9%82%D9%8A%D9%88%D9%8A%D9%86%29.mp3"
+  },
+  {
+   "id": "k034",
+   "name": "أذان الفجر الجزائر",
+   "fajr": true,
+   "bytes": 358472,
+   "sha256": "4e847445403cb41e530f882dd486d45903d66dd7365b09439f1f49e7dda62efd",
+   "url": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/Adhan_Fajr_Algeria_%28%D8%A3%D8%B0%D8%A7%D9%86_%D8%A7%D9%84%D9%81%D8%AC%D8%B1_%D8%A7%D9%84%D8%AC%D8%B2%D8%A7%D8%A6%D8%B1%29.mp3"
+  },
+  {
+   "id": "k035",
+   "name": "أذان الفجر الحرم المدني",
+   "fajr": true,
+   "bytes": 561776,
+   "sha256": "0df433d909388b11a4fe556f8f76786cc2349fcab5b49b7d14df0496ed4f3f2f",
+   "url": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/Adhan_Fajr_Al_Haram_Al_Madani_%28%D8%A3%D8%B0%D8%A7%D9%86_%D8%A7%D9%84%D9%81%D8%AC%D8%B1_%D8%A7%D9%84%D8%AD%D8%B1%D9%85_%D8%A7%D9%84%D9%85%D8%AF%D9%86%D9%8A%29.mp3"
+  },
+  {
+   "id": "k036",
+   "name": "أذان الفجر الحرم المكي",
+   "fajr": true,
+   "bytes": 450002,
+   "sha256": "3f556c76c74af088d89afdccc13293beb320d70c7c3cbd48f2e02cd9c886fa68",
+   "url": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/Adhan_Fajr_Al_Haram_Al_Maki_%28%D8%A3%D8%B0%D8%A7%D9%86_%D8%A7%D9%84%D9%81%D8%AC%D8%B1_%D8%A7%D9%84%D8%AD%D8%B1%D9%85_%D8%A7%D9%84%D9%85%D9%83%D9%8A%29.mp3"
+  },
+  {
+   "id": "k037",
+   "name": "أذان الفجر القاهرة مصر",
+   "fajr": true,
+   "bytes": 495158,
+   "sha256": "73415aeb4b699991a1c58edb20ff126922bd603952b8ac705ce9c745612c8b5e",
+   "url": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/Adhan_Fajr_Cairo_Egypt_%28%D8%A3%D8%B0%D8%A7%D9%86_%D8%A7%D9%84%D9%81%D8%AC%D8%B1_%D8%A7%D9%84%D9%82%D8%A7%D9%87%D8%B1%D8%A9_%D9%85%D8%B5%D8%B1%29.mp3"
+  },
+  {
+   "id": "k038",
+   "name": "أذان الفجر الكويت (١)",
+   "fajr": true,
+   "bytes": 423698,
+   "sha256": "630e6d1a6fcdbdb3b780fc748fefdb0778235d701ef26c63a7cca5d4cc0694a2",
+   "url": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/Adhan_Fajr_Kuwait_1_%28%D8%A3%D8%B0%D8%A7%D9%86_%D8%A7%D9%84%D9%81%D8%AC%D8%B1_%D8%A7%D9%84%D9%83%D9%88%D9%8A%D8%AA%29.mp3"
+  },
+  {
+   "id": "k039",
+   "name": "أذان الفجر الكويت (٢)",
+   "fajr": true,
+   "bytes": 379202,
+   "sha256": "3adf87eb4c0a47a30409c9014458fc942ce3c941a8a078d8e0df1ff6eb23bc8d",
+   "url": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/Adhan_Fajr_Kuwait_2_%28%D8%A3%D8%B0%D8%A7%D9%86_%D8%A7%D9%84%D9%81%D8%AC%D8%B1_%D8%A7%D9%84%D9%83%D9%88%D9%8A%D8%AA%29.mp3"
+  },
+  {
+   "id": "k040",
+   "name": "أذان الكويت",
+   "fajr": false,
+   "bytes": 288590,
+   "sha256": "5fcd2c06a9f388acd83424a3e6311b8b4220c2f1ae5813d16550bdf077ceebed",
+   "url": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/Adhan_Kuwait_%28%D8%A3%D8%B0%D8%A7%D9%86_%D8%A7%D9%84%D9%83%D9%88%D9%8A%D8%AA%29.mp3"
+  },
+  {
+   "id": "k041",
+   "name": "أذان المسجد الأقصى - القدس",
+   "fajr": false,
+   "bytes": 307298,
+   "sha256": "05b894088dfe7133a2a7c1f1bf52056372cd309a6a0b9b558833cc5e44c86d61",
+   "url": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/Adhan_Al_Aqsa_-_Jerusalem_%28%D8%A3%D8%B0%D8%A7%D9%86_%D8%A7%D9%84%D9%85%D8%B3%D8%AC%D8%AF_%D8%A7%D9%84%D8%A3%D9%82%D8%B5%D9%89_-_%D8%A7%D9%84%D9%82%D8%AF%D8%B3%29.mp3"
+  },
+  {
+   "id": "k042",
+   "name": "أذان الهند",
+   "fajr": false,
+   "bytes": 220904,
+   "sha256": "36a1ed0d42cdd3bd78a1e63be4e68fa0945cb101a7e24eca6b6fd91f184e4fd4",
+   "url": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/Adhan_India_%28%D8%A3%D8%B0%D8%A7%D9%86_%D8%A7%D9%84%D9%87%D9%86%D8%AF%29.mp3"
+  },
+  {
+   "id": "k043",
+   "name": "أذان باكستان",
+   "fajr": false,
+   "bytes": 369236,
+   "sha256": "5c00d59f8669eb4201508bccc0ece993eccb20ada2f831cc9b9b5221bc6336d6",
+   "url": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/Adhan_Pakistan_%28%D8%A3%D8%B0%D8%A7%D9%86_%D8%A8%D8%A7%D9%83%D8%B3%D8%AA%D8%A7%D9%86%29.mp3"
+  },
+  {
+   "id": "k044",
+   "name": "أذان بروناي (١)",
+   "fajr": false,
+   "bytes": 415958,
+   "sha256": "e5563f36f337850e2ade76b973ce66d4ca45e39bf0939395ff5bb2400fb2a7e1",
+   "url": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/Adhan_Brunei_1_%28%D8%A3%D8%B0%D8%A7%D9%86_%D8%A8%D8%B1%D9%88%D9%86%D8%A7%D9%8A%29.mp3"
+  },
+  {
+   "id": "k045",
+   "name": "أذان بروناي (٢)",
+   "fajr": false,
+   "bytes": 380678,
+   "sha256": "dcb18b24e4e83301c2e4ab3948d82d2005c19ecd9da9f36bdfd8c7a497edc499",
+   "url": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/Adhan_Brunei_2_%28%D8%A3%D8%B0%D8%A7%D9%86_%D8%A8%D8%B1%D9%88%D9%86%D8%A7%D9%8A%29.mp3"
+  },
+  {
+   "id": "k046",
+   "name": "أذان بروناي (٣)",
+   "fajr": false,
+   "bytes": 421358,
+   "sha256": "ff433530b0a8aafd5d6636a62d37273ea060f055775ba9e7bfd7c65fa08c87e7",
+   "url": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/Adhan_Brunei_3_%28%D8%A3%D8%B0%D8%A7%D9%86_%D8%A8%D8%B1%D9%88%D9%86%D8%A7%D9%8A%29.mp3"
+  },
+  {
+   "id": "k047",
+   "name": "أذان تركيا (١)",
+   "fajr": false,
+   "bytes": 360584,
+   "sha256": "b2450319bab4d748d3647bf1f50008ea1e7d305f0ce1fa54ae9fa96e63259a0d",
+   "url": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/Adhan_Turkey_1_%28%D8%A3%D8%B0%D8%A7%D9%86_%D8%AA%D8%B1%D9%83%D9%8A%D8%A7%29.mp3"
+  },
+  {
+   "id": "k048",
+   "name": "أذان تركيا (٢)",
+   "fajr": false,
+   "bytes": 98792,
+   "sha256": "edd0dea1e67c71f49b350c5db1dfd9a8cca04628e4cbfdcfd023e9fa09209b6c",
+   "url": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/Adhan_Turkey_2_%28%D8%A3%D8%B0%D8%A7%D9%86_%D8%AA%D8%B1%D9%83%D9%8A%D8%A7%29.mp3"
+  },
+  {
+   "id": "k049",
+   "name": "أذان تونس",
+   "fajr": false,
+   "bytes": 291746,
+   "sha256": "4080245349824b5caab1af9a95f81aac422ebf257d98b9bbed27b077f111a544",
+   "url": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/Adhan_Tunisia_%28%D8%A3%D8%B0%D8%A7%D9%86_%D8%AA%D9%88%D9%86%D8%B3%29.mp3"
+  },
+  {
+   "id": "k050",
+   "name": "أذان جزر المالديف",
+   "fajr": false,
+   "bytes": 375818,
+   "sha256": "b7c789f5933dab6c4338980a7a312cadfd0cafdab0b1665e58fa0d177731ae72",
+   "url": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/Adhan_Maldives_%28%D8%A3%D8%B0%D8%A7%D9%86_%D8%AC%D8%B2%D8%B1_%D8%A7%D9%84%D9%85%D8%A7%D9%84%D8%AF%D9%8A%D9%81%29.mp3"
+  },
+  {
+   "id": "k051",
+   "name": "أذان جورجيا",
+   "fajr": false,
+   "bytes": 5044181,
+   "sha256": "4209eae178bf46adaaeaee4437553fc9d48cf852f8a576a85a4e8ebea0d5fe5c",
+   "url": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/Adhan_Georgia_%28%D8%A3%D8%B0%D8%A7%D9%86_%D8%AC%D9%88%D8%B1%D8%AC%D9%8A%D8%A7%29.mp3"
+  },
+  {
+   "id": "k052",
+   "name": "أذان دبي الإمارات",
+   "fajr": false,
+   "bytes": 475184,
+   "sha256": "d1b368e3562690e46f9ef34f7aef0e53f4b84f1a85ebb147d14c679ebd4c0f30",
+   "url": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/Adhan_Dubai_UAE_%28%D8%A3%D8%B0%D8%A7%D9%86_%D8%AF%D8%A8%D9%8A_%D8%A7%D9%84%D8%A5%D9%85%D8%A7%D8%B1%D8%A7%D8%AA%29.mp3"
+  },
+  {
+   "id": "k053",
+   "name": "أذان سوريا",
+   "fajr": false,
+   "bytes": 446624,
+   "sha256": "4a09613a39c30352f6d242cd3f428d23b9890635cf98a078db3a57e52e90882f",
+   "url": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/Adhan_Syria_%28%D8%A3%D8%B0%D8%A7%D9%86_%D8%B3%D9%88%D8%B1%D9%8A%D8%A7%29.mp3"
+  },
+  {
+   "id": "k054",
+   "name": "أذان عجمان الإمارات",
+   "fajr": false,
+   "bytes": 283676,
+   "sha256": "49c648d7e86bd67970348486aa9ec5eac0f9716857c54206d879166050404221",
+   "url": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/Adhan_Ajman_UAE_%28%D8%A3%D8%B0%D8%A7%D9%86_%D8%B9%D8%AC%D9%85%D8%A7%D9%86_%D8%A7%D9%84%D8%A5%D9%85%D8%A7%D8%B1%D8%A7%D8%AA%29.mp3"
+  },
+  {
+   "id": "k055",
+   "name": "أذان كينيا",
+   "fajr": false,
+   "bytes": 3366832,
+   "sha256": "9f591c8a1d7d3ffd862d353ea2bcd5fdb1d01e9aaa9448a71340f7f9d1c3a567",
+   "url": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/Adhan_Kenya_%28%D8%A3%D8%B0%D8%A7%D9%86_%D9%83%D9%8A%D9%86%D9%8A%D8%A7%29.mp3"
+  },
+  {
+   "id": "k056",
+   "name": "أذان ماليزيا (١)",
+   "fajr": false,
+   "bytes": 400340,
+   "sha256": "785c5815c4b695338f56288b641ad25b494755bebc4f859a6271e8a2b8afa116",
+   "url": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/Adhan_Malaysia_1_%28%D8%A3%D8%B0%D8%A7%D9%86_%D9%85%D8%A7%D9%84%D9%8A%D8%B2%D9%8A%D8%A7%29.mp3"
+  },
+  {
+   "id": "k057",
+   "name": "أذان ماليزيا (٢)",
+   "fajr": false,
+   "bytes": 401132,
+   "sha256": "fd9ac59ec5f8a05a28fb6eda438f399f40990ba250ce44d161ee58b5483832dc",
+   "url": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/Adhan_Malaysia_2_%28%D8%A3%D8%B0%D8%A7%D9%86_%D9%85%D8%A7%D9%84%D9%8A%D8%B2%D9%8A%D8%A7%29.mp3"
+  },
+  {
+   "id": "k058",
+   "name": "أذان مسجد الراجحي السعودية (١)",
+   "fajr": false,
+   "bytes": 494336,
+   "sha256": "96f3fe8ace0587301d1fb7da86c3660412a0ba806aad27b5e1b6ca9c4facd7af",
+   "url": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/Adhan_Masjid_Al_Rajehe_Saudi_Arabia_1_%28%D8%A3%D8%B0%D8%A7%D9%86_%D9%85%D8%B3%D8%AC%D8%AF_%D8%A7%D9%84%D8%B1%D8%A7%D8%AC%D8%AD%D9%8A_%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A%D8%A9%29.mp3"
+  },
+  {
+   "id": "k059",
+   "name": "أذان مسجد الراجحي السعودية (٢)",
+   "fajr": false,
+   "bytes": 289280,
+   "sha256": "f39f0246d0617420bd7896c9885d74778e5b6d88ee3d46144dea51b24c48b8ad",
+   "url": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/Adhan_Masjid_Al_Rajehe_Saudi_Arabia_2_%28%D8%A3%D8%B0%D8%A7%D9%86_%D9%85%D8%B3%D8%AC%D8%AF_%D8%A7%D9%84%D8%B1%D8%A7%D8%AC%D8%AD%D9%8A_%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A%D8%A9%29.mp3"
+  },
+  {
+   "id": "k060",
+   "name": "أذان مسجد الراجحي السعودية (٣)",
+   "fajr": false,
+   "bytes": 298136,
+   "sha256": "ff70a9bcbb052fc862b44b6d9b3f9faad95849cc248528ecc4ed7ab8aea90ed7",
+   "url": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/Adhan_Masjid_Al_Rajehe_Saudi_Arabia_3_%28%D8%A3%D8%B0%D8%A7%D9%86_%D9%85%D8%B3%D8%AC%D8%AF_%D8%A7%D9%84%D8%B1%D8%A7%D8%AC%D8%AD%D9%8A_%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A%D8%A9%29.mp3"
+  },
+  {
+   "id": "k061",
+   "name": "أذان مسقط عُمان",
+   "fajr": false,
+   "bytes": 307190,
+   "sha256": "a458ed3b46d47d167db6cbc4a65e11a9bdb6fbce6e8b191396d67ca8ec5ca686",
+   "url": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/Adhan_Muscat_Oman_%28%D8%A3%D8%B0%D8%A7%D9%86_%D9%85%D8%B3%D9%82%D8%B7_%D8%B9%D9%8F%D9%85%D8%A7%D9%86%29.mp3"
+  },
+  {
+   "id": "k062",
+   "name": "أنوار دومان - تركيا",
+   "fajr": false,
+   "bytes": 4716557,
+   "sha256": "389d1e6cdc0d829c1f9c4a8e9f6dcf86d0bd844a1fbb3ec8c997ee15db5039fd",
+   "url": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/Anuar_Duman_-_Turkey_%28%D8%A3%D9%86%D9%88%D8%A7%D8%B1_%D8%AF%D9%88%D9%85%D8%A7%D9%86_-_%D8%AA%D8%B1%D9%83%D9%8A%D8%A7%29.mp3"
+  },
+  {
+   "id": "k063",
+   "name": "إبراهيم الجميل",
+   "fajr": false,
+   "bytes": 2462513,
+   "sha256": "c66ad3381cf695ce7a7df2ebe5e9f76cade279ccff4fd8e9003b6dd011392f18",
+   "url": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/Ibraheem_Al_Jumayle_%28%D8%A5%D8%A8%D8%B1%D8%A7%D9%87%D9%8A%D9%85_%D8%A7%D9%84%D8%AC%D9%85%D9%8A%D9%84%29.mp3"
+  },
+  {
+   "id": "k064",
+   "name": "إبراهيم جابر (١)",
+   "fajr": false,
+   "bytes": 1697041,
+   "sha256": "6f1b7760eee5f152c238639b072aea5a36e124abe5f9ca0f972b2cb601ed657d",
+   "url": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/Ibraheem_Jabar_1_%28%D8%A5%D8%A8%D8%B1%D8%A7%D9%87%D9%8A%D9%85_%D8%AC%D8%A7%D8%A8%D8%B1%29.mp3"
+  },
+  {
+   "id": "k065",
+   "name": "إبراهيم جابر (٢)",
+   "fajr": false,
+   "bytes": 1753442,
+   "sha256": "c3a6a1a79861eac782727854af59f1ffad34c05b6b91ab79e6ae99ca4366df7a",
+   "url": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/Ibraheem_Jabar_2_%28%D8%A5%D8%A8%D8%B1%D8%A7%D9%87%D9%8A%D9%85_%D8%AC%D8%A7%D8%A8%D8%B1%29.mp3"
+  },
+  {
+   "id": "k066",
+   "name": "إبراهيم جبر أبو رحيق",
+   "fajr": false,
+   "bytes": 4708955,
+   "sha256": "0b3ebfda4b891d3efdf0c24f1b146bb8d7f9b5f940e6a7042fc23802171288aa",
+   "url": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/Ibraheem_Jabr_Abu_Raheq_%28%D8%A5%D8%A8%D8%B1%D8%A7%D9%87%D9%8A%D9%85_%D8%AC%D8%A8%D8%B1_%D8%A3%D8%A8%D9%88_%D8%B1%D8%AD%D9%8A%D9%82%29.mp3"
+  },
+  {
+   "id": "k067",
+   "name": "إبراهيم جبر أبو رحيق - الفجر",
+   "fajr": true,
+   "bytes": 2341317,
+   "sha256": "65d1e6aa9ef9448cc676434f681059d42fdc44e84f62cb0d1a756d987ac11473",
+   "url": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/Ibraheem_Jabr_Abu_Raheq_-_Fajr_%28%D8%A5%D8%A8%D8%B1%D8%A7%D9%87%D9%8A%D9%85_%D8%AC%D8%A8%D8%B1_%D8%A3%D8%A8%D9%88_%D8%B1%D8%AD%D9%8A%D9%82_-_%D8%A7%D9%84%D9%81%D8%AC%D8%B1%29.mp3"
+  },
+  {
+   "id": "k068",
+   "name": "إحسان حامد الدليمي",
+   "fajr": false,
+   "bytes": 3416533,
+   "sha256": "238b40a0b48b600522fb32a685fd7c69ced59fb2063b5aefd67d252e52907bed",
+   "url": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/Ihssan_Hamed_Al_Dulayme_%28%D8%A5%D8%AD%D8%B3%D8%A7%D9%86_%D8%AD%D8%A7%D9%85%D8%AF_%D8%A7%D9%84%D8%AF%D9%84%D9%8A%D9%85%D9%8A%29.mp3"
+  },
+  {
+   "id": "k069",
+   "name": "إسلام ياسين",
+   "fajr": false,
+   "bytes": 1856766,
+   "sha256": "cdce68bb1c763d52a8483e7640d251035075156302de48e6bfcccadd2b76cf78",
+   "url": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/Islam_Yassen_%28%D8%A5%D8%B3%D9%84%D8%A7%D9%85_%D9%8A%D8%A7%D8%B3%D9%8A%D9%86%29.mp3"
+  },
+  {
+   "id": "k070",
+   "name": "إسماعيل الشيخ",
+   "fajr": false,
+   "bytes": 1609060,
+   "sha256": "af5a1d0b358a4dc6cbf4f629937a9d66fabcdc09f26a744cc2d79f24af351bb2",
+   "url": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/Ismail_Al_Sheikh_%28%D8%A5%D8%B3%D9%85%D8%A7%D8%B9%D9%8A%D9%84_%D8%A7%D9%84%D8%B4%D9%8A%D8%AE%29.mp3"
+  },
+  {
+   "id": "k071",
+   "name": "اذان الفجر بصوت نصر الدين طوبار",
+   "fajr": true,
+   "bytes": 4653465,
+   "sha256": "16eb67a2dc8bdaf01f57c8a84c7f86107f53bb0e0cd5747536e1e20eea310231",
+   "url": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/Fajr_Adhan_by_Nasreddine_Toubar_%28%D8%A7%D8%B0%D8%A7%D9%86_%D8%A7%D9%84%D9%81%D8%AC%D8%B1_%D8%A8%D8%B5%D9%88%D8%AA_%D9%86%D8%B5%D8%B1_%D8%A7%D9%84%D8%AF%D9%8A%D9%86_%D8%B7%D9%88%D8%A8%D8%A7%D8%B1%29.mp3"
+  },
+  {
+   "id": "k072",
+   "name": "الأمين محمد قانيوح",
+   "fajr": false,
+   "bytes": 3173849,
+   "sha256": "af4bcc3e1daf2768848a7176803be2bd8c4388ce02d446a3524a33276f3e5949",
+   "url": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/Al_Ameen_Muhammad_Qanyouh_%28%D8%A7%D9%84%D8%A3%D9%85%D9%8A%D9%86_%D9%85%D8%AD%D9%85%D8%AF_%D9%82%D8%A7%D9%86%D9%8A%D9%88%D8%AD%29.mp3"
+  },
+  {
+   "id": "k073",
+   "name": "البهلول أبو عرقوب (١)",
+   "fajr": false,
+   "bytes": 1672056,
+   "sha256": "dfc34ee38f45aa06dba09b67cbf1ac40c71deeebe188a51425fb059c263d32f3",
+   "url": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/Al_Bahlul_Abu_Arqub_1_%28%D8%A7%D9%84%D8%A8%D9%87%D9%84%D9%88%D9%84_%D8%A3%D8%A8%D9%88_%D8%B9%D8%B1%D9%82%D9%88%D8%A8%29.mp3"
+  },
+  {
+   "id": "k074",
+   "name": "البهلول أبو عرقوب (٢)",
+   "fajr": false,
+   "bytes": 1801428,
+   "sha256": "a4af6024da54708c0f53cefe9204526f71d13aac084e567d9e64a495c6df5c1f",
+   "url": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/Al_Bahlul_Abu_Arqub_2_%28%D8%A7%D9%84%D8%A8%D9%87%D9%84%D9%88%D9%84_%D8%A3%D8%A8%D9%88_%D8%B9%D8%B1%D9%82%D9%88%D8%A8%29.mp3"
+  },
+  {
+   "id": "k075",
+   "name": "الدقالي محمد العلام",
+   "fajr": false,
+   "bytes": 1044857,
+   "sha256": "571f70c8ffb9ad81e87e1e5bcc11f36ae380ef38122cf43331742a51e8b58a40",
+   "url": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/Al_Duqale_Muhammad_Al_Alam_%28%D8%A7%D9%84%D8%AF%D9%82%D8%A7%D9%84%D9%8A_%D9%85%D8%AD%D9%85%D8%AF_%D8%A7%D9%84%D8%B9%D9%84%D8%A7%D9%85%29.mp3"
+  },
+  {
+   "id": "k076",
+   "name": "السيد متولي الآل",
+   "fajr": false,
+   "bytes": 342244,
+   "sha256": "29c82f4a66b886ced9987bb9208f71315d91ac3edacd57851618c043da73c223",
+   "url": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/Al_Saed_Metwale_AL_Aal_%28%D8%A7%D9%84%D8%B3%D9%8A%D8%AF_%D9%85%D8%AA%D9%88%D9%84%D9%8A_%D8%A7%D9%84%D8%A2%D9%84%29.mp3"
+  },
+  {
+   "id": "k077",
+   "name": "السيد مسلم",
+   "fajr": false,
+   "bytes": 5180032,
+   "sha256": "9c80f988c3fea7d3e4af51795d8236e02dab0b67bc22c33e05c3b9605cd80708",
+   "url": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/Al_Sayed_Muslim_%28%D8%A7%D9%84%D8%B3%D9%8A%D8%AF_%D9%85%D8%B3%D9%84%D9%85%29.mp3"
+  },
+  {
+   "id": "k078",
+   "name": "الشيخ النقشبندى",
+   "fajr": false,
+   "bytes": 2219550,
+   "sha256": "43252e1d34df81554691dc1366ee310fdfe7781d1544089f2b8b064499d2f573",
+   "url": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/Sheikh_Al_Naqshbandi_%28%D8%A7%D9%84%D8%B4%D9%8A%D8%AE_%D8%A7%D9%84%D9%86%D9%82%D8%B4%D8%A8%D9%86%D8%AF%D9%89%29.mp3"
+  },
+  {
+   "id": "k079",
+   "name": "الشيخ طارق محمد",
+   "fajr": false,
+   "bytes": 10402822,
+   "sha256": "782fecbc89e69d59e9a28aa976d1c36c6b7453dbfa35ff75627c616caf000b93",
+   "url": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/Sheikh_Tariq_Muhammad_%28%D8%A7%D9%84%D8%B4%D9%8A%D8%AE_%D8%B7%D8%A7%D8%B1%D9%82_%D9%85%D8%AD%D9%85%D8%AF%29.mp3"
+  },
+  {
+   "id": "k080",
+   "name": "بديع جادو (١)",
+   "fajr": false,
+   "bytes": 3308288,
+   "sha256": "b7b22d12ecebd83e710dc8e73fed2dbc6467ba3f8501b55f8c0b98cb373e4298",
+   "url": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/Badee_Jadu_1_%28%D8%A8%D8%AF%D9%8A%D8%B9_%D8%AC%D8%A7%D8%AF%D9%88%29.mp3"
+  },
+  {
+   "id": "k081",
+   "name": "بديع جادو (٢)",
+   "fajr": false,
+   "bytes": 3706189,
+   "sha256": "618460ec699ee0ab7b1e626b2a2775e4fa9bbfe30cf0170d944263d64935f95d",
+   "url": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/Badee_Jadu_2_%28%D8%A8%D8%AF%D9%8A%D8%B9_%D8%AC%D8%A7%D8%AF%D9%88%29.mp3"
+  },
+  {
+   "id": "k082",
+   "name": "بديع جادو (٣)",
+   "fajr": false,
+   "bytes": 3122718,
+   "sha256": "3274d0e3b5f326f6da90dafbfb80a52f072e77a00ccfe6960f065f4d5e62a38e",
+   "url": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/Badee_Jadu_3_%28%D8%A8%D8%AF%D9%8A%D8%B9_%D8%AC%D8%A7%D8%AF%D9%88%29.mp3"
+  },
+  {
+   "id": "k083",
+   "name": "بلباشر عبد القادر",
+   "fajr": false,
+   "bytes": 1871462,
+   "sha256": "5ce0f0c50c9a97e7730102ff73fd56d33c9e169fee0f66b3b2b698f39fdc89f5",
+   "url": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/BalBaSher_Abdel_Qadir_%28%D8%A8%D9%84%D8%A8%D8%A7%D8%B4%D8%B1_%D8%B9%D8%A8%D8%AF_%D8%A7%D9%84%D9%82%D8%A7%D8%AF%D8%B1%29.mp3"
+  },
+  {
+   "id": "k084",
+   "name": "بن سوانة (١)",
+   "fajr": false,
+   "bytes": 3572596,
+   "sha256": "c896c9683ec814f37cdbd126143c6ce7bdb19a76eb5f458dbf85e989a97fe1ee",
+   "url": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/Bnu_Sawana_1_%28%D8%A8%D9%86_%D8%B3%D9%88%D8%A7%D9%86%D8%A9%29.mp3"
+  },
+  {
+   "id": "k085",
+   "name": "بن سوانة (٢)",
+   "fajr": false,
+   "bytes": 3489224,
+   "sha256": "11be5c49ed9c9208f6eb892c3a9cc9df9653eae8194d3653cd115fda8bb386e5",
+   "url": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/Bnu_Sawana_2_%28%D8%A8%D9%86_%D8%B3%D9%88%D8%A7%D9%86%D8%A9%29.mp3"
+  },
+  {
+   "id": "k086",
+   "name": "تامر إسلام",
+   "fajr": false,
+   "bytes": 4385073,
+   "sha256": "322566d8644443e5c83fee51ca216668ef1cb198a80c1cf3ac85e8e70e1b8f49",
+   "url": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/Tamer_Islam_%28%D8%AA%D8%A7%D9%85%D8%B1_%D8%A5%D8%B3%D9%84%D8%A7%D9%85%29.mp3"
+  },
+  {
+   "id": "k087",
+   "name": "جمال أبو الحامد الجعفري",
+   "fajr": false,
+   "bytes": 2616215,
+   "sha256": "57fd891a425f90d68a7293267b8c7b2546611a71e5f0e6750e4fa3b57b1e0b14",
+   "url": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/Jamal_Abu_Al_Hamed_Al_Jaafare_%28%D8%AC%D9%85%D8%A7%D9%84_%D8%A3%D8%A8%D9%88_%D8%A7%D9%84%D8%AD%D8%A7%D9%85%D8%AF_%D8%A7%D9%84%D8%AC%D8%B9%D9%81%D8%B1%D9%8A%29.mp3"
+  },
+  {
+   "id": "k088",
+   "name": "حاج سليمان مختار - الجزائر",
+   "fajr": false,
+   "bytes": 1368557,
+   "sha256": "ea223f4b2290a1a2c49d477cfe50993498789faee23178669d62c42e797c87a3",
+   "url": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/Haj_Sulaiman_Mukhtar_-_Algeria_%28%D8%AD%D8%A7%D8%AC_%D8%B3%D9%84%D9%8A%D9%85%D8%A7%D9%86_%D9%85%D8%AE%D8%AA%D8%A7%D8%B1_-_%D8%A7%D9%84%D8%AC%D8%B2%D8%A7%D8%A6%D8%B1%29.mp3"
+  },
+  {
+   "id": "k089",
+   "name": "حافظ حسين عرق",
+   "fajr": false,
+   "bytes": 225914,
+   "sha256": "bbd192d459e1d72a920b2be63533b6f37b3e37ef44594d7431b4f284b3fdef97",
+   "url": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/Hafed_Hessen_Erq_%28%D8%AD%D8%A7%D9%81%D8%B8_%D8%AD%D8%B3%D9%8A%D9%86_%D8%B9%D8%B1%D9%82%29.mp3"
+  },
+  {
+   "id": "k090",
+   "name": "حسام الدين عبادة",
+   "fajr": false,
+   "bytes": 3503245,
+   "sha256": "937a0d5d6fe760b0c878f77d7fcb5738c2706e055dba6683c0f3e80d6d4be930",
+   "url": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/Hussam_Al_Deen_Obade_%28%D8%AD%D8%B3%D8%A7%D9%85_%D8%A7%D9%84%D8%AF%D9%8A%D9%86_%D8%B9%D8%A8%D8%A7%D8%AF%D8%A9%29.mp3"
+  },
+  {
+   "id": "k091",
+   "name": "حسن خلفان - قطر",
+   "fajr": false,
+   "bytes": 2867044,
+   "sha256": "bf43e2bfd6b239f6d33947e6c9aa7002b0d61f548bc5c946e1010f6feb4f9667",
+   "url": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/Hassan_Khalfan_-_Qatar_%28%D8%AD%D8%B3%D9%86_%D8%AE%D9%84%D9%81%D8%A7%D9%86_-_%D9%82%D8%B7%D8%B1%29.mp3"
+  },
+  {
+   "id": "k092",
+   "name": "حسن صالح بعلول",
+   "fajr": false,
+   "bytes": 2975109,
+   "sha256": "816bc9c6f6df1434ee88adfcf2eed7244baa03720eeced8d336b95cff7eb1445",
+   "url": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/Hassan_Salah_Baalul_%28%D8%AD%D8%B3%D9%86_%D8%B5%D8%A7%D9%84%D8%AD_%D8%A8%D8%B9%D9%84%D9%88%D9%84%29.mp3"
+  },
+  {
+   "id": "k093",
+   "name": "حسن محمود باره",
+   "fajr": false,
+   "bytes": 6570850,
+   "sha256": "9a1fc9f4db6a8a7948ee6eb4c1d039fb4eaded62d826b71e8b69504fec2a66a7",
+   "url": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/Hassan_Mahmud_Bare_%28%D8%AD%D8%B3%D9%86_%D9%85%D8%AD%D9%85%D9%88%D8%AF_%D8%A8%D8%A7%D8%B1%D9%87%29.mp3"
+  },
+  {
+   "id": "k094",
+   "name": "حسين عفيفي",
+   "fajr": false,
+   "bytes": 3574161,
+   "sha256": "3d3db15f695cfb02c29626c47047a6b019fd09b105289fbe55e0e2c83aaa9bf7",
+   "url": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/Hussain_Afifi_%28%D8%AD%D8%B3%D9%8A%D9%86_%D8%B9%D9%81%D9%8A%D9%81%D9%8A%29.mp3"
+  },
+  {
+   "id": "k095",
+   "name": "حمد الدغريري (١)",
+   "fajr": false,
+   "bytes": 3078763,
+   "sha256": "5b04d2330248fc265358f9c04f1097d09f57e7a394bbd5c50d795368fb02a7f1",
+   "url": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/Hamad_Al_Daghriri_%28%D8%AD%D9%85%D8%AF_%D8%A7%D9%84%D8%AF%D8%BA%D8%B1%D9%8A%D8%B1%D9%8A%29.mp3"
+  },
+  {
+   "id": "k096",
+   "name": "حمد الدغريري (٢)",
+   "fajr": false,
+   "bytes": 619042,
+   "sha256": "fd06889cde10a5b36325fd7bbb93782c48c7c3a59169f63bba43ec9618c09625",
+   "url": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/Hamad_Al_Daghriri_-_HQ_%28%D8%AD%D9%85%D8%AF_%D8%A7%D9%84%D8%AF%D8%BA%D8%B1%D9%8A%D8%B1%D9%8A%29.mp3"
+  },
+  {
+   "id": "k097",
+   "name": "حمدان الملكي - نجران السعودية",
+   "fajr": false,
+   "bytes": 4271573,
+   "sha256": "b8d0b1965c875496e05ef07ab9879150e1e69c320a9cc0dafdd5b83845513fe8",
+   "url": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/Hamdan_Al_Maleke_-_Najran_Saudi_Arabia_%28%D8%AD%D9%85%D8%AF%D8%A7%D9%86_%D8%A7%D9%84%D9%85%D9%84%D9%83%D9%8A_-_%D9%86%D8%AC%D8%B1%D8%A7%D9%86_%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A%D8%A9%29.mp3"
+  },
+  {
+   "id": "k098",
+   "name": "حمزة الحلبي",
+   "fajr": false,
+   "bytes": 969110,
+   "sha256": "982d9bddacb2197c1a3d3e665191f45c90cc7b773b5bbdc37b286eac077a5b89",
+   "url": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/Hamza_Al_Halabea_%28%D8%AD%D9%85%D8%B2%D8%A9_%D8%A7%D9%84%D8%AD%D9%84%D8%A8%D9%8A%29.mp3"
+  },
+  {
+   "id": "k099",
+   "name": "حمزة المجالي",
+   "fajr": false,
+   "bytes": 5587265,
+   "sha256": "6fbac856151079a1e8b05b046a2a19e14c0405c5629841ec543974c48286718e",
+   "url": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/Hamza_Al_Majale_%28%D8%AD%D9%85%D8%B2%D8%A9_%D8%A7%D9%84%D9%85%D8%AC%D8%A7%D9%84%D9%8A%29.mp3"
+  },
+  {
+   "id": "k100",
+   "name": "رابح بن دراح الجزائري",
+   "fajr": false,
+   "bytes": 4174784,
+   "sha256": "8aac52bee9c7ce19caefaf3228864d39c4d45ae05368a51778f9750e97bfd995",
+   "url": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/Rabeh_Ibn_Darah_Al_Jazairi_%28%D8%B1%D8%A7%D8%A8%D8%AD_%D8%A8%D9%86_%D8%AF%D8%B1%D8%A7%D8%AD_%D8%A7%D9%84%D8%AC%D8%B2%D8%A7%D8%A6%D8%B1%D9%8A%29.mp3"
+  },
+  {
+   "id": "k101",
+   "name": "ربيع عبد الرحيم عيسى",
+   "fajr": false,
+   "bytes": 3659977,
+   "sha256": "2d22fb843b6eb821169cf98868d4d14a51867a033763f054be54d94821826399",
+   "url": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/Rabee_Abdul_Raheem_Essa_%28%D8%B1%D8%A8%D9%8A%D8%B9_%D8%B9%D8%A8%D8%AF_%D8%A7%D9%84%D8%B1%D8%AD%D9%8A%D9%85_%D8%B9%D9%8A%D8%B3%D9%89%29.mp3"
+  },
+  {
+   "id": "k102",
+   "name": "رياض الجزائري - الجزائر",
+   "fajr": false,
+   "bytes": 2885125,
+   "sha256": "1fc89abef7d19e050b579cb945676ebbf23a042bc602f04ce17625b030318f8f",
+   "url": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/Riad_Al_Djazairi_-_Algeria_%28%D8%B1%D9%8A%D8%A7%D8%B6_%D8%A7%D9%84%D8%AC%D8%B2%D8%A7%D8%A6%D8%B1%D9%8A_-_%D8%A7%D9%84%D8%AC%D8%B2%D8%A7%D8%A6%D8%B1%29.mp3"
+  },
+  {
+   "id": "k103",
+   "name": "زاهر محمد طريش",
+   "fajr": false,
+   "bytes": 369560,
+   "sha256": "f48fca8e66fb9e82a8353cb2b38baba6261744c091faefb84b36da9f7ee33382",
+   "url": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/Zaher_Muhammad_Taresh_%28%D8%B2%D8%A7%D9%87%D8%B1_%D9%85%D8%AD%D9%85%D8%AF_%D8%B7%D8%B1%D9%8A%D8%B4%29.mp3"
+  },
+  {
+   "id": "k104",
+   "name": "زيد العاطية",
+   "fajr": false,
+   "bytes": 1435597,
+   "sha256": "4c3d88b0e4a177ef55036bf7810ddcf969ee9777e45d63eeb5935833b77fcc18",
+   "url": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/Zayd_Al_Aatya_%28%D8%B2%D9%8A%D8%AF_%D8%A7%D9%84%D8%B9%D8%A7%D8%B7%D9%8A%D8%A9%29.mp3"
+  },
+  {
+   "id": "k105",
+   "name": "سالم حمدة",
+   "fajr": false,
+   "bytes": 1049247,
+   "sha256": "3f39a17ab8634a4c5299ca73be7e63306d1bc92035028d8239dcb901f04fd66b",
+   "url": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/Salem_Hamde_%28%D8%B3%D8%A7%D9%84%D9%85_%D8%AD%D9%85%D8%AF%D8%A9%29.mp3"
+  },
+  {
+   "id": "k106",
+   "name": "سامر الصغير",
+   "fajr": false,
+   "bytes": 3040091,
+   "sha256": "338468fe8ae2237861dccfd9447157b608db579330997b617d67a1d01c0a326b",
+   "url": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/Samer_Al_Sagher_%28%D8%B3%D8%A7%D9%85%D8%B1_%D8%A7%D9%84%D8%B5%D8%BA%D9%8A%D8%B1%29.mp3"
+  },
+  {
+   "id": "k107",
+   "name": "صاحب هاني خطاب - فلسطين",
+   "fajr": false,
+   "bytes": 736254,
+   "sha256": "69a7911a5ea4ca166ec070c449ef5f0f671cb0a01cf733eeb3616c770137cddb",
+   "url": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/Saheb_Hane_Khatab_-_Palestine_%28%D8%B5%D8%A7%D8%AD%D8%A8_%D9%87%D8%A7%D9%86%D9%8A_%D8%AE%D8%B7%D8%A7%D8%A8_-_%D9%81%D9%84%D8%B3%D8%B7%D9%8A%D9%86%29.mp3"
+  },
+  {
+   "id": "k108",
+   "name": "صالح النابت - قطر",
+   "fajr": false,
+   "bytes": 7652293,
+   "sha256": "df960a186a10b2de51d50173bd9246194c0b393a85898cd37e926c5e63d864e8",
+   "url": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/Saleh_Al_Nabet_-_Qatar_%28%D8%B5%D8%A7%D9%84%D8%AD_%D8%A7%D9%84%D9%86%D8%A7%D8%A8%D8%AA_-_%D9%82%D8%B7%D8%B1%29.mp3"
+  },
+  {
+   "id": "k109",
+   "name": "طارق فتح أحمد",
+   "fajr": false,
+   "bytes": 2629435,
+   "sha256": "ca4e38f35c8f65390cf570a5f69e95eacab461a922ffdc656aa4a596d1c5baae",
+   "url": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/Tareq_Fathe_Ahmad_%28%D8%B7%D8%A7%D8%B1%D9%82_%D9%81%D8%AA%D8%AD_%D8%A3%D8%AD%D9%85%D8%AF%29.mp3"
+  },
+  {
+   "id": "k110",
+   "name": "طالب القنوبي",
+   "fajr": false,
+   "bytes": 3015877,
+   "sha256": "e5d55e4c119d118a9377764de6ac18b0abc69e99d4b15358b7bec47571af1e87",
+   "url": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/Taleb_Al_Qanube_%28%D8%B7%D8%A7%D9%84%D8%A8_%D8%A7%D9%84%D9%82%D9%86%D9%88%D8%A8%D9%8A%29.mp3"
+  },
+  {
+   "id": "k111",
+   "name": "طه الجنيد",
+   "fajr": false,
+   "bytes": 3639215,
+   "sha256": "c8c5bcf70f15f8e4623fe6c209b99809bad715ad1ab0fa953a970ff1f0b0747e",
+   "url": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/Taha_Al_Junayd_%28%D8%B7%D9%87_%D8%A7%D9%84%D8%AC%D9%86%D9%8A%D8%AF%29.mp3"
+  },
+  {
+   "id": "k112",
+   "name": "عادل مالك عبدالله المصري",
+   "fajr": false,
+   "bytes": 3869426,
+   "sha256": "c862dc728d94d48772be39c42c593855505451dd2f355988761c8345477243a5",
+   "url": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/Adal_Malek_Abdulah_Al_Massre_%28%D8%B9%D8%A7%D8%AF%D9%84_%D9%85%D8%A7%D9%84%D9%83_%D8%B9%D8%A8%D8%AF%D8%A7%D9%84%D9%84%D9%87_%D8%A7%D9%84%D9%85%D8%B5%D8%B1%D9%8A%29.mp3"
+  },
+  {
+   "id": "k113",
+   "name": "عاصم بخراري - الحرم المكي",
+   "fajr": false,
+   "bytes": 563672,
+   "sha256": "d4085827cd4cd0d51b4b598af9ac4905191b0e90429d689265293b47420a79ad",
+   "url": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/Assem_Bukhrare_-_Al_Haram_Al_Maki_%28%D8%B9%D8%A7%D8%B5%D9%85_%D8%A8%D8%AE%D8%B1%D8%A7%D8%B1%D9%8A_-_%D8%A7%D9%84%D8%AD%D8%B1%D9%85_%D8%A7%D9%84%D9%85%D9%83%D9%8A%29.mp3"
+  },
+  {
+   "id": "k114",
+   "name": "عبد الباسط عبد الصمد - القاهرة",
+   "fajr": false,
+   "bytes": 405582,
+   "sha256": "747c781cc82b83e02561f6dc70873ec86586a01148edd36e9d9c25cec61952f1",
+   "url": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/Abdulbasit_Abdusamad_5_-_Cairo_%28%D8%B9%D8%A8%D8%AF_%D8%A7%D9%84%D8%A8%D8%A7%D8%B3%D8%B7_%D8%B9%D8%A8%D8%AF_%D8%A7%D9%84%D8%B5%D9%85%D8%AF_-_%D8%A7%D9%84%D9%82%D8%A7%D9%87%D8%B1%D8%A9%29.mp3"
+  },
+  {
+   "id": "k115",
+   "name": "عبد الباسط عبد الصمد - فجر مصر (١)",
+   "fajr": true,
+   "bytes": 11744593,
+   "sha256": "4da254fe3d44a990264b7a38c32009d2ea9671f7dcb00828df9a9bc829ba771b",
+   "url": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/Abdulbasit_Abdusamad_6_-_Fajr_Egypt_%28%D8%B9%D8%A8%D8%AF_%D8%A7%D9%84%D8%A8%D8%A7%D8%B3%D8%B7_%D8%B9%D8%A8%D8%AF_%D8%A7%D9%84%D8%B5%D9%85%D8%AF_-_%D9%81%D8%AC%D8%B1_%D9%85%D8%B5%D8%B1%29.mp3"
+  },
+  {
+   "id": "k116",
+   "name": "عبد الباسط عبد الصمد - فجر مصر (٢)",
+   "fajr": true,
+   "bytes": 3095800,
+   "sha256": "1c01b45b4137fa9bba2007ed66ecb321f29631cf545d22105161a8ad69f8e184",
+   "url": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/Abdulbasit_Abdusamad_7_-_Fajr_Egypt_%28%D8%B9%D8%A8%D8%AF_%D8%A7%D9%84%D8%A8%D8%A7%D8%B3%D8%B7_%D8%B9%D8%A8%D8%AF_%D8%A7%D9%84%D8%B5%D9%85%D8%AF_-_%D9%81%D8%AC%D8%B1_%D9%85%D8%B5%D8%B1%29.mp3"
+  },
+  {
+   "id": "k117",
+   "name": "عبد الباسط عبد الصمد - مصر (١)",
+   "fajr": false,
+   "bytes": 489872,
+   "sha256": "7647b908b03ab1944b1497d8cbbd726f26a288435cf35011f26b1593f7d0202d",
+   "url": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/Abdulbasit_Abdusamad_1_-_Egypt_%28%D8%B9%D8%A8%D8%AF_%D8%A7%D9%84%D8%A8%D8%A7%D8%B3%D8%B7_%D8%B9%D8%A8%D8%AF_%D8%A7%D9%84%D8%B5%D9%85%D8%AF_-_%D9%85%D8%B5%D8%B1%29.mp3"
+  },
+  {
+   "id": "k118",
+   "name": "عبد الباسط عبد الصمد - مصر (٢)",
+   "fajr": false,
+   "bytes": 494336,
+   "sha256": "b53d34f3b1a83bb28043810e6965a2a9406d066089c3b5a9b5bc4057fce24913",
+   "url": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/Abdulbasit_Abdusamad_2_-_Egypt_%28%D8%B9%D8%A8%D8%AF_%D8%A7%D9%84%D8%A8%D8%A7%D8%B3%D8%B7_%D8%B9%D8%A8%D8%AF_%D8%A7%D9%84%D8%B5%D9%85%D8%AF_-_%D9%85%D8%B5%D8%B1%29.mp3"
+  },
+  {
+   "id": "k119",
+   "name": "عبد الباسط عبد الصمد - مصر (٣)",
+   "fajr": false,
+   "bytes": 4495998,
+   "sha256": "b18b7becd78d9d5ac5e9b79c3c831682b5aeaeed307ba45a82a382ce43e4cc90",
+   "url": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/Abdulbasit_Abdusamad_3_-_Egypt_%28%D8%B9%D8%A8%D8%AF_%D8%A7%D9%84%D8%A8%D8%A7%D8%B3%D8%B7_%D8%B9%D8%A8%D8%AF_%D8%A7%D9%84%D8%B5%D9%85%D8%AF_-_%D9%85%D8%B5%D8%B1%29.mp3"
+  },
+  {
+   "id": "k120",
+   "name": "عبد الباسط عبد الصمد - مصر (٤)",
+   "fajr": false,
+   "bytes": 4539857,
+   "sha256": "ae1483e797641ddd72d04c8981512e7b02107c4d3bdc2a6cb327a37b911a7537",
+   "url": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/Abdulbasit_Abdusamad_4_-_Egypt_%28%D8%B9%D8%A8%D8%AF_%D8%A7%D9%84%D8%A8%D8%A7%D8%B3%D8%B7_%D8%B9%D8%A8%D8%AF_%D8%A7%D9%84%D8%B5%D9%85%D8%AF_-_%D9%85%D8%B5%D8%B1%29.mp3"
+  },
+  {
+   "id": "k121",
+   "name": "عبد الرزاق صالح - لبنان",
+   "fajr": false,
+   "bytes": 501720,
+   "sha256": "86a4890e5ecfc82ae881905be8d3a411c2253a3500be06905b7f63d9cfeccec4",
+   "url": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/Abd_Alrazaq_Saleh_-_Lebanon_%28%D8%B9%D8%A8%D8%AF_%D8%A7%D9%84%D8%B1%D8%B2%D8%A7%D9%82_%D8%B5%D8%A7%D9%84%D8%AD_-_%D9%84%D8%A8%D9%86%D8%A7%D9%86%29.mp3"
+  },
+  {
+   "id": "k122",
+   "name": "عبد الكريم جابري",
+   "fajr": false,
+   "bytes": 1634867,
+   "sha256": "f6e242fe80d387ca94cf813e6457b928a58ad8c416618a5801b2a34ea973a68a",
+   "url": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/Abdu_Al_Karem_Jabare_%28%D8%B9%D8%A8%D8%AF_%D8%A7%D9%84%D9%83%D8%B1%D9%8A%D9%85_%D8%AC%D8%A7%D8%A8%D8%B1%D9%8A%29.mp3"
+  },
+  {
+   "id": "k123",
+   "name": "عبد المنعم عبد المبدي",
+   "fajr": false,
+   "bytes": 712147,
+   "sha256": "e94dfed769fb6cc6d80d0658b3cac765f4c87aa035a1eaac7ec6a446049b986f",
+   "url": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/Abdel_Moneim_Abdel_Mobdi_%28%D8%B9%D8%A8%D8%AF_%D8%A7%D9%84%D9%85%D9%86%D8%B9%D9%85_%D8%B9%D8%A8%D8%AF_%D8%A7%D9%84%D9%85%D8%A8%D8%AF%D9%8A%29.mp3"
+  },
+  {
+   "id": "k124",
+   "name": "عبدالرحمن العراقي (١)",
+   "fajr": false,
+   "bytes": 3331445,
+   "sha256": "1920a595a3170c0fa610438142d7c55827cb3eaaf3228822f2f114709e7bd0d3",
+   "url": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/Abdul_Rahman_Al_Arake_1_%28%D8%B9%D8%A8%D8%AF%D8%A7%D9%84%D8%B1%D8%AD%D9%85%D9%86_%D8%A7%D9%84%D8%B9%D8%B1%D8%A7%D9%82%D9%8A%29.mp3"
+  },
+  {
+   "id": "k125",
+   "name": "عبدالرحمن العراقي (٢)",
+   "fajr": false,
+   "bytes": 3834703,
+   "sha256": "8921d11e09654d585559b37e598ac87de4a390a9d9869c4f82917b177ccc0e3c",
+   "url": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/Abdul_Rahman_Al_Arake_2_%28%D8%B9%D8%A8%D8%AF%D8%A7%D9%84%D8%B1%D8%AD%D9%85%D9%86_%D8%A7%D9%84%D8%B9%D8%B1%D8%A7%D9%82%D9%8A%29.mp3"
+  },
+  {
+   "id": "k126",
+   "name": "عبدالرحمن العراقي (٣)",
+   "fajr": false,
+   "bytes": 4518049,
+   "sha256": "b16f5f841de92695cc1860e82a81176cb75269e3ec2ff8169b57bb493c892563",
+   "url": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/Abdul_Rahman_Al_Arake_3_%28%D8%B9%D8%A8%D8%AF%D8%A7%D9%84%D8%B1%D8%AD%D9%85%D9%86_%D8%A7%D9%84%D8%B9%D8%B1%D8%A7%D9%82%D9%8A%29.mp3"
+  },
+  {
+   "id": "k127",
+   "name": "عبدالرحمن كساب (١)",
+   "fajr": false,
+   "bytes": 2348776,
+   "sha256": "a4b08171db3f000abc958d4707e07e23d56ff13f77e4e5e4a33e56524ea80fc3",
+   "url": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/Abdul_Rahman_Kassab_1_%28%D8%B9%D8%A8%D8%AF%D8%A7%D9%84%D8%B1%D8%AD%D9%85%D9%86_%D9%83%D8%B3%D8%A7%D8%A8%29.mp3"
+  },
+  {
+   "id": "k128",
+   "name": "عبدالرحمن كساب (٢)",
+   "fajr": false,
+   "bytes": 6632093,
+   "sha256": "624f3a1b18a8d14ffc6cce1328839a741096b732e2963c11dfd571b8c79e4e43",
+   "url": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/Abdul_Rahman_Kassab_2_%28%D8%B9%D8%A8%D8%AF%D8%A7%D9%84%D8%B1%D8%AD%D9%85%D9%86_%D9%83%D8%B3%D8%A7%D8%A8%29.mp3"
+  },
+  {
+   "id": "k129",
+   "name": "عبدالرحمن ماجد",
+   "fajr": false,
+   "bytes": 6566058,
+   "sha256": "08ba04a5652365e777d0218146f5b8aadc41df53068c8133c7ccfe1f74979438",
+   "url": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/Abdul_Rahman_Majde_%28%D8%B9%D8%A8%D8%AF%D8%A7%D9%84%D8%B1%D8%AD%D9%85%D9%86_%D9%85%D8%A7%D8%AC%D8%AF%29.mp3"
+  },
+  {
+   "id": "k130",
+   "name": "عبدالله الذهبي - مصر",
+   "fajr": false,
+   "bytes": 4352156,
+   "sha256": "1ab79c2a417ecd41cbc8fce1ad975133b07e7570e7a43d6916a0c2a11f403983",
+   "url": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/Abdulah_Al_Dahbe_-_Egypt_%28%D8%B9%D8%A8%D8%AF%D8%A7%D9%84%D9%84%D9%87_%D8%A7%D9%84%D8%B0%D9%87%D8%A8%D9%8A_-_%D9%85%D8%B5%D8%B1%29.mp3"
+  },
+  {
+   "id": "k131",
+   "name": "عبدالله الصباوي",
+   "fajr": false,
+   "bytes": 2994542,
+   "sha256": "971562e44b234871c08f17f0745cc179942b1c73912426c4ad9cfaff21326a44",
+   "url": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/Abdulah_Al_Sabaawe_%28%D8%B9%D8%A8%D8%AF%D8%A7%D9%84%D9%84%D9%87_%D8%A7%D9%84%D8%B5%D8%A8%D8%A7%D9%88%D9%8A%29.mp3"
+  },
+  {
+   "id": "k132",
+   "name": "عبدالله المكناوي",
+   "fajr": false,
+   "bytes": 5569239,
+   "sha256": "8d82199cde5cb61e98683b43bd844086090edf386df0c2008cbbcc65cb666211",
+   "url": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/Abdulah_Al_Maknawe_%28%D8%B9%D8%A8%D8%AF%D8%A7%D9%84%D9%84%D9%87_%D8%A7%D9%84%D9%85%D9%83%D9%86%D8%A7%D9%88%D9%8A%29.mp3"
+  },
+  {
+   "id": "k133",
+   "name": "عبدالمجيد السريحي (١)",
+   "fajr": false,
+   "bytes": 828962,
+   "sha256": "d5bb342f3aac4aedbd4ecd948b533332ee89a5c69d547c4ad2d013cbbbd44e6c",
+   "url": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/Abdul_Majid_Al_Surehi_1_%28%D8%B9%D8%A8%D8%AF%D8%A7%D9%84%D9%85%D8%AC%D9%8A%D8%AF_%D8%A7%D9%84%D8%B3%D8%B1%D9%8A%D8%AD%D9%8A%29.mp3"
+  },
+  {
+   "id": "k134",
+   "name": "عبدالمجيد السريحي (٢)",
+   "fajr": false,
+   "bytes": 538407,
+   "sha256": "7a5a48be4e18935ecf4b2817e8009a0028fc54dab38d15aabea516bcf20c27c5",
+   "url": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/Abdul_Majid_Al_Surehi_2_%28%D8%B9%D8%A8%D8%AF%D8%A7%D9%84%D9%85%D8%AC%D9%8A%D8%AF_%D8%A7%D9%84%D8%B3%D8%B1%D9%8A%D8%AD%D9%8A%29.mp3"
+  },
+  {
+   "id": "k135",
+   "name": "عبدالمجيد السريحي (٣)",
+   "fajr": false,
+   "bytes": 3372557,
+   "sha256": "921ba3e5cf1fd9bdd992ad1f6d84e42e6f4b329a9287f122c4a64c36bfbbdb9f",
+   "url": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/Abdul_Majid_Al_Surehi_3_%28%D8%B9%D8%A8%D8%AF%D8%A7%D9%84%D9%85%D8%AC%D9%8A%D8%AF_%D8%A7%D9%84%D8%B3%D8%B1%D9%8A%D8%AD%D9%8A%29.mp3"
+  },
+  {
+   "id": "k136",
+   "name": "عبدالولي الأركاني",
+   "fajr": false,
+   "bytes": 2539982,
+   "sha256": "dc481a35134bf4a8dac1ec624941b82c2c71aed195cfd367394c32145e6df3d8",
+   "url": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/Abdul_Wali_Al_Arkani_%28%D8%B9%D8%A8%D8%AF%D8%A7%D9%84%D9%88%D9%84%D9%8A_%D8%A7%D9%84%D8%A3%D8%B1%D9%83%D8%A7%D9%86%D9%8A%29.mp3"
+  },
+  {
+   "id": "k137",
+   "name": "عثمان المسعمي",
+   "fajr": false,
+   "bytes": 2810994,
+   "sha256": "2a37a66f05b60ffbb61358c1277c7a5b0836ed58b9e102ad9d83f964f8e55737",
+   "url": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/Othman_Al_Masseme_%28%D8%B9%D8%AB%D9%85%D8%A7%D9%86_%D8%A7%D9%84%D9%85%D8%B3%D8%B9%D9%85%D9%8A%29.mp3"
+  },
+  {
+   "id": "k138",
+   "name": "عز الدين عمارنة",
+   "fajr": false,
+   "bytes": 2429885,
+   "sha256": "13df4ba1156c878f140522ba4c845f99bff2e897209ddbe6039d4ea05e484f1e",
+   "url": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/Ezzedine_Amarna_%28%D8%B9%D8%B2_%D8%A7%D9%84%D8%AF%D9%8A%D9%86_%D8%B9%D9%85%D8%A7%D8%B1%D9%86%D8%A9%29.mp3"
+  },
+  {
+   "id": "k139",
+   "name": "علي بن أحمد ملا",
+   "fajr": false,
+   "bytes": 3914232,
+   "sha256": "bbb947d2ad28c085481658f219b1f2c2f9b94b94dc7380e121f5dacaca0d0f6b",
+   "url": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/Ali_Ibn_Ahmad_Mala_-_HQ_%28%D8%B9%D9%84%D9%8A_%D8%A8%D9%86_%D8%A3%D8%AD%D9%85%D8%AF_%D9%85%D9%84%D8%A7%29.mp3"
+  },
+  {
+   "id": "k140",
+   "name": "علي بن أحمد ملا - الحرم المكي (١)",
+   "fajr": false,
+   "bytes": 492824,
+   "sha256": "21814bbe0e34e634894b484c1b9a810d9980331ee51fe19bf0274920191c6271",
+   "url": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/Ali_Ibn_Ahmad_Mala_1_-_Al_Haram_Al_Maki_%28%D8%B9%D9%84%D9%8A_%D8%A8%D9%86_%D8%A3%D8%AD%D9%85%D8%AF_%D9%85%D9%84%D8%A7_-_%D8%A7%D9%84%D8%AD%D8%B1%D9%85_%D8%A7%D9%84%D9%85%D9%83%D9%8A%29.mp3"
+  },
+  {
+   "id": "k141",
+   "name": "علي بن أحمد ملا - الحرم المكي (٢)",
+   "fajr": false,
+   "bytes": 429968,
+   "sha256": "32110a0597f39309b2d384567a4f8c2bc3ec6adc8b502e4fadfc52afb2ec7aef",
+   "url": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/Ali_Ibn_Ahmad_Mala_2_-_Al_Haram_Al_Maki_%28%D8%B9%D9%84%D9%8A_%D8%A8%D9%86_%D8%A3%D8%AD%D9%85%D8%AF_%D9%85%D9%84%D8%A7_-_%D8%A7%D9%84%D8%AD%D8%B1%D9%85_%D8%A7%D9%84%D9%85%D9%83%D9%8A%29.mp3"
+  },
+  {
+   "id": "k142",
+   "name": "علي بن أحمد ملا - الحرم المكي (٣)",
+   "fajr": false,
+   "bytes": 409088,
+   "sha256": "d2aad7b357c0b83c968ceb450c02624febb6c1a7272ce681aa22d88de497d3f4",
+   "url": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/Ali_Ibn_Ahmad_Mala_3_-_Al_Haram_Al_Maki_%28%D8%B9%D9%84%D9%8A_%D8%A8%D9%86_%D8%A3%D8%AD%D9%85%D8%AF_%D9%85%D9%84%D8%A7_-_%D8%A7%D9%84%D8%AD%D8%B1%D9%85_%D8%A7%D9%84%D9%85%D9%83%D9%8A%29.mp3"
+  },
+  {
+   "id": "k143",
+   "name": "علي بن أحمد ملا - الحرم المكي (٤)",
+   "fajr": false,
+   "bytes": 317576,
+   "sha256": "4cc356a512545bb99ed5672c0defb58bf18eda82d14d480ce6d3c9cd5a2362d2",
+   "url": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/Ali_Ibn_Ahmad_Mala_4_-_Al_Haram_Al_Maki_%28%D8%B9%D9%84%D9%8A_%D8%A8%D9%86_%D8%A3%D8%AD%D9%85%D8%AF_%D9%85%D9%84%D8%A7_-_%D8%A7%D9%84%D8%AD%D8%B1%D9%85_%D8%A7%D9%84%D9%85%D9%83%D9%8A%29.mp3"
+  },
+  {
+   "id": "k144",
+   "name": "علي بن أحمد ملا - الحرم المكي (٥)",
+   "fajr": false,
+   "bytes": 409092,
+   "sha256": "49d71d919302e4c20c1011cb9165794286cb051ed7991b331c5e1d72b6cef330",
+   "url": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/Ali_Ibn_Ahmad_Mala_5_-_Al_Haram_Al_Maki_%28%D8%B9%D9%84%D9%8A_%D8%A8%D9%86_%D8%A3%D8%AD%D9%85%D8%AF_%D9%85%D9%84%D8%A7_-_%D8%A7%D9%84%D8%AD%D8%B1%D9%85_%D8%A7%D9%84%D9%85%D9%83%D9%8A%29.mp3"
+  },
+  {
+   "id": "k145",
+   "name": "علي بن أحمد ملا - الحرم المكي (٦)",
+   "fajr": false,
+   "bytes": 354804,
+   "sha256": "4316d0b530a281ecb4ce0ce63679967b78a410be0c3cc0332c012a59e96ec14e",
+   "url": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/Ali_Ibn_Ahmad_Mala_6_-_Al_Haram_Al_Maki_%28%D8%B9%D9%84%D9%8A_%D8%A8%D9%86_%D8%A3%D8%AD%D9%85%D8%AF_%D9%85%D9%84%D8%A7_-_%D8%A7%D9%84%D8%AD%D8%B1%D9%85_%D8%A7%D9%84%D9%85%D9%83%D9%8A%29.mp3"
+  },
+  {
+   "id": "k146",
+   "name": "علي حسن عبد الخالق - قطر",
+   "fajr": false,
+   "bytes": 5379519,
+   "sha256": "1fa4480a94be29507b7f2bb968fd0c6751550a076e160c429992b3672daaf675",
+   "url": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/Ali_Hassan_Abd_Al_Khaliq_-_Qatar_%28%D8%B9%D9%84%D9%8A_%D8%AD%D8%B3%D9%86_%D8%B9%D8%A8%D8%AF_%D8%A7%D9%84%D8%AE%D8%A7%D9%84%D9%82_-_%D9%82%D8%B7%D8%B1%29.mp3"
+  },
+  {
+   "id": "k147",
+   "name": "عمر العمير",
+   "fajr": false,
+   "bytes": 611101,
+   "sha256": "ea10d38c813b8f1d0bf5792260499fb920200e8fc893641194725cb8f4d8e050",
+   "url": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/Omar_Al_Omayr_%28%D8%B9%D9%85%D8%B1_%D8%A7%D9%84%D8%B9%D9%85%D9%8A%D8%B1%29.mp3"
+  },
+  {
+   "id": "k148",
+   "name": "عمر القزابري",
+   "fajr": false,
+   "bytes": 1897034,
+   "sha256": "22202889003280d028a38f36ca32b4e1bf87bf51c3fb72cc0ca026065a606dbd",
+   "url": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/Omar_Al_Kazabri_%28%D8%B9%D9%85%D8%B1_%D8%A7%D9%84%D9%82%D8%B2%D8%A7%D8%A8%D8%B1%D9%8A%29.mp3"
+  },
+  {
+   "id": "k149",
+   "name": "عمران منصور - مصر",
+   "fajr": false,
+   "bytes": 654560,
+   "sha256": "2099f7265064de7743b52a138526f3076483bbd8df75ee6e8680d257f36f842f",
+   "url": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/Omran_Mansur_-_Egypt_%28%D8%B9%D9%85%D8%B1%D8%A7%D9%86_%D9%85%D9%86%D8%B5%D9%88%D8%B1_-_%D9%85%D8%B5%D8%B1%29.mp3"
+  },
+  {
+   "id": "k150",
+   "name": "عمرو صبحي",
+   "fajr": false,
+   "bytes": 3314680,
+   "sha256": "0b49b841bf6e445a9ffd652eb8f1a63d2c9cb2dd8e04b2a6a04259da10bb2af8",
+   "url": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/Omru_Sobhe_%28%D8%B9%D9%85%D8%B1%D9%88_%D8%B5%D8%A8%D8%AD%D9%8A%29.mp3"
+  },
+  {
+   "id": "k151",
+   "name": "عيسى الهجلاوي",
+   "fajr": false,
+   "bytes": 2300307,
+   "sha256": "8e7790724a2043aa2b3faf46d16d6f60d50043c465847f9951c694a42597ca22",
+   "url": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/Issa_Al_Hajlawe_%28%D8%B9%D9%8A%D8%B3%D9%89_%D8%A7%D9%84%D9%87%D8%AC%D9%84%D8%A7%D9%88%D9%8A%29.mp3"
+  },
+  {
+   "id": "k152",
+   "name": "غازي السعدون",
+   "fajr": false,
+   "bytes": 3486242,
+   "sha256": "bdea6ea531ea286bf63c5645a93f72af76ef6b7864b8368e55cf8feb68a3f0d8",
+   "url": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/Ghazi_Al_Saadoun_%28%D8%BA%D8%A7%D8%B2%D9%8A_%D8%A7%D9%84%D8%B3%D8%B9%D8%AF%D9%88%D9%86%29.mp3"
+  },
+  {
+   "id": "k153",
+   "name": "غرم البيشي",
+   "fajr": false,
+   "bytes": 2950836,
+   "sha256": "d50f0f28b2126e9c77d2cd918e33d7a8ef1afe8eb237630544b9b3832733381a",
+   "url": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/Gharm_Al_Bishi_%28%D8%BA%D8%B1%D9%85_%D8%A7%D9%84%D8%A8%D9%8A%D8%B4%D9%8A%29.mp3"
+  },
+  {
+   "id": "k154",
+   "name": "فارس عبد الغني",
+   "fajr": false,
+   "bytes": 4164823,
+   "sha256": "527b8817f2468190b98db6f9c8dcf46d6d729a37545cf671fd9bac56313cf046",
+   "url": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/Fares_Abdul_Ghane_%28%D9%81%D8%A7%D8%B1%D8%B3_%D8%B9%D8%A8%D8%AF_%D8%A7%D9%84%D8%BA%D9%86%D9%8A%29.mp3"
+  },
+  {
+   "id": "k155",
+   "name": "فاروق عبدالرحمن حضراوي - الحرم المكي",
+   "fajr": false,
+   "bytes": 559496,
+   "sha256": "8fbfd34fea5de5a8e32b723f1d7bf750de50190c8e87acd37561708f03033d70",
+   "url": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/Faruq_Abdul_Rahman_Hadrawe_-_Al_Haram_Al_Maki_%28%D9%81%D8%A7%D8%B1%D9%88%D9%82_%D8%B9%D8%A8%D8%AF%D8%A7%D9%84%D8%B1%D8%AD%D9%85%D9%86_%D8%AD%D8%B6%D8%B1%D8%A7%D9%88%D9%8A_-_%D8%A7%D9%84%D8%AD%D8%B1%D9%85_%D8%A7%D9%84%D9%85%D9%83%D9%8A%29.mp3"
+  },
+  {
+   "id": "k156",
+   "name": "فايز عبد السلام",
+   "fajr": false,
+   "bytes": 2123088,
+   "sha256": "e1bc2416cf6d4472e165d0697d8411adcc71f2cd29e3b7196f75faf87ada9380",
+   "url": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/Fayz_Abd_Al_Salam_%28%D9%81%D8%A7%D9%8A%D8%B2_%D8%B9%D8%A8%D8%AF_%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%29.mp3"
+  },
+  {
+   "id": "k157",
+   "name": "فواز فرحان الدماني",
+   "fajr": false,
+   "bytes": 2378528,
+   "sha256": "6a27178310c8c72fbd73cd81078ada6e517af7845616a9b03ae513411ddb117f",
+   "url": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/Fawaz_Farhan_Al_Dumane_%28%D9%81%D9%88%D8%A7%D8%B2_%D9%81%D8%B1%D8%AD%D8%A7%D9%86_%D8%A7%D9%84%D8%AF%D9%85%D8%A7%D9%86%D9%8A%29.mp3"
+  },
+  {
+   "id": "k158",
+   "name": "كمال محمد المرعوش",
+   "fajr": false,
+   "bytes": 5088335,
+   "sha256": "2c44a07b9dbabac37984001ce9c7a0e4db0089c1ddc4ccb1b54fc7f9c012ce78",
+   "url": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/Kamal_Muhammad_Al_Marush_1_%28%D9%83%D9%85%D8%A7%D9%84_%D9%85%D8%AD%D9%85%D8%AF_%D8%A7%D9%84%D9%85%D8%B1%D8%B9%D9%88%D8%B4%29.mp3"
+  },
+  {
+   "id": "k159",
+   "name": "كمال محمد المرعوش - المغرب",
+   "fajr": false,
+   "bytes": 3354741,
+   "sha256": "3af2bb3d04b90e5baaa5f802c6732bb7d70efd428ac0f94922d3f0377b9fb1f5",
+   "url": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/Kamal_Muhammad_Al_Marush_2_-_Morocco_%28%D9%83%D9%85%D8%A7%D9%84_%D9%85%D8%AD%D9%85%D8%AF_%D8%A7%D9%84%D9%85%D8%B1%D8%B9%D9%88%D8%B4_-_%D8%A7%D9%84%D9%85%D8%BA%D8%B1%D8%A8%29.mp3"
+  },
+  {
+   "id": "k160",
+   "name": "لافي العوني",
+   "fajr": false,
+   "bytes": 2241429,
+   "sha256": "f6f453b661f075f756af1c83ce048656dfe0cbf92abdbe5b45b03652330a3bc8",
+   "url": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/Lafi_Al_Awni_%28%D9%84%D8%A7%D9%81%D9%8A_%D8%A7%D9%84%D8%B9%D9%88%D9%86%D9%8A%29.mp3"
+  },
+  {
+   "id": "k161",
+   "name": "ماجد الزامل",
+   "fajr": false,
+   "bytes": 2774457,
+   "sha256": "d15b81149734ef8e6c5e4aef083ed77ef25247a2234748fffdc9bc962f72a5bc",
+   "url": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/Majid_Al_Zamel_%28%D9%85%D8%A7%D8%AC%D8%AF_%D8%A7%D9%84%D8%B2%D8%A7%D9%85%D9%84%29.mp3"
+  },
+  {
+   "id": "k162",
+   "name": "محمد أبو المقارم",
+   "fajr": false,
+   "bytes": 1265080,
+   "sha256": "8046e61a66c2f82a66859e4ae4f74f8d1c375cc14d91cc2deb569f23f3987de4",
+   "url": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/Muhammad_Abu_Al_Maqarem_%28%D9%85%D8%AD%D9%85%D8%AF_%D8%A3%D8%A8%D9%88_%D8%A7%D9%84%D9%85%D9%82%D8%A7%D8%B1%D9%85%29.mp3"
+  },
+  {
+   "id": "k163",
+   "name": "محمد أشرف عوض",
+   "fajr": false,
+   "bytes": 2894643,
+   "sha256": "cb1ede792ed453ef2749d9ebecb21293a350146d15c47987a83bf0989c634e80",
+   "url": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/Muhammad_Ashraf_Aawad_%28%D9%85%D8%AD%D9%85%D8%AF_%D8%A3%D8%B4%D8%B1%D9%81_%D8%B9%D9%88%D8%B6%29.mp3"
+  },
+  {
+   "id": "k164",
+   "name": "محمد إبراهيم إسماعيل عبدالله",
+   "fajr": false,
+   "bytes": 2911433,
+   "sha256": "422a1f1142bc15b4641753e1639f148ce6fe9396eed5a2001a8e494cf5d65e98",
+   "url": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/Muhammed_Ibrahem_Ismael_Abd_Allah_%28%D9%85%D8%AD%D9%85%D8%AF_%D8%A5%D8%A8%D8%B1%D8%A7%D9%87%D9%8A%D9%85_%D8%A5%D8%B3%D9%85%D8%A7%D8%B9%D9%8A%D9%84_%D8%B9%D8%A8%D8%AF%D8%A7%D9%84%D9%84%D9%87%29.mp3"
+  },
+  {
+   "id": "k165",
+   "name": "محمد الدمرداش",
+   "fajr": false,
+   "bytes": 2820682,
+   "sha256": "87031b9f413611479fff443ff3a8b90c265117f5db196f0a2c1ba25ea5d97cff",
+   "url": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/Muhammad_Al_Damradash_%28%D9%85%D8%AD%D9%85%D8%AF_%D8%A7%D9%84%D8%AF%D9%85%D8%B1%D8%AF%D8%A7%D8%B4%29.mp3"
+  },
+  {
+   "id": "k166",
+   "name": "محمد الزاهد",
+   "fajr": false,
+   "bytes": 3882467,
+   "sha256": "428d72726eb2acd0660212b00816f18f80793c7f2a4b4b7b5c211898aaf761d6",
+   "url": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/Muhammad_Al_Zahid_%28%D9%85%D8%AD%D9%85%D8%AF_%D8%A7%D9%84%D8%B2%D8%A7%D9%87%D8%AF%29.mp3"
+  },
+  {
+   "id": "k167",
+   "name": "محمد السيد ماهر",
+   "fajr": false,
+   "bytes": 1516957,
+   "sha256": "b0ec5a388b78d5ab84d20ea39e38436fb0626eba2e8c99c49b86fb0159b73283",
+   "url": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/Muhammad_Al_Saed_Maher_%28%D9%85%D8%AD%D9%85%D8%AF_%D8%A7%D9%84%D8%B3%D9%8A%D8%AF_%D9%85%D8%A7%D9%87%D8%B1%29.mp3"
+  },
+  {
+   "id": "k168",
+   "name": "محمد القرين الملوكي (١)",
+   "fajr": false,
+   "bytes": 8280719,
+   "sha256": "77680b290ee39c075003ffc57a2ccf13096f416dc1dddf5d51efed0b6564e398",
+   "url": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/Muhammad_Al_Kurayne_Al_Maluke_1_%28%D9%85%D8%AD%D9%85%D8%AF_%D8%A7%D9%84%D9%82%D8%B1%D9%8A%D9%86_%D8%A7%D9%84%D9%85%D9%84%D9%88%D9%83%D9%8A%29.mp3"
+  },
+  {
+   "id": "k169",
+   "name": "محمد القرين الملوكي (٢)",
+   "fajr": false,
+   "bytes": 5011441,
+   "sha256": "f84a0e68afe29d7b7e470283d1fc695559986986884d2a9ab0d2a2c5e64533de",
+   "url": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/Muhammad_Al_Kurayne_Al_Maluke_2_%28%D9%85%D8%AD%D9%85%D8%AF_%D8%A7%D9%84%D9%82%D8%B1%D9%8A%D9%86_%D8%A7%D9%84%D9%85%D9%84%D9%88%D9%83%D9%8A%29.mp3"
+  },
+  {
+   "id": "k170",
+   "name": "محمد بن موسى",
+   "fajr": false,
+   "bytes": 1306236,
+   "sha256": "8025557fb8519312995653e287a5843d18cc9524f424b147202455a944d5a1ac",
+   "url": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/Muhammad_Ben_Mussa_%28%D9%85%D8%AD%D9%85%D8%AF_%D8%A8%D9%86_%D9%85%D9%88%D8%B3%D9%89%29.mp3"
+  },
+  {
+   "id": "k171",
+   "name": "محمد حسن الشهاوي",
+   "fajr": false,
+   "bytes": 2541089,
+   "sha256": "58cc301e9ca889b92fd8c249308fd425541f95d7e888412b528adb74eae89fb7",
+   "url": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/Muhammad_Hessen_Al_Shahawe_%28%D9%85%D8%AD%D9%85%D8%AF_%D8%AD%D8%B3%D9%86_%D8%A7%D9%84%D8%B4%D9%87%D8%A7%D9%88%D9%8A%29.mp3"
+  },
+  {
+   "id": "k172",
+   "name": "محمد حمود",
+   "fajr": false,
+   "bytes": 3466898,
+   "sha256": "66b0f7ea94ed6f69a40305077f331b3105f285296249298b43ba3fed1bcae441",
+   "url": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/Muhammad_Hamud_%28%D9%85%D8%AD%D9%85%D8%AF_%D8%AD%D9%85%D9%88%D8%AF%29.mp3"
+  },
+  {
+   "id": "k173",
+   "name": "محمد حمود - كولومبيا",
+   "fajr": false,
+   "bytes": 2788240,
+   "sha256": "dda7d682fc6606c9d86702584b64db3d04fcc18378c73153f4ecd53a37e48611",
+   "url": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/Muhammad_Hamud_-_Colombia_%28%D9%85%D8%AD%D9%85%D8%AF_%D8%AD%D9%85%D9%88%D8%AF_-_%D9%83%D9%88%D9%84%D9%88%D9%85%D8%A8%D9%8A%D8%A7%29.mp3"
+  },
+  {
+   "id": "k174",
+   "name": "محمد خليل رمل - الحرم المكي",
+   "fajr": false,
+   "bytes": 383744,
+   "sha256": "715365c3b80805a6f060db3449d2656a8750410e8d00d7246b244be42af40d19",
+   "url": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/Muhammad_Khaleel_Raml_-_Al_Haram_Al_Maki_%28%D9%85%D8%AD%D9%85%D8%AF_%D8%AE%D9%84%D9%8A%D9%84_%D8%B1%D9%85%D9%84_-_%D8%A7%D9%84%D8%AD%D8%B1%D9%85_%D8%A7%D9%84%D9%85%D9%83%D9%8A%29.mp3"
+  },
+  {
+   "id": "k175",
+   "name": "محمد رفعت - القاهرة",
+   "fajr": false,
+   "bytes": 411318,
+   "sha256": "087aa2b27f1ddf13d699076bb463b8fad5a550996d7fe4132828be4b166de3e3",
+   "url": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/Muhammad_Refaat_-_Cairo_%28%D9%85%D8%AD%D9%85%D8%AF_%D8%B1%D9%81%D8%B9%D8%AA_-_%D8%A7%D9%84%D9%82%D8%A7%D9%87%D8%B1%D8%A9%29.mp3"
+  },
+  {
+   "id": "k176",
+   "name": "محمد رمضان سعد - الحرم المكي",
+   "fajr": false,
+   "bytes": 3515711,
+   "sha256": "dcb40ac5b74eb3a04a9433f69d0f68d8d4bdd5f3743e394679b575f2b5f1dcfd",
+   "url": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/Muhammad_Ramadan_Saad_-_Al_Haram_Al_Maki_%28%D9%85%D8%AD%D9%85%D8%AF_%D8%B1%D9%85%D8%B6%D8%A7%D9%86_%D8%B3%D8%B9%D8%AF_-_%D8%A7%D9%84%D8%AD%D8%B1%D9%85_%D8%A7%D9%84%D9%85%D9%83%D9%8A%29.mp3"
+  },
+  {
+   "id": "k177",
+   "name": "محمد صديق المنشاوي - أفغانستان",
+   "fajr": false,
+   "bytes": 2619286,
+   "sha256": "4f0700f65a25f66820662c003b056c13654a90b2a9b59955b88bb326d2bb0d3c",
+   "url": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/Mohamed_Siddiq_El-Minshawi_-_Afghanistan_%28%D9%85%D8%AD%D9%85%D8%AF_%D8%B5%D8%AF%D9%8A%D9%82_%D8%A7%D9%84%D9%85%D9%86%D8%B4%D8%A7%D9%88%D9%8A_-_%D8%A3%D9%81%D8%BA%D8%A7%D9%86%D8%B3%D8%AA%D8%A7%D9%86%29.mp3"
+  },
+  {
+   "id": "k178",
+   "name": "محمد صديق المنشاوي - مصر (١)",
    "fajr": false,
    "bytes": 503264,
    "sha256": "95b48f013fa9f611922cc9edabc576734fc7e0cf0fce0ccf86c53960b975233a",
-   "url": "https://raw.githubusercontent.com/abodehq/Athan-MP3/cf1a9dd4f1e5e10009439099c5af74479ad332c0/Sounds/Athan%20Mohammad%20Almenshawy.mp3"
+   "url": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/Mohamed_Siddiq_El-Minshawi_-_Egypt_1_%28%D9%85%D8%AD%D9%85%D8%AF_%D8%B5%D8%AF%D9%8A%D9%82_%D8%A7%D9%84%D9%85%D9%86%D8%B4%D8%A7%D9%88%D9%8A_-_%D9%85%D8%B5%D8%B1%29.mp3"
   },
   {
-   "id": "a12",
-   "name": "Mohammad Ref3at",
+   "id": "k179",
+   "name": "محمد صديق المنشاوي - مصر (٢)",
    "fajr": false,
-   "bytes": 407680,
-   "sha256": "39964e1b6df88cfc30e66ca18cbc8efe5829fbf82d24210ebddc3d435eebd96c",
-   "url": "https://raw.githubusercontent.com/abodehq/Athan-MP3/cf1a9dd4f1e5e10009439099c5af74479ad332c0/Sounds/Athan%20Mohammad%20Ref3at.mp3"
+   "bytes": 3955074,
+   "sha256": "c3f91aa3fb93b9e8ce7f9ec5c6f406be67a1fc459def8bd91a5093fb44c66580",
+   "url": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/Mohamed_Siddiq_El-Minshawi_-_Egypt_2_%28%D9%85%D8%AD%D9%85%D8%AF_%D8%B5%D8%AF%D9%8A%D9%82_%D8%A7%D9%84%D9%85%D9%86%D8%B4%D8%A7%D9%88%D9%8A_-_%D9%85%D8%B5%D8%B1%29.mp3"
   },
   {
-   "id": "a13",
-   "name": "Nasser Alqatami",
+   "id": "k180",
+   "name": "محمد صلاح الدين كبارة (١)",
    "fajr": false,
-   "bytes": 1119975,
-   "sha256": "b30f4e2c44d6fcb975d2c2f797590dfb11061b11ab7e8fc5d2cdb3ea86b92fbe",
-   "url": "https://raw.githubusercontent.com/abodehq/Athan-MP3/cf1a9dd4f1e5e10009439099c5af74479ad332c0/Sounds/Athan%20Nasser%20Alqatami.mp3"
+   "bytes": 6204909,
+   "sha256": "f0baa163509019bc9f81e04c520728ec486b42808e35e5fa7f1bd75646f75781",
+   "url": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/Mohammed_Salahuddin_Kabbara_1_%28%D9%85%D8%AD%D9%85%D8%AF_%D8%B5%D9%84%D8%A7%D8%AD_%D8%A7%D9%84%D8%AF%D9%8A%D9%86_%D9%83%D8%A8%D8%A7%D8%B1%D8%A9%29.mp3"
   },
   {
-   "id": "a14",
-   "name": "Suhaib Khatba",
+   "id": "k181",
+   "name": "محمد صلاح الدين كبارة (٢)",
    "fajr": false,
-   "bytes": 733312,
-   "sha256": "6a3bf19385ec0f6ddec32a17effeda8bf90e48988864d1b5de2e2edb42785eb1",
-   "url": "https://raw.githubusercontent.com/abodehq/Athan-MP3/cf1a9dd4f1e5e10009439099c5af74479ad332c0/Sounds/Athan%20Suhaib%20Khatba.mp3"
+   "bytes": 5816207,
+   "sha256": "713d7cb1b008e31003734096b38214ef4d4d46b412e44057adf8a727b27c0b3b",
+   "url": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/Mohammed_Salahuddin_Kabbara_2_%28%D9%85%D8%AD%D9%85%D8%AF_%D8%B5%D9%84%D8%A7%D8%AD_%D8%A7%D9%84%D8%AF%D9%8A%D9%86_%D9%83%D8%A8%D8%A7%D8%B1%D8%A9%29.mp3"
+  },
+  {
+   "id": "k182",
+   "name": "محمد عادل",
+   "fajr": false,
+   "bytes": 1746800,
+   "sha256": "cf344ca7c97177533c2abf061add486b702a86aa3d12b68db15abe5c38b505db",
+   "url": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/Muhammad_Adel_%28%D9%85%D8%AD%D9%85%D8%AF_%D8%B9%D8%A7%D8%AF%D9%84%29.mp3"
+  },
+  {
+   "id": "k183",
+   "name": "محمد عبد الحكم",
+   "fajr": false,
+   "bytes": 2167043,
+   "sha256": "2d0f1faf3e2bee55e71dde581da62c433afc4437338aa4100450060da0335b82",
+   "url": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/Muhammad_Abd_Al_Hakem_%28%D9%85%D8%AD%D9%85%D8%AF_%D8%B9%D8%A8%D8%AF_%D8%A7%D9%84%D8%AD%D9%83%D9%85%29.mp3"
+  },
+  {
+   "id": "k184",
+   "name": "محمد فتحي حنتور",
+   "fajr": false,
+   "bytes": 3113105,
+   "sha256": "36e7374ef233f7ae7f898fa075f8bf649e1a2cc4c04ab107927565b163c95723",
+   "url": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/Muhammad_Fathe_Hantur_%28%D9%85%D8%AD%D9%85%D8%AF_%D9%81%D8%AA%D8%AD%D9%8A_%D8%AD%D9%86%D8%AA%D9%88%D8%B1%29.mp3"
+  },
+  {
+   "id": "k185",
+   "name": "محمد ناجي (١)",
+   "fajr": false,
+   "bytes": 1690531,
+   "sha256": "26a738c149dedd86f7580f37d3e3d14ece5b477528afa723868a07b8b0bae0d0",
+   "url": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/Muhammad_Najee_1_%28%D9%85%D8%AD%D9%85%D8%AF_%D9%86%D8%A7%D8%AC%D9%8A%29.mp3"
+  },
+  {
+   "id": "k186",
+   "name": "محمد ناجي (٢)",
+   "fajr": false,
+   "bytes": 3524964,
+   "sha256": "29effc7bedc623f6713a3a28dac033d60b70b4a7907af8c9b48fa9f3d5142558",
+   "url": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/Muhammad_Najee_2_%28%D9%85%D8%AD%D9%85%D8%AF_%D9%86%D8%A7%D8%AC%D9%8A%29.mp3"
+  },
+  {
+   "id": "k187",
+   "name": "محمد ناجي (٣)",
+   "fajr": false,
+   "bytes": 3277322,
+   "sha256": "45dabfa94d98654e9f02e90f81bd953b1bbba73c0d0db9635ab19947fb7c7245",
+   "url": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/Muhammad_Najee_3_%28%D9%85%D8%AD%D9%85%D8%AF_%D9%86%D8%A7%D8%AC%D9%8A%29.mp3"
+  },
+  {
+   "id": "k188",
+   "name": "محمد ناصر الدين الألباني - الأردن",
+   "fajr": false,
+   "bytes": 1276793,
+   "sha256": "3980d53ba151f6c8bac485e56bb7c101235a43eb1108390d06c637e04596aceb",
+   "url": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/Muhammad_Nasser_Al_Dine_Al_Albane_-_Jordan_%28%D9%85%D8%AD%D9%85%D8%AF_%D9%86%D8%A7%D8%B5%D8%B1_%D8%A7%D9%84%D8%AF%D9%8A%D9%86_%D8%A7%D9%84%D8%A3%D9%84%D8%A8%D8%A7%D9%86%D9%8A_-_%D8%A7%D9%84%D8%A3%D8%B1%D8%AF%D9%86%29.mp3"
+  },
+  {
+   "id": "k189",
+   "name": "محمود الطواخ",
+   "fajr": false,
+   "bytes": 2653025,
+   "sha256": "c713443fb95e9e5e61cf40dcb768e2b2fcf3cf92421df7ce3cda5fac41c254eb",
+   "url": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/Mahmud_Al_Tawakh_1_%28%D9%85%D8%AD%D9%85%D9%88%D8%AF_%D8%A7%D9%84%D8%B7%D9%88%D8%A7%D8%AE%29.mp3"
+  },
+  {
+   "id": "k190",
+   "name": "محمود الطواخ - مسجد الرفاعي القاهرة",
+   "fajr": false,
+   "bytes": 3174554,
+   "sha256": "7ee3e7e5cd811d47685017587f6e8858fd93ce2a6f6b2ea94edea7102542902e",
+   "url": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/Mahmud_Al_Tawakh_2_-_Masjid_Al_Rifai_Cairo_%28%D9%85%D8%AD%D9%85%D9%88%D8%AF_%D8%A7%D9%84%D8%B7%D9%88%D8%A7%D8%AE_-_%D9%85%D8%B3%D8%AC%D8%AF_%D8%A7%D9%84%D8%B1%D9%81%D8%A7%D8%B9%D9%8A_%D8%A7%D9%84%D9%82%D8%A7%D9%87%D8%B1%D8%A9%29.mp3"
+  },
+  {
+   "id": "k191",
+   "name": "محمود الفوازي",
+   "fajr": false,
+   "bytes": 5944936,
+   "sha256": "57ecd09248cb9f0e9f430bf160d7e3139a94a24f23fd14e62a23a6032293390b",
+   "url": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/Mahmoud_Al_Fawazi_%28%D9%85%D8%AD%D9%85%D9%88%D8%AF_%D8%A7%D9%84%D9%81%D9%88%D8%A7%D8%B2%D9%8A%29.mp3"
+  },
+  {
+   "id": "k192",
+   "name": "محمود حجازي",
+   "fajr": false,
+   "bytes": 3434415,
+   "sha256": "d554c26cf82a27b8b07176fd19aa8a3e3835fa93b1cf0b10f5f6470278190ce1",
+   "url": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/Mahmoud_Hijazi_%28%D9%85%D8%AD%D9%85%D9%88%D8%AF_%D8%AD%D8%AC%D8%A7%D8%B2%D9%8A%29.mp3"
+  },
+  {
+   "id": "k193",
+   "name": "محمود خليل الحصري - القاهرة",
+   "fajr": false,
+   "bytes": 258926,
+   "sha256": "98bd35664e8cd84b884b197169d8b01948ea2b9e70e8f652ac2814865d4bc0e4",
+   "url": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/Mahmoud_Khalil_Al_Hussary_-_Cairo_%28%D9%85%D8%AD%D9%85%D9%88%D8%AF_%D8%AE%D9%84%D9%8A%D9%84_%D8%A7%D9%84%D8%AD%D8%B5%D8%B1%D9%8A_-_%D8%A7%D9%84%D9%82%D8%A7%D9%87%D8%B1%D8%A9%29.mp3"
+  },
+  {
+   "id": "k194",
+   "name": "محمود علي البنا - القاهرة",
+   "fajr": false,
+   "bytes": 335954,
+   "sha256": "3d68f1f2bbb979b0666b822524a31a259b90c7318bc2d7390bad68a2544860d9",
+   "url": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/Mahmoud_Ali_Al_Banna_-_Cairo_%28%D9%85%D8%AD%D9%85%D9%88%D8%AF_%D8%B9%D9%84%D9%8A_%D8%A7%D9%84%D8%A8%D9%86%D8%A7_-_%D8%A7%D9%84%D9%82%D8%A7%D9%87%D8%B1%D8%A9%29.mp3"
+  },
+  {
+   "id": "k195",
+   "name": "محمود مصطفى النجار",
+   "fajr": false,
+   "bytes": 2439950,
+   "sha256": "365fc478deab1cc868fdc2003e4c77e259a1b9ed44ce762d63e2a497c659b1fd",
+   "url": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/Mahmud_Mustafa_Al_Najar_%28%D9%85%D8%AD%D9%85%D9%88%D8%AF_%D9%85%D8%B5%D8%B7%D9%81%D9%89_%D8%A7%D9%84%D9%86%D8%AC%D8%A7%D8%B1%29.mp3"
+  },
+  {
+   "id": "k196",
+   "name": "مختار عبد الحميد حافظ",
+   "fajr": false,
+   "bytes": 2987997,
+   "sha256": "11db3ec88fabb56337745080a2424038ab4d636020d345b00bde095dbbe44716",
+   "url": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/Mukhtar_Abelhamed_Hafed_%28%D9%85%D8%AE%D8%AA%D8%A7%D8%B1_%D8%B9%D8%A8%D8%AF_%D8%A7%D9%84%D8%AD%D9%85%D9%8A%D8%AF_%D8%AD%D8%A7%D9%81%D8%B8%29.mp3"
+  },
+  {
+   "id": "k197",
+   "name": "مشاري العفاسي",
+   "fajr": false,
+   "bytes": 621967,
+   "sha256": "2196ad8cf1d7f8ee4377aa5c4ae562a8877594d87b2370488cc6d767113cb66c",
+   "url": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/Mishary_Al_Afasy_-_HQ_%28%D9%85%D8%B4%D8%A7%D8%B1%D9%8A_%D8%A7%D9%84%D8%B9%D9%81%D8%A7%D8%B3%D9%8A%29.mp3"
+  },
+  {
+   "id": "k198",
+   "name": "مشاري راشد العفاسي - الكويت (١)",
+   "fajr": false,
+   "bytes": 1931082,
+   "sha256": "7889fb396f7d29debf1258c4d522d43fe680c786a9d9f06d4542d22cebe58fb8",
+   "url": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/Mishary_Rashid_Alafasy_1_-_Kuwait_%28%D9%85%D8%B4%D8%A7%D8%B1%D9%8A_%D8%B1%D8%A7%D8%B4%D8%AF_%D8%A7%D9%84%D8%B9%D9%81%D8%A7%D8%B3%D9%8A_-_%D8%A7%D9%84%D9%83%D9%88%D9%8A%D8%AA%29.mp3"
+  },
+  {
+   "id": "k199",
+   "name": "مشاري راشد العفاسي - الكويت (٢)",
+   "fajr": false,
+   "bytes": 2062113,
+   "sha256": "7161bae897a2aa49cc1f68716cb0f7cdb916fef167202ec2004dca5f5f65cb9f",
+   "url": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/Mishary_Rashid_Alafasy_2_-_Kuwait_%28%D9%85%D8%B4%D8%A7%D8%B1%D9%8A_%D8%B1%D8%A7%D8%B4%D8%AF_%D8%A7%D9%84%D8%B9%D9%81%D8%A7%D8%B3%D9%8A_-_%D8%A7%D9%84%D9%83%D9%88%D9%8A%D8%AA%29.mp3"
+  },
+  {
+   "id": "k200",
+   "name": "مشاري راشد العفاسي - فجر الكويت (١)",
+   "fajr": true,
+   "bytes": 1503337,
+   "sha256": "23ae76424bb8a4398fc0edde11e6b3d0ff5ca80bcb1e206e691f989179a37045",
+   "url": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/Mishary_Rashid_Alafasy_3_-_Fajr_Kuwait_%28%D9%85%D8%B4%D8%A7%D8%B1%D9%8A_%D8%B1%D8%A7%D8%B4%D8%AF_%D8%A7%D9%84%D8%B9%D9%81%D8%A7%D8%B3%D9%8A_-_%D9%81%D8%AC%D8%B1_%D8%A7%D9%84%D9%83%D9%88%D9%8A%D8%AA%29.mp3"
+  },
+  {
+   "id": "k201",
+   "name": "مشاري راشد العفاسي - فجر الكويت (٢)",
+   "fajr": true,
+   "bytes": 2312715,
+   "sha256": "c2e006d86ef5885848032679a2d33a3fe418342c4f571cafa0a576afd518b18f",
+   "url": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/Mishary_Rashid_Alafasy_4_-_Fajr_Kuwait_%28%D9%85%D8%B4%D8%A7%D8%B1%D9%8A_%D8%B1%D8%A7%D8%B4%D8%AF_%D8%A7%D9%84%D8%B9%D9%81%D8%A7%D8%B3%D9%8A_-_%D9%81%D8%AC%D8%B1_%D8%A7%D9%84%D9%83%D9%88%D9%8A%D8%AA%29.mp3"
+  },
+  {
+   "id": "k202",
+   "name": "مصطفى إسماعيل - مصر",
+   "fajr": false,
+   "bytes": 739896,
+   "sha256": "d769f18083cb05c2a26183d0a8495d4ecd76f60da4fc7013aa71ff313da69992",
+   "url": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/Mustafa_Ismail_-_Egypt_%28%D9%85%D8%B5%D8%B7%D9%81%D9%89_%D8%A5%D8%B3%D9%85%D8%A7%D8%B9%D9%8A%D9%84_-_%D9%85%D8%B5%D8%B1%29.mp3"
+  },
+  {
+   "id": "k203",
+   "name": "مصطفى وليد",
+   "fajr": false,
+   "bytes": 8273830,
+   "sha256": "2338febe1e2d04237f7a0d5d4ca35007ba5988a6ba8935a4aca15c0c72d5b0da",
+   "url": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/Mustafa_Waled_%28%D9%85%D8%B5%D8%B7%D9%81%D9%89_%D9%88%D9%84%D9%8A%D8%AF%29.mp3"
+  },
+  {
+   "id": "k204",
+   "name": "معاذ القاسمي - قطر",
+   "fajr": false,
+   "bytes": 9108675,
+   "sha256": "2287eeb3ced43f5abfb7fad78c6e4553da6408c472066b78c8f6fa5ea769639b",
+   "url": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/Muad_Al_Qaseme_-_Qatar_%28%D9%85%D8%B9%D8%A7%D8%B0_%D8%A7%D9%84%D9%82%D8%A7%D8%B3%D9%85%D9%8A_-_%D9%82%D8%B7%D8%B1%29.mp3"
+  },
+  {
+   "id": "k205",
+   "name": "منصور الزهراني (١)",
+   "fajr": false,
+   "bytes": 2959028,
+   "sha256": "99bc95ab425c94b4d12640735344f7bd4792116a88d4ca54867963cf597ff5a3",
+   "url": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/Mansur_Al_Zahrane_%28%D9%85%D9%86%D8%B5%D9%88%D8%B1_%D8%A7%D9%84%D8%B2%D9%87%D8%B1%D8%A7%D9%86%D9%8A%29.mp3"
+  },
+  {
+   "id": "k206",
+   "name": "منصور الزهراني (٢)",
+   "fajr": false,
+   "bytes": 763133,
+   "sha256": "aeb83a5b267374e34afc3ae1605e7bb8046f6832e2667ffdf1740b9851631cc0",
+   "url": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/Mansur_Al_Zahrane_-_HQ_%28%D9%85%D9%86%D8%B5%D9%88%D8%B1_%D8%A7%D9%84%D8%B2%D9%87%D8%B1%D8%A7%D9%86%D9%8A%29.mp3"
+  },
+  {
+   "id": "k207",
+   "name": "مهدي البشي",
+   "fajr": false,
+   "bytes": 442496,
+   "sha256": "4adb7e77fd39c65068b407389b5ebce6184a1d2bfdfe8661411e5c1eaedbd854",
+   "url": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/Mahde_Al_Bechee_%28%D9%85%D9%87%D8%AF%D9%8A_%D8%A7%D9%84%D8%A8%D8%B4%D9%8A%29.mp3"
+  },
+  {
+   "id": "k208",
+   "name": "ناجي قزاز - المسجد الأقصى القدس",
+   "fajr": false,
+   "bytes": 452864,
+   "sha256": "705f78b53cc9336e9ad0ce145857cbb2804d2a5956d16e8c0d9ddcf4132a90fc",
+   "url": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/Najee_Qazaz_-_Al_Aqsa_Jerusalem_%28%D9%86%D8%A7%D8%AC%D9%8A_%D9%82%D8%B2%D8%A7%D8%B2_-_%D8%A7%D9%84%D9%85%D8%B3%D8%AC%D8%AF_%D8%A7%D9%84%D8%A3%D9%82%D8%B5%D9%89_%D8%A7%D9%84%D9%82%D8%AF%D8%B3%29.mp3"
+  },
+  {
+   "id": "k209",
+   "name": "ناصر العبيد (١)",
+   "fajr": false,
+   "bytes": 4810608,
+   "sha256": "828d74868f18e32a5cf31ec1d2f034e31d6ad50dcc618f96efc041f46a14a852",
+   "url": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/Nasser_Al_Obaid_1_%28%D9%86%D8%A7%D8%B5%D8%B1_%D8%A7%D9%84%D8%B9%D8%A8%D9%8A%D8%AF%29.mp3"
+  },
+  {
+   "id": "k210",
+   "name": "ناصر العبيد (٢)",
+   "fajr": false,
+   "bytes": 2593990,
+   "sha256": "2c1ebf196f378625bfb67b57fa28993e0bbfb5a40757aa8503bc78035b959231",
+   "url": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/Nasser_Al_Obaid_2_%28%D9%86%D8%A7%D8%B5%D8%B1_%D8%A7%D9%84%D8%B9%D8%A8%D9%8A%D8%AF%29.mp3"
+  },
+  {
+   "id": "k211",
+   "name": "ناصر العبيد (٣)",
+   "fajr": false,
+   "bytes": 3518117,
+   "sha256": "f0f0e7068ba4b1147cc6154b84ffbe07b37ebfd96d3c3c0bc677a2d5d9457ab2",
+   "url": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/Nasser_Al_Obaid_3_%28%D9%86%D8%A7%D8%B5%D8%B1_%D8%A7%D9%84%D8%B9%D8%A8%D9%8A%D8%AF%29.mp3"
+  },
+  {
+   "id": "k212",
+   "name": "ناصر القطامي",
+   "fajr": false,
+   "bytes": 530748,
+   "sha256": "f2c7de6ac6cf16fb9067bf5ca5a711d1d5db3b940a98f100dcfcb30d6f3ecf1b",
+   "url": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/Nasser_Al_Qatami_-_HQ_%28%D9%86%D8%A7%D8%B5%D8%B1_%D8%A7%D9%84%D9%82%D8%B7%D8%A7%D9%85%D9%8A%29.mp3"
+  },
+  {
+   "id": "k213",
+   "name": "ناصر القطامي - الرياض",
+   "fajr": false,
+   "bytes": 2176705,
+   "sha256": "9a27e7087ee7b7588c283f814de57f68d2cc506ecf1acbc8be8b4e1066b8a2eb",
+   "url": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/Nasser_Al_Qatami_2_-_Riyadh_%28%D9%86%D8%A7%D8%B5%D8%B1_%D8%A7%D9%84%D9%82%D8%B7%D8%A7%D9%85%D9%8A_-_%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D8%B6%29.mp3"
+  },
+  {
+   "id": "k214",
+   "name": "ناصر القطامي - المملكة العربية السعودية",
+   "fajr": false,
+   "bytes": 2117341,
+   "sha256": "77c9e53d0ad753d61fd0122d211291892e826a64c139422dc274c968c860c3cc",
+   "url": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/Nasser_Al_Qatami_1_-_Saudi_Arabia_%28%D9%86%D8%A7%D8%B5%D8%B1_%D8%A7%D9%84%D9%82%D8%B7%D8%A7%D9%85%D9%8A_-_%D8%A7%D9%84%D9%85%D9%85%D9%84%D9%83%D8%A9_%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9_%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A%D8%A9%29.mp3"
+  },
+  {
+   "id": "k215",
+   "name": "ناصر عبد الجبار - قطر",
+   "fajr": false,
+   "bytes": 6865607,
+   "sha256": "89851318c8460c92aae457e0c1132dabd1229130621ac76f9251ad3af84f683f",
+   "url": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/Nasser_Al_Abd_Al_Jabar_-_Qatar_%28%D9%86%D8%A7%D8%B5%D8%B1_%D8%B9%D8%A8%D8%AF_%D8%A7%D9%84%D8%AC%D8%A8%D8%A7%D8%B1_-_%D9%82%D8%B7%D8%B1%29.mp3"
+  },
+  {
+   "id": "k216",
+   "name": "نايف فداح - الحرم المكي",
+   "fajr": false,
+   "bytes": 421256,
+   "sha256": "d25abc1f50b83e30a2e6fc8addfd0e682de5a84e0f25621f9fac326f52687a83",
+   "url": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/Nayf_Fedah_-_Al_Haram_Al_Maki_%28%D9%86%D8%A7%D9%8A%D9%81_%D9%81%D8%AF%D8%A7%D8%AD_-_%D8%A7%D9%84%D8%AD%D8%B1%D9%85_%D8%A7%D9%84%D9%85%D9%83%D9%8A%29.mp3"
+  },
+  {
+   "id": "k217",
+   "name": "نصر الدين طوبار",
+   "fajr": false,
+   "bytes": 4231673,
+   "sha256": "f05bbb0863c8651fca87aacf3ee25d4f37b0bdd136bf730e8217d2732dd5f831",
+   "url": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/Nasreddine_Toubar_%28%D9%86%D8%B5%D8%B1_%D8%A7%D9%84%D8%AF%D9%8A%D9%86_%D8%B7%D9%88%D8%A8%D8%A7%D8%B1%29.mp3"
+  },
+  {
+   "id": "k218",
+   "name": "نور الدين حمزة المغربي - المسجد الأقصى القدس",
+   "fajr": false,
+   "bytes": 370280,
+   "sha256": "26b78496858579f904c4350c18315b9c4bf95b252875c7a2c0f40f8b5a151957",
+   "url": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/NurDin_Hamza_Al_Maghriby_-_Al_Aqsa_Jerusalem_%28%D9%86%D9%88%D8%B1_%D8%A7%D9%84%D8%AF%D9%8A%D9%86_%D8%AD%D9%85%D8%B2%D8%A9_%D8%A7%D9%84%D9%85%D8%BA%D8%B1%D8%A8%D9%8A_-_%D8%A7%D9%84%D9%85%D8%B3%D8%AC%D8%AF_%D8%A7%D9%84%D8%A3%D9%82%D8%B5%D9%89_%D8%A7%D9%84%D9%82%D8%AF%D8%B3%29.mp3"
+  },
+  {
+   "id": "k219",
+   "name": "هشام خليل",
+   "fajr": false,
+   "bytes": 3121511,
+   "sha256": "067f324b2ab32b62c3116ae4fca47ee44c1abdae9b9e3e178e5e8358454be6f0",
+   "url": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/Hecham_Khalel_%28%D9%87%D8%B4%D8%A7%D9%85_%D8%AE%D9%84%D9%8A%D9%84%29.mp3"
+  },
+  {
+   "id": "k220",
+   "name": "وادي حمد اليماني",
+   "fajr": false,
+   "bytes": 3206036,
+   "sha256": "2ccca7c3b782152da7c9fe10b07bbdd6798d18da2bdd92af18b83a9bbfc2758c",
+   "url": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/Wadi_Hamad_Al-Yamani_%28%D9%88%D8%A7%D8%AF%D9%8A_%D8%AD%D9%85%D8%AF_%D8%A7%D9%84%D9%8A%D9%85%D8%A7%D9%86%D9%8A%29.mp3"
+  },
+  {
+   "id": "k221",
+   "name": "وديع اليمني",
+   "fajr": false,
+   "bytes": 3203702,
+   "sha256": "c76e3e7e344746c0e26ebe2d3134d82cb615b4a91a475aee76fda536ba9cf985",
+   "url": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/Wadi_Al_Yamani_%28%D9%88%D8%AF%D9%8A%D8%B9_%D8%A7%D9%84%D9%8A%D9%85%D9%86%D9%8A%29.mp3"
+  },
+  {
+   "id": "k222",
+   "name": "وليد محساس",
+   "fajr": false,
+   "bytes": 8662123,
+   "sha256": "37d83006fa18c86ad71f79f6554b42dc6566e138ad23bc317c83625d09202ac4",
+   "url": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/Waled_Mahsas_1_%28%D9%88%D9%84%D9%8A%D8%AF_%D9%85%D8%AD%D8%B3%D8%A7%D8%B3%29.mp3"
+  },
+  {
+   "id": "k223",
+   "name": "وليد محساس - الجزائر",
+   "fajr": false,
+   "bytes": 1854437,
+   "sha256": "51739546ce026c37df9fae848f734a35b6792104ec2323f4d938788ac6132732",
+   "url": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/Waled_Mahsas_2_-_Algeria_%28%D9%88%D9%84%D9%8A%D8%AF_%D9%85%D8%AD%D8%B3%D8%A7%D8%B3_-_%D8%A7%D9%84%D8%AC%D8%B2%D8%A7%D8%A6%D8%B1%29.mp3"
+  },
+  {
+   "id": "k224",
+   "name": "ياسر الدوسري - المملكة العربية السعودية",
+   "fajr": false,
+   "bytes": 1462921,
+   "sha256": "cec06ea6481432f497e322021463ad7495f29c9dcc33754945f546868898225d",
+   "url": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/Yasser_Al-Dosari_-_Saudi_Arabia_%28%D9%8A%D8%A7%D8%B3%D8%B1_%D8%A7%D9%84%D8%AF%D9%88%D8%B3%D8%B1%D9%8A_-_%D8%A7%D9%84%D9%85%D9%85%D9%84%D9%83%D8%A9_%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9_%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A%D8%A9%29.mp3"
+  },
+  {
+   "id": "k225",
+   "name": "ياسر الفيلكاوي",
+   "fajr": false,
+   "bytes": 863966,
+   "sha256": "eaf4b2acf58323a36a40578ba4d5cdd44521b76c13d04b83dab15b09acb5ea2d",
+   "url": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/Yasser_Al_Filkawi_%28%D9%8A%D8%A7%D8%B3%D8%B1_%D8%A7%D9%84%D9%81%D9%8A%D9%84%D9%83%D8%A7%D9%88%D9%8A%29.mp3"
+  },
+  {
+   "id": "k226",
+   "name": "ياسر عبدالله الهوري - قطر",
+   "fajr": false,
+   "bytes": 3882513,
+   "sha256": "0c842db3a14c07288812ad208eb6e8eb43f7a55d02a92532198ceada8a42ec25",
+   "url": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/Yasser_Abdu_Allah_Al_Hawre_-_Qatar_%28%D9%8A%D8%A7%D8%B3%D8%B1_%D8%B9%D8%A8%D8%AF%D8%A7%D9%84%D9%84%D9%87_%D8%A7%D9%84%D9%87%D9%88%D8%B1%D9%8A_-_%D9%82%D8%B7%D8%B1%29.mp3"
+  },
+  {
+   "id": "k227",
+   "name": "ياسين الأسف",
+   "fajr": false,
+   "bytes": 1382675,
+   "sha256": "fdcd9825f4c80cdb86f7d373f76102f9621e5b35953d966242d3c4594016bdbd",
+   "url": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/Yaseen_Al_Aassaf_1_%28%D9%8A%D8%A7%D8%B3%D9%8A%D9%86_%D8%A7%D9%84%D8%A3%D8%B3%D9%81%29.mp3"
+  },
+  {
+   "id": "k228",
+   "name": "ياسين الأسف - فجر العراق",
+   "fajr": true,
+   "bytes": 5165716,
+   "sha256": "92ba630836528f30da4647cd93d096abdb8ffd46e3afbea2fbf6276aef105c96",
+   "url": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/Yaseen_Al_Aassaf_2_-_Fajr_Iraq_%28%D9%8A%D8%A7%D8%B3%D9%8A%D9%86_%D8%A7%D9%84%D8%A3%D8%B3%D9%81_-_%D9%81%D8%AC%D8%B1_%D8%A7%D9%84%D8%B9%D8%B1%D8%A7%D9%82%29.mp3"
   }
  ]
 }

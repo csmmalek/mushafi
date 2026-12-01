@@ -19,6 +19,12 @@ import java.util.Locale;
 /** ينطق الصلاة على النبي صوتياً عبر محرّك النطق في الجهاز (يتطلب صوتاً عربياً مثبّتاً). */
 public class SalawatVoiceService extends Service implements TextToSpeech.OnInitListener {
     private TextToSpeech tts;
+    private android.media.MediaPlayer player;
+
+    /** ملف صوت الصلاة على النبي الذي اختاره المستخدم (اختياري). */
+    public static java.io.File customFile(android.content.Context c) {
+        return new java.io.File(c.getFilesDir(), "salawat_voice.audio");
+    }
     private String text;
 
     @Override
@@ -34,6 +40,25 @@ public class SalawatVoiceService extends Service implements TextToSpeech.OnInitL
         if (text == null || text.isEmpty()) {
             stopSelf();
             return START_NOT_STICKY;
+        }
+        java.io.File custom = customFile(this);
+        if (custom.isFile()) {
+            try {
+                player = new android.media.MediaPlayer();
+                player.setAudioAttributes(new AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_MEDIA)
+                        .setContentType(AudioAttributes.CONTENT_TYPE_MUSIC).build());
+                player.setDataSource(custom.getAbsolutePath());
+                player.setOnCompletionListener(mp -> stopSelf());
+                player.setOnErrorListener((mp, w, e) -> {
+                    stopSelf();
+                    return true;
+                });
+                player.setOnPreparedListener(android.media.MediaPlayer::start);
+                player.prepareAsync();
+                return START_NOT_STICKY;
+            } catch (Exception e) {
+                // الملف تالف: ننتقل للنطق الآلي
+            }
         }
         if (tts != null) {
             tts.shutdown();
@@ -77,6 +102,10 @@ public class SalawatVoiceService extends Service implements TextToSpeech.OnInitL
 
     @Override
     public void onDestroy() {
+        if (player != null) {
+            player.release();
+            player = null;
+        }
         if (tts != null) {
             tts.stop();
             tts.shutdown();
