@@ -170,6 +170,19 @@ public class ScreenshotTest {
             Thread.sleep(2000);
             shell("screencap -p /sdcard/shots/main_review.png");
         }
+        com.csm.mushafi.prayer.PrayerPrefs pp = new com.csm.mushafi.prayer.PrayerPrefs(ctx);
+        pp.setLocation(12.78, 45.03);
+        pp.setSalawatMinutes(60);
+        try (ActivityScenario<com.csm.mushafi.PrayerActivity> s = ActivityScenario.launch(
+                new Intent(ctx, com.csm.mushafi.PrayerActivity.class))) {
+            Thread.sleep(1500);
+            shell("screencap -p /sdcard/shots/prayer.png");
+        }
+        try (ActivityScenario<com.csm.mushafi.AdhanActivity> s = ActivityScenario.launch(
+                new Intent(ctx, com.csm.mushafi.AdhanActivity.class))) {
+            Thread.sleep(1500);
+            shell("screencap -p /sdcard/shots/adhan.png");
+        }
         Intent juz2 = new Intent(ctx, PageReaderActivity.class);
         juz2.putExtra(PageReaderActivity.EXTRA_PAGE, 22);
         try (ActivityScenario<PageReaderActivity> s = ActivityScenario.launch(juz2)) {
