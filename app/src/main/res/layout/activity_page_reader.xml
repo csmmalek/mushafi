@@ -205,6 +205,14 @@
                 android:maxLines="1" />
         </LinearLayout>
 
+        <Button
+            android:id="@+id/btn_pick_ayah"
+            style="@style/ChipButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="6dp"
+            android:text="@string/reader_pick_ayah" />
+
         <TextView
             android:id="@+id/page_position"
             android:layout_width="match_parent"

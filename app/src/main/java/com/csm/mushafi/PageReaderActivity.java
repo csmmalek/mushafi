@@ -175,6 +175,7 @@ public class PageReaderActivity extends BaseActivity {
         selectionText = findViewById(R.id.page_selection_text);
         findViewById(R.id.btn_back).setOnClickListener(v -> finish());
         findViewById(R.id.btn_bookmark).setOnClickListener(v -> bookmarkPage());
+        findViewById(R.id.btn_pick_ayah).setOnClickListener(v -> pickAyah());
         findViewById(R.id.btn_sel_copy).setOnClickListener(v -> copySelected());
         findViewById(R.id.btn_sel_share).setOnClickListener(v -> shareSelected());
         findViewById(R.id.btn_sel_bookmark).setOnClickListener(v -> bookmarkSelected());
@@ -396,7 +397,44 @@ public class PageReaderActivity extends BaseActivity {
         return super.dispatchTouchEvent(ev);
     }
 
-    private Bitmap capturePage(int position) {
+    // صور الصفحات الثلاث (السابقة/الحالية/التالية) تُحضَّر مسبقاً وقت الهدوء وتُعاد استعمالها،
+    // فلا يُخصَّص ولا يُرسم شيء ثقيل لحظة بدء السحب.
+    private final Bitmap[] snapBitmaps = new Bitmap[3];
+    private final int[] snapPos = {-1, -1, -1};
+    private final int[] snapVer = new int[3];
+    private int snapVersion = 1;
+    private int prefetchIndex;
+    private final Runnable prefetchStep = new Runnable() {
+        @Override
+        public void run() {
+            if (pager == null || curling || isFinishing() || prefetchIndex >= 3) {
+                return;
+            }
+            int cur = pager.getCurrentItem();
+            int pos = new int[]{cur, cur + 1, cur - 1}[prefetchIndex++];
+            if (pos >= 0 && pos < MushafMeta.PAGES) {
+                snapshot(pos);
+            }
+            main.postDelayed(this, 120);
+        }
+    };
+
+    private void schedulePrefetch() {
+        main.removeCallbacks(prefetchStep);
+        prefetchIndex = 0;
+        main.postDelayed(prefetchStep, 400);
+    }
+
+    private boolean debuggableBuild() {
+        return (getApplicationInfo().flags & android.content.pm.ApplicationInfo.FLAG_DEBUGGABLE) != 0;
+    }
+
+    private Bitmap snapshot(int position) {
+        for (int i = 0; i < 3; i++) {
+            if (snapBitmaps[i] != null && snapPos[i] == position && snapVer[i] == snapVersion) {
+                return snapBitmaps[i];
+            }
+        }
         RecyclerView rv = (RecyclerView) pager.getChildAt(0);
         RecyclerView.ViewHolder h = rv.findViewHolderForAdapterPosition(position);
         int w = pager.getWidth();
@@ -404,7 +442,24 @@ public class PageReaderActivity extends BaseActivity {
         if (h == null || w <= 0 || hgt <= 0) {
             return null;
         }
-        Bitmap b = Bitmap.createBitmap(w, hgt, Bitmap.Config.ARGB_8888);
+        long t0 = System.nanoTime();
+        int cur = pager.getCurrentItem();
+        int slot = -1;
+        for (int i = 0; i < 3; i++) {
+            if (snapBitmaps[i] == null || snapVer[i] != snapVersion
+                    || snapPos[i] < cur - 1 || snapPos[i] > cur + 1) {
+                slot = i;
+                break;
+            }
+        }
+        if (slot < 0) {
+            slot = 0;
+        }
+        Bitmap b = snapBitmaps[slot];
+        if (b == null || b.getWidth() != w || b.getHeight() != hgt) {
+            b = Bitmap.createBitmap(w, hgt, Bitmap.Config.RGB_565);
+            snapBitmaps[slot] = b;
+        }
         Canvas canvas = new Canvas(b);
         View root = (View) pager.getParent();
         if (root.getBackground() != null) {
@@ -413,10 +468,15 @@ public class PageReaderActivity extends BaseActivity {
         }
         View item = h.itemView;
         canvas.save();
-        canvas.translate(-item.getLeft(), -item.getTop());
-        canvas.translate(item.getLeft(), item.getTop());
+        canvas.translate(0, 0);
         item.draw(canvas);
         canvas.restore();
+        snapPos[slot] = position;
+        snapVer[slot] = snapVersion;
+        if (debuggableBuild()) {
+            android.util.Log.w("PERF", "snapshot page " + (position + 1) + " ms="
+                    + (System.nanoTime() - t0) / 1_000_000);
+        }
         return b;
     }
 
@@ -426,8 +486,12 @@ public class PageReaderActivity extends BaseActivity {
         if (other < 0 || other >= MushafMeta.PAGES) {
             return false;
         }
-        Bitmap current = capturePage(pos);
-        Bitmap neighbour = capturePage(other);
+        long t0 = System.nanoTime();
+        Bitmap current = snapshot(pos);
+        Bitmap neighbour = snapshot(other);
+        if (debuggableBuild()) {
+            android.util.Log.w("PERF", "startCurl ms=" + (System.nanoTime() - t0) / 1_000_000);
+        }
         if (current == null || neighbour == null) {
             return false;
         }
@@ -462,6 +526,7 @@ public class PageReaderActivity extends BaseActivity {
 
     @Override
     protected void onDestroy() {
+        main.removeCallbacks(prefetchStep);
         if (soundPool != null) {
             soundPool.release();
             soundPool = null;
@@ -510,6 +575,27 @@ public class PageReaderActivity extends BaseActivity {
 
         adapter = new PageAdapter();
         pager.setAdapter(adapter);
+        adapter.registerAdapterDataObserver(new RecyclerView.AdapterDataObserver() {
+            private void stale() {
+                snapVersion++;
+                schedulePrefetch();
+            }
+
+            @Override
+            public void onChanged() {
+                stale();
+            }
+
+            @Override
+            public void onItemRangeChanged(int positionStart, int itemCount) {
+                stale();
+            }
+
+            @Override
+            public void onItemRangeChanged(int positionStart, int itemCount, Object payload) {
+                stale();
+            }
+        });
         pager.setOffscreenPageLimit(1);
         pager.setUserInputEnabled(false);
         curl = findViewById(R.id.page_curl);
@@ -526,7 +612,7 @@ public class PageReaderActivity extends BaseActivity {
             @Override
             public void onPageSelected(int position) {
                 updatePage(position + 1);
-
+                schedulePrefetch();
             }
         });
         seek.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
@@ -778,6 +864,31 @@ public class PageReaderActivity extends BaseActivity {
                 meta.name(surah), ArabicDigits.format(ayah)));
         selectionBar.setVisibility(View.VISIBLE);
         adapter.notifyItemChanged(selPage - 1);
+    }
+
+    /** نسخ/مشاركة آية: تُختار من قائمة آيات الصفحة الحالية بدل الضغط المطوّل على النص. */
+    private void pickAyah() {
+        if (meta == null || texts == null) {
+            return;
+        }
+        List<int[]> onPage = meta.ayahsOnPage(currentPage);
+        String[] labels = new String[onPage.size()];
+        for (int i = 0; i < labels.length; i++) {
+            int s = onPage.get(i)[0];
+            int a = onPage.get(i)[1];
+            String body = texts[s][a - 1];
+            String head = body.length() > 28 ? body.substring(0, 28) + "…" : body;
+            labels[i] = getString(R.string.pick_ayah_row, meta.name(s), ArabicDigits.format(a), head);
+        }
+        new AlertDialog.Builder(this)
+                .setTitle(R.string.pick_ayah_title)
+                .setItems(labels, (dialog, which) -> {
+                    int[] chosen = onPage.get(which);
+                    selSurah = 0;
+                    selectAyah(chosen[0], chosen[1]);
+                    setMenuOpen(false);
+                })
+                .show();
     }
 
     private void clearSelection() {
@@ -1108,30 +1219,7 @@ public class PageReaderActivity extends BaseActivity {
                 super(view);
                 root = view.findViewById(R.id.page_root);
                 text = view.findViewById(R.id.page_text);
-                final float[] touch = new float[2];
                 text.setOnClickListener(v -> revealMenuButton());
-                text.setOnTouchListener((v, event) -> {
-                    touch[0] = event.getX();
-                    touch[1] = event.getY();
-                    return false;
-                });
-                // ضغط مطوّل على آية: تُحدَّد وتُنسخ مباشرة
-                text.setOnLongClickListener(v -> {
-                    if (quizMode) {
-                        return false;
-                    }
-                    int offset = text.getOffsetForPosition(touch[0], touch[1]);
-                    CharSequence shown = text.getText();
-                    if (offset < 0 || !(shown instanceof Spanned)) {
-                        return false;
-                    }
-                    AyahClick[] hit = ((Spanned) shown).getSpans(offset, offset, AyahClick.class);
-                    if (hit.length == 0) {
-                        return false;
-                    }
-                    selectAyah(hit[0].surah, hit[0].ayah);
-                    return true;
-                });
             }
         }
 

@@ -178,4 +178,7 @@
     <string name="review_all_done">أنهيت مراجعة اليوم. ستظهر آيات جديدة هنا حين يحين موعدها.</string>
     <string name="review_row_title">سورة %1$s، الآية %2$s</string>
     <string name="review_box">المستوى %s</string>
+    <string name="pick_ayah_title">اختر الآية للنسخ أو المشاركة</string>
+    <string name="pick_ayah_row">%1$s %2$s: %3$s</string>
+    <string name="reader_pick_ayah">نسخ أو مشاركة آية</string>
 </resources>
