@@ -1,0 +1,126 @@
+package com.csm.mushafi.prayer;
+
+import android.app.AlarmManager;
+import android.app.PendingIntent;
+import android.content.Context;
+import android.content.Intent;
+import android.os.Build;
+
+import java.util.Calendar;
+import java.util.TimeZone;
+
+/** جدولة منبّهات الصلاة والتذكيرات، وإعادة جدولتها بعد إعادة التشغيل وتغيّر الوقت. */
+public final class PrayerScheduler {
+    public static final String ACTION_PRAYER = "com.csm.mushafi.PRAYER";
+    public static final String ACTION_SALAWAT = "com.csm.mushafi.SALAWAT";
+    public static final String ACTION_DUA = "com.csm.mushafi.DUA";
+
+    private static final int RC_PRAYER = 21;
+    private static final int RC_SALAWAT = 22;
+    private static final int RC_DUA = 23;
+
+    /** لا تذكيرات (صلاة على النبي/أدعية عائمة) بين هذه الساعات المحلية. */
+    public static final int QUIET_FROM_HOUR = 23;
+    public static final int QUIET_TO_HOUR = 5;
+
+    private PrayerScheduler() {
+    }
+
+    public static void rescheduleAll(Context c) {
+        schedulePrayer(c);
+        scheduleReminder(c, ACTION_SALAWAT, RC_SALAWAT, new PrayerPrefs(c).salawatMinutes());
+        scheduleReminder(c, ACTION_DUA, RC_DUA, new PrayerPrefs(c).duaMinutes());
+    }
+
+    /** الصلاة التالية: {الفهرس، الوقت}، أو null بلا موقع. onlyAlerts يقتصر على المفعّلة. */
+    public static long[] next(PrayerPrefs p, long now, boolean onlyAlerts) {
+        if (!p.hasLocation()) {
+            return null;
+        }
+        TimeZone tz = TimeZone.getDefault();
+        Calendar cal = Calendar.getInstance(tz);
+        cal.setTimeInMillis(now);
+        long[] best = null;
+        for (int add = 0; add <= 1; add++) {
+            long[] t = PrayerTimes.compute(cal.get(Calendar.YEAR), cal.get(Calendar.MONTH) + 1,
+                    cal.get(Calendar.DAY_OF_MONTH), p.lat(), p.lon(), tz, p.method(), p.asrFactor());
+            if (t != null) {
+                for (int i = 0; i < PrayerTimes.COUNT; i++) {
+                    if (t[i] > now + 1000 && (!onlyAlerts || p.alertOn(i)) && (best == null || t[i] < best[1])) {
+                        best = new long[]{i, t[i]};
+                    }
+                }
+            }
+            cal.add(Calendar.DAY_OF_MONTH, 1);
+        }
+        return best;
+    }
+
+    public static void schedulePrayer(Context c) {
+        PrayerPrefs p = new PrayerPrefs(c);
+        long[] n = next(p, System.currentTimeMillis(), true);
+        if (n == null) {
+            cancel(c, ACTION_PRAYER, RC_PRAYER);
+            return;
+        }
+        Intent i = intent(c, ACTION_PRAYER).putExtra("idx", (int) n[0]).putExtra("time", n[1]);
+        set(c, i, RC_PRAYER, n[1], true);
+    }
+
+    static void scheduleReminder(Context c, String action, int rc, int minutes) {
+        if (minutes <= 0) {
+            cancel(c, action, rc);
+            return;
+        }
+        long at = afterQuietHours(System.currentTimeMillis() + minutes * 60_000L);
+        set(c, intent(c, action), rc, at, false);
+    }
+
+    /** إن وقع الموعد في ساعات الهدوء يُؤجَّل إلى نهايتها. */
+    public static long afterQuietHours(long t) {
+        Calendar cal = Calendar.getInstance();
+        cal.setTimeInMillis(t);
+        int h = cal.get(Calendar.HOUR_OF_DAY);
+        if (h >= QUIET_FROM_HOUR) {
+            cal.add(Calendar.DAY_OF_MONTH, 1);
+        } else if (h >= QUIET_TO_HOUR) {
+            return t;
+        }
+        cal.set(Calendar.HOUR_OF_DAY, QUIET_TO_HOUR);
+        cal.set(Calendar.MINUTE, 0);
+        cal.set(Calendar.SECOND, 0);
+        cal.set(Calendar.MILLISECOND, 0);
+        return cal.getTimeInMillis();
+    }
+
+    private static Intent intent(Context c, String action) {
+        return new Intent(c, PrayerReceiver.class).setAction(action);
+    }
+
+    private static PendingIntent pending(Context c, Intent i, int rc) {
+        return PendingIntent.getBroadcast(c, rc, i, PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
+    }
+
+    public static boolean canExact(Context c) {
+        AlarmManager am = c.getSystemService(AlarmManager.class);
+        return Build.VERSION.SDK_INT < 31 || am.canScheduleExactAlarms();
+    }
+
+    private static void set(Context c, Intent i, int rc, long at, boolean exact) {
+        AlarmManager am = c.getSystemService(AlarmManager.class);
+        PendingIntent pi = pending(c, i, rc);
+        try {
+            if (exact && canExact(c)) {
+                am.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at, pi);
+            } else {
+                am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at, pi);
+            }
+        } catch (SecurityException e) {
+            am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at, pi);
+        }
+    }
+
+    private static void cancel(Context c, String action, int rc) {
+        c.getSystemService(AlarmManager.class).cancel(pending(c, intent(c, action), rc));
+    }
+}

@@ -1,0 +1,119 @@
+{
+ "source": "https://github.com/abodehq/Athan-MP3",
+ "commit": "cf1a9dd4f1e5e10009439099c5af74479ad332c0",
+ "note": "No license is stated in the source repository; names come from file names.",
+ "items": [
+  {
+   "id": "a01",
+   "name": "Abed Albase6",
+   "fajr": false,
+   "bytes": 403584,
+   "sha256": "73bffee51e6f2d24acd52dd5eb9a1e74d3b3cd3ef6bee2db3f9aec62e6da2fef",
+   "url": "https://raw.githubusercontent.com/abodehq/Athan-MP3/cf1a9dd4f1e5e10009439099c5af74479ad332c0/Sounds/Athan%20Abed%20Albase6.mp3"
+  },
+  {
+   "id": "a02",
+   "name": "Ahmad Nuyne3",
+   "fajr": false,
+   "bytes": 422016,
+   "sha256": "7deb1fff70cee6a848acc2aaf342a5353aec6828e5e57c63f595be8ea5c6c36c",
+   "url": "https://raw.githubusercontent.com/abodehq/Athan-MP3/cf1a9dd4f1e5e10009439099c5af74479ad332c0/Sounds/Athan%20Ahmad%20Nuyne3.mp3"
+  },
+  {
+   "id": "a03",
+   "name": "Al-fajer - Malek chebae",
+   "fajr": true,
+   "bytes": 2008922,
+   "sha256": "89580ee0304ba7812822ba3b2de0cf4a0534bb4a1ee9220c5c98f9075da318c6",
+   "url": "https://raw.githubusercontent.com/abodehq/Athan-MP3/cf1a9dd4f1e5e10009439099c5af74479ad332c0/Sounds/Athan%20Al-fajer%20-%20Malek%20chebae.mp3"
+  },
+  {
+   "id": "a04",
+   "name": "Hamad Deghreri",
+   "fajr": false,
+   "bytes": 1295675,
+   "sha256": "90c46eb25feafdbb590752d16a43d5895f8806ca6454bec567a9ab8ce55cb74d",
+   "url": "https://raw.githubusercontent.com/abodehq/Athan-MP3/cf1a9dd4f1e5e10009439099c5af74479ad332c0/Sounds/Athan%20Hamad%20Deghreri.mp3"
+  },
+  {
+   "id": "a05",
+   "name": "Hamdan Almalki",
+   "fajr": false,
+   "bytes": 4269539,
+   "sha256": "eddf7dfb3b57f08cc3f27ef8d54695e8584faab99824d31835c348698a5e0567",
+   "url": "https://raw.githubusercontent.com/abodehq/Athan-MP3/cf1a9dd4f1e5e10009439099c5af74479ad332c0/Sounds/Athan%20Hamdan%20Almalki.mp3"
+  },
+  {
+   "id": "a06",
+   "name": "Ibrahim Al-Arkani",
+   "fajr": false,
+   "bytes": 1931182,
+   "sha256": "8414483e630efe001e2c29eee3ff02fb62178f37372bf3ef7f24bd386e5c8462",
+   "url": "https://raw.githubusercontent.com/abodehq/Athan-MP3/cf1a9dd4f1e5e10009439099c5af74479ad332c0/Sounds/Athan%20Ibrahim%20Al-Arkani.mp3"
+  },
+  {
+   "id": "a07",
+   "name": "Majed Al-hamathani",
+   "fajr": false,
+   "bytes": 1814571,
+   "sha256": "246b2de1a7a4242bd8005f7ea00c5d89472e453c78c710eadd1879e6f0f6f9d4",
+   "url": "https://raw.githubusercontent.com/abodehq/Athan-MP3/cf1a9dd4f1e5e10009439099c5af74479ad332c0/Sounds/Athan%20Majed%20Al-hamathani.mp3"
+  },
+  {
+   "id": "a08",
+   "name": "Makkah",
+   "fajr": false,
+   "bytes": 405632,
+   "sha256": "4ab22d15fcea1a70f636b50f21e3f82597fa583ec2a21065373b3bde87482647",
+   "url": "https://raw.githubusercontent.com/abodehq/Athan-MP3/cf1a9dd4f1e5e10009439099c5af74479ad332c0/Sounds/Athan%20Makkah.mp3"
+  },
+  {
+   "id": "a09",
+   "name": "Mansoor Az-Zahrani",
+   "fajr": false,
+   "bytes": 1532448,
+   "sha256": "b4d596a8d60f3120ed6a3d0709dd63cd589b35d4bcc9a792bfc74da80f2a14f2",
+   "url": "https://raw.githubusercontent.com/abodehq/Athan-MP3/cf1a9dd4f1e5e10009439099c5af74479ad332c0/Sounds/Athan%20Mansoor%20Az-Zahrani.mp3"
+  },
+  {
+   "id": "a10",
+   "name": "Mishary Alafasi",
+   "fajr": false,
+   "bytes": 1930973,
+   "sha256": "06a9ef43abf7a8907df477a878704d0679d941886273b1a1834e15c2934a1629",
+   "url": "https://raw.githubusercontent.com/abodehq/Athan-MP3/cf1a9dd4f1e5e10009439099c5af74479ad332c0/Sounds/Athan%20Mishary%20Alafasi.mp3"
+  },
+  {
+   "id": "a11",
+   "name": "Mohammad Almenshawy",
+   "fajr": false,
+   "bytes": 503264,
+   "sha256": "95b48f013fa9f611922cc9edabc576734fc7e0cf0fce0ccf86c53960b975233a",
+   "url": "https://raw.githubusercontent.com/abodehq/Athan-MP3/cf1a9dd4f1e5e10009439099c5af74479ad332c0/Sounds/Athan%20Mohammad%20Almenshawy.mp3"
+  },
+  {
+   "id": "a12",
+   "name": "Mohammad Ref3at",
+   "fajr": false,
+   "bytes": 407680,
+   "sha256": "39964e1b6df88cfc30e66ca18cbc8efe5829fbf82d24210ebddc3d435eebd96c",
+   "url": "https://raw.githubusercontent.com/abodehq/Athan-MP3/cf1a9dd4f1e5e10009439099c5af74479ad332c0/Sounds/Athan%20Mohammad%20Ref3at.mp3"
+  },
+  {
+   "id": "a13",
+   "name": "Nasser Alqatami",
+   "fajr": false,
+   "bytes": 1119975,
+   "sha256": "b30f4e2c44d6fcb975d2c2f797590dfb11061b11ab7e8fc5d2cdb3ea86b92fbe",
+   "url": "https://raw.githubusercontent.com/abodehq/Athan-MP3/cf1a9dd4f1e5e10009439099c5af74479ad332c0/Sounds/Athan%20Nasser%20Alqatami.mp3"
+  },
+  {
+   "id": "a14",
+   "name": "Suhaib Khatba",
+   "fajr": false,
+   "bytes": 733312,
+   "sha256": "6a3bf19385ec0f6ddec32a17effeda8bf90e48988864d1b5de2e2edb42785eb1",
+   "url": "https://raw.githubusercontent.com/abodehq/Athan-MP3/cf1a9dd4f1e5e10009439099c5af74479ad332c0/Sounds/Athan%20Suhaib%20Khatba.mp3"
+  }
+ ]
+}

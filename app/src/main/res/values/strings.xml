@@ -181,4 +181,77 @@
     <string name="pick_ayah_title">اختر الآية للنسخ أو المشاركة</string>
     <string name="pick_ayah_row">%1$s %2$s: %3$s</string>
     <string name="reader_pick_ayah">نسخ أو مشاركة آية</string>
+
+    <string name="btn_prayer">أوقات الصلاة</string>
+    <string name="adhan_title">أصوات الأذان</string>
+    <string name="adhan_stop">إيقاف</string>
+    <string name="channel_prayer">تنبيهات الصلاة</string>
+    <string name="channel_adhan">تشغيل الأذان</string>
+    <string name="channel_remind">تذكير الصلاة على النبي والأدعية</string>
+    <string name="channel_overlay">الأدعية العائمة</string>
+    <string name="notif_prayer_title">حان وقت صلاة %1$s</string>
+    <string name="notif_sunrise">وقت الشروق</string>
+    <string name="notif_prayer_text">حان الآن موعد الصلاة حسب موقعك</string>
+    <string name="notif_adhan_playing">يُرفع الأذان…</string>
+    <string name="notif_salawat_title">الصلاة على النبي ﷺ</string>
+    <string name="notif_dua_title">دعاء</string>
+    <string-array name="prayer_names">
+        <item>الفجر</item>
+        <item>الشروق</item>
+        <item>الظهر</item>
+        <item>العصر</item>
+        <item>المغرب</item>
+        <item>العشاء</item>
+    </string-array>
+    <string-array name="prayer_methods">
+        <item>أم القرى (مكة)</item>
+        <item>رابطة العالم الإسلامي</item>
+        <item>الهيئة المصرية العامة للمساحة</item>
+        <item>جامعة العلوم الإسلامية بكراتشي</item>
+        <item>أمريكا الشمالية (ISNA)</item>
+    </string-array>
+    <string name="prayer_no_location">حدّد موقعك لحساب أوقات الصلاة</string>
+    <string name="prayer_locate">تحديد موقعي</string>
+    <string name="prayer_locating">جارٍ تحديد الموقع…</string>
+    <string name="prayer_locate_fail">تعذّر تحديد الموقع. فعّل خدمة الموقع وأعد المحاولة، أو أدخل الإحداثيات يدوياً.</string>
+    <string name="prayer_manual">إدخال الإحداثيات يدوياً</string>
+    <string name="prayer_lat_hint">خط العرض (مثال 12.78)</string>
+    <string name="prayer_lon_hint">خط الطول (مثال 45.03)</string>
+    <string name="prayer_location_format">الموقع: %1$s ، %2$s</string>
+    <string name="prayer_next_format">الصلاة التالية: %1$s عند %2$s</string>
+    <string name="prayer_method">طريقة الحساب</string>
+    <string name="prayer_asr">مذهب العصر</string>
+    <string name="prayer_asr_jumhur">الجمهور (ظل المثل)</string>
+    <string name="prayer_asr_hanafi">الحنفي (ظل المثلين)</string>
+    <string name="prayer_alerts">التنبيه عند دخول الوقت</string>
+    <string name="prayer_adhan_pick">صوت الأذان</string>
+    <string name="prayer_adhan_none">لم يُختر صوت (إشعار بنغمة افتراضية)</string>
+    <string name="prayer_reminders">التذكيرات</string>
+    <string name="prayer_salawat">تذكير الصلاة على النبي ﷺ</string>
+    <string name="prayer_dua_float">أدعية عائمة فوق التطبيقات</string>
+    <string name="prayer_every_format">كل %1$s</string>
+    <string name="prayer_off">متوقف</string>
+    <string name="prayer_overlay_perm">يتطلب السماح بالعرض فوق التطبيقات</string>
+    <string name="prayer_overlay_grant">منح الإذن</string>
+    <string name="prayer_exact_note">لدقّة التنبيه اسمح للتطبيق بالمنبّهات الدقيقة من إعدادات النظام.</string>
+    <string name="prayer_exact_grant">فتح إعدادات المنبّهات</string>
+    <string name="prayer_quiet_note">لا تصل التذكيرات بين الحادية عشرة ليلاً والخامسة فجراً.</string>
+    <string name="prayer_notif_denied">الإشعارات غير مسموحة لهذا التطبيق.</string>
+    <string name="prayer_hint_stale">أوقات تقديرية محسوبة فلكياً، وقد تختلف دقائق عن التقويم الرسمي لبلدك.</string>
+    <string name="adhan_download">تنزيل</string>
+    <string name="adhan_use">اختيار</string>
+    <string name="adhan_selected">محدّد</string>
+    <string name="adhan_selected_fajr">أذان الفجر</string>
+    <string name="adhan_play">استماع</string>
+    <string name="adhan_pause">إيقاف الاستماع</string>
+    <string name="adhan_delete">حذف</string>
+    <string name="adhan_downloading_format">جارٍ التنزيل %1$s٪</string>
+    <string name="adhan_error_format">فشل التنزيل: %1$s</string>
+    <string name="adhan_as_fajr">لأذان الفجر</string>
+    <string name="adhan_size_format">%1$s م.ب</string>
+    <string name="adhan_licence_note">ملفات الأذان من مستودع عام لا يذكر ترخيصاً صريحاً؛ للاستخدام الشخصي حتى يُتحقق من الترخيص.</string>
+    <string name="prayer_am">ص</string>
+    <string name="prayer_pm">م</string>
+    <string name="prayer_hours">ساعة</string>
+    <string name="prayer_minutes">دقيقة</string>
 </resources>
