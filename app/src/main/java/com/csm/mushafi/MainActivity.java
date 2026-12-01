@@ -87,6 +87,11 @@ public class MainActivity extends BaseActivity {
         showContinueLabel();
         loadQuran();
         com.csm.mushafi.prayer.PrayerScheduler.rescheduleAll(this);
+        if (new ReadingPrefs(this).appTheme() == AppThemes.RAMADAN) {
+            findViewById(R.id.ornament_bar).setVisibility(View.VISIBLE);
+            swing(findViewById(R.id.lantern_start), 0);
+            swing(findViewById(R.id.lantern_end), 900);
+        }
     }
 
     @Override
@@ -168,5 +173,23 @@ public class MainActivity extends BaseActivity {
         findViewById(R.id.btn_search).setEnabled(enabled);
         findViewById(R.id.btn_khatmah).setEnabled(enabled);
         findViewById(R.id.btn_bookmarks).setEnabled(enabled);
+    }
+
+    /** الفانوس يتأرجح برفق من نقطة تعليقه. */
+    private void swing(View lantern, long delay) {
+        lantern.post(() -> {
+            lantern.setPivotX(lantern.getWidth() / 2f);
+            lantern.setPivotY(0f);
+            if (com.csm.mushafi.view.Motion.reduced(this)) {
+                return;
+            }
+            android.animation.ObjectAnimator a = android.animation.ObjectAnimator.ofFloat(lantern, View.ROTATION, -4f, 4f);
+            a.setDuration(2800);
+            a.setStartDelay(delay);
+            a.setRepeatMode(android.animation.ValueAnimator.REVERSE);
+            a.setRepeatCount(android.animation.ValueAnimator.INFINITE);
+            a.setInterpolator(new android.view.animation.AccelerateDecelerateInterpolator());
+            a.start();
+        });
     }
 }

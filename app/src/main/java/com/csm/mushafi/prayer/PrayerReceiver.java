@@ -60,6 +60,14 @@ public class PrayerReceiver extends BroadcastReceiver {
         PrayerPrefs p = new PrayerPrefs(c);
         PrayerScheduler.scheduleReminder(c, PrayerScheduler.ACTION_SALAWAT, 22, p.salawatMinutes());
         String text = DuaPicker.salawatText(c);
+        if (p.salawatVoice() && text != null) {
+            try {
+                c.startForegroundService(new Intent(c, SalawatVoiceService.class)
+                        .putExtra("text", DuaPicker.shortSalawat(text)));
+            } catch (RuntimeException ignored) {
+                // يبقى الإشعار المكتوب
+            }
+        }
         if (text != null) {
             Notifier.notifyText(c, Notifier.ID_SALAWAT, c.getString(R.string.notif_salawat_title), text);
         }

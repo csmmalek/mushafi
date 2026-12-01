@@ -40,7 +40,13 @@
                     <corners android:radius="28dp" />
                 </shape>
             </item>
-        </layer-list>
+            <item android:gravity="top" android:height="2dp" android:left="20dp" android:right="20dp" android:top="1dp">
+        <shape android:shape="rectangle">
+            <gradient android:angle="0" android:startColor="#00FFFFFF" android:centerColor="#B3FFFFFF" android:endColor="#00FFFFFF" />
+            <corners android:radius="1dp" />
+        </shape>
+    </item>
+</layer-list>
     </item>
 </selector>
     </item>

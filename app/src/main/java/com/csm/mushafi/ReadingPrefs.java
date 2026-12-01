@@ -77,6 +77,9 @@ final class ReadingPrefs {
     }
 
     int appTheme() {
+        if (!prefs.getBoolean("ramadan_default", false)) {
+            prefs.edit().putBoolean("ramadan_default", true).putInt("app_theme", AppThemes.RAMADAN).apply();
+        }
         return Math.max(0, Math.min(AppThemes.COUNT - 1, prefs.getInt("app_theme", 0)));
     }
 

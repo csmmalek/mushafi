@@ -95,4 +95,13 @@ public final class PrayerPrefs {
     public void setDuaMinutes(int m) {
         p.edit().putInt("dua", m).apply();
     }
+
+    /** نطق «اللهم صل على محمد» صوتياً مع تذكير الصلاة على النبي. */
+    public boolean salawatVoice() {
+        return p.getBoolean("salawat_voice", true);
+    }
+
+    public void setSalawatVoice(boolean on) {
+        p.edit().putBoolean("salawat_voice", on).apply();
+    }
 }

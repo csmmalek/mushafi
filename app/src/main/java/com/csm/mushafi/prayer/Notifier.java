@@ -31,6 +31,7 @@ public final class Notifier {
     public static final int ID_SALAWAT = 4103;
     public static final int ID_OVERLAY = 4104;
     public static final int ID_DUA = 4105;
+    public static final int ID_SALAWAT_VOICE = 4106;
 
     private Notifier() {
     }

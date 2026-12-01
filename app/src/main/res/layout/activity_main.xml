@@ -14,7 +14,42 @@
         android:paddingTop="40dp"
         android:paddingBottom="32dp">
 
+        <FrameLayout
+            android:id="@+id/ornament_bar"
+            android:layout_width="match_parent"
+            android:layout_height="112dp"
+            android:layout_marginTop="-16dp"
+            android:visibility="gone">
+
+            <ImageView
+                android:id="@+id/lantern_start"
+                android:layout_width="44dp"
+                android:layout_height="96dp"
+                android:layout_gravity="top|start"
+                android:layout_marginStart="12dp"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ornament_lantern" />
+
+            <ImageView
+                android:layout_width="72dp"
+                android:layout_height="72dp"
+                android:layout_gravity="top|center_horizontal"
+                android:layout_marginTop="12dp"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ornament_crescent" />
+
+            <ImageView
+                android:id="@+id/lantern_end"
+                android:layout_width="44dp"
+                android:layout_height="96dp"
+                android:layout_gravity="top|end"
+                android:layout_marginEnd="12dp"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ornament_lantern" />
+        </FrameLayout>
+
         <TextView
+            android:id="@+id/title_text"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:gravity="center"
@@ -50,7 +85,7 @@
             android:text="@string/btn_retry"
             android:visibility="gone" />
 
-        <Button
+        <com.csm.mushafi.view.ShimmerButton
             android:id="@+id/btn_continue"
             android:layout_width="match_parent"
             android:layout_height="84dp"
