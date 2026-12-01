@@ -24,12 +24,14 @@ import android.widget.Toast;
 
 import com.csm.mushafi.view.Motion;
 import com.csm.mushafi.prayer.AdhanCatalogue;
+import com.csm.mushafi.prayer.CityList;
 import com.csm.mushafi.prayer.Notifier;
 import com.csm.mushafi.prayer.PrayerPrefs;
 import com.csm.mushafi.prayer.PrayerScheduler;
 import com.csm.mushafi.prayer.PrayerTimes;
 import com.csm.mushafi.quran.ArabicDigits;
 
+import java.io.File;
 import java.text.SimpleDateFormat;
 import java.util.Calendar;
 import java.util.Date;
@@ -40,6 +42,7 @@ import java.util.TimeZone;
 public class PrayerActivity extends BaseActivity {
     private static final int REQ_LOC = 71;
     private static final int REQ_NOTIF = 72;
+    private static final int REQ_AUDIO = 73;
     private static final int[] MINUTES = {0, 15, 30, 60, 120, 240};
 
     private PrayerPrefs prefs;
@@ -138,8 +141,8 @@ public class PrayerActivity extends BaseActivity {
                         Notifier.prayerName(this, (int) next[0]), fmt(next[1])), 18, primary, true));
             }
             Calendar c = Calendar.getInstance();
-            long[] t = PrayerTimes.compute(c.get(Calendar.YEAR), c.get(Calendar.MONTH) + 1, c.get(Calendar.DAY_OF_MONTH),
-                    prefs.lat(), prefs.lon(), TimeZone.getDefault(), prefs.method(), prefs.asrFactor());
+            long[] t = PrayerScheduler.timesFor(prefs, c.get(Calendar.YEAR), c.get(Calendar.MONTH) + 1,
+                    c.get(Calendar.DAY_OF_MONTH));
             if (t != null) {
                 for (int i = 0; i < PrayerTimes.COUNT; i++) {
                     body.addView(prayerRow(i, t[i], primary, muted));
@@ -148,12 +151,13 @@ public class PrayerActivity extends BaseActivity {
             body.addView(text(getString(R.string.prayer_hint_stale), 12, muted, false));
         }
 
+        body.addView(chip(prefs.city().isEmpty() ? getString(R.string.prayer_pick_city)
+                : getString(R.string.prayer_city_format, prefs.city()), v -> pickCountry()));
         body.addView(chip(getString(R.string.prayer_locate), v -> locate()));
-        body.addView(chip(getString(R.string.prayer_manual), v -> manual()));
-        if (prefs.hasLocation()) {
-            body.addView(text(getString(R.string.prayer_location_format,
-                    String.format(Locale.US, "%.2f", prefs.lat()), String.format(Locale.US, "%.2f", prefs.lon())), 12, muted, false));
+        if (prefs.hasLocation() && prefs.city().isEmpty()) {
+            body.addView(text(getString(R.string.prayer_gps_note), 12, muted, false));
         }
+        body.addView(text(getString(R.string.prayer_tap_to_adjust), 12, muted, false));
 
         body.addView(section(getString(R.string.prayer_method)));
         String[] methods = getResources().getStringArray(R.array.prayer_methods);
@@ -194,6 +198,17 @@ public class PrayerActivity extends BaseActivity {
                             .putExtra("text", com.csm.mushafi.prayer.DuaPicker.shortSalawat(full)));
                 } catch (RuntimeException ignored) {
                 }
+            }
+        }));
+        File custom = com.csm.mushafi.prayer.SalawatVoiceService.customFile(this);
+        body.addView(chip(custom.isFile() ? getString(R.string.prayer_voice_remove) : getString(R.string.prayer_voice_pick), v -> {
+            if (custom.isFile()) {
+                //noinspection ResultOfMethodCallIgnored
+                custom.delete();
+                render();
+            } else {
+                Intent i = new Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType("audio/*");
+                startActivityForResult(i, REQ_AUDIO);
             }
         }));
         body.addView(text(getString(R.string.prayer_voice_note), 12, muted, false));
@@ -242,9 +257,15 @@ public class PrayerActivity extends BaseActivity {
             prefs.setAlert(i, on);
             PrayerScheduler.schedulePrayer(this);
         });
+        int off = prefs.offset(i);
+        if (off != 0) {
+            tm.setText(fmt(time) + "  (" + (off > 0 ? "+" : "−") + ArabicDigits.format(Math.abs(off)) + ")");
+        }
         row.addView(name);
         row.addView(tm);
         row.addView(sw);
+        row.setClickable(true);
+        row.setOnClickListener(v -> adjust(i));
         return row;
     }
 
@@ -271,32 +292,56 @@ public class PrayerActivity extends BaseActivity {
         }).show();
     }
 
-    private void manual() {
+    private void pickCountry() {
+        java.util.List<CityList.Country> all = CityList.load(this);
+        String[] names = new String[all.size()];
+        for (int i = 0; i < names.length; i++) {
+            names[i] = all.get(i).name;
+        }
+        new AlertDialog.Builder(this).setTitle(R.string.prayer_pick_country).setItems(names, (d, w) -> pickCity(all.get(w))).show();
+    }
+
+    private void pickCity(CityList.Country country) {
+        String[] names = new String[country.cities.size()];
+        for (int i = 0; i < names.length; i++) {
+            names[i] = country.cities.get(i).name;
+        }
+        new AlertDialog.Builder(this).setTitle(country.name).setItems(names, (d, w) -> {
+            CityList.City c = country.cities.get(w);
+            prefs.setLocation(c.lat, c.lon);
+            prefs.setCity(c.name);
+            changed();
+        }).show();
+    }
+
+    /** تعديل يدوي لوقت صلاة بالدقائق (-60…+60). */
+    private void adjust(int prayer) {
+        android.widget.NumberPicker np = new android.widget.NumberPicker(this);
+        np.setMinValue(0);
+        np.setMaxValue(120);
+        String[] labels = new String[121];
+        for (int i = 0; i <= 120; i++) {
+            int v = i - 60;
+            labels[i] = (v > 0 ? "+" : v < 0 ? "−" : "") + ArabicDigits.format(Math.abs(v)) + " " + getString(R.string.prayer_minutes);
+        }
+        np.setDisplayedValues(labels);
+        np.setValue(prefs.offset(prayer) + 60);
+        np.setWrapSelectorWheel(false);
         LinearLayout box = new LinearLayout(this);
-        box.setOrientation(LinearLayout.VERTICAL);
-        box.setPadding(dp(20), dp(8), dp(20), 0);
-        EditText la = new EditText(this);
-        la.setHint(R.string.prayer_lat_hint);
-        la.setInputType(InputType.TYPE_CLASS_NUMBER | InputType.TYPE_NUMBER_FLAG_DECIMAL | InputType.TYPE_NUMBER_FLAG_SIGNED);
-        EditText lo = new EditText(this);
-        lo.setHint(R.string.prayer_lon_hint);
-        lo.setInputType(la.getInputType());
-        box.addView(la);
-        box.addView(lo);
-        new AlertDialog.Builder(this).setView(box).setPositiveButton(R.string.btn_save, (d, w) -> {
-            try {
-                double lat = Double.parseDouble(la.getText().toString().trim());
-                double lon = Double.parseDouble(lo.getText().toString().trim());
-                if (Math.abs(lat) <= 66 && Math.abs(lon) <= 180) {
-                    prefs.setLocation(lat, lon);
+        box.setGravity(Gravity.CENTER);
+        box.addView(np);
+        new AlertDialog.Builder(this)
+                .setTitle(getString(R.string.prayer_adjust_title, Notifier.prayerName(this, prayer)))
+                .setView(box)
+                .setPositiveButton(R.string.btn_save, (d, w) -> {
+                    prefs.setOffset(prayer, np.getValue() - 60);
                     changed();
-                } else {
-                    Toast.makeText(this, R.string.prayer_locate_fail, Toast.LENGTH_LONG).show();
-                }
-            } catch (NumberFormatException e) {
-                Toast.makeText(this, R.string.prayer_locate_fail, Toast.LENGTH_LONG).show();
-            }
-        }).setNegativeButton(R.string.btn_cancel, null).show();
+                })
+                .setNeutralButton(R.string.prayer_adjust_reset, (d, w) -> {
+                    prefs.setOffset(prayer, 0);
+                    changed();
+                })
+                .setNegativeButton(R.string.btn_cancel, null).show();
     }
 
     private void locate() {
@@ -340,6 +385,7 @@ public class PrayerActivity extends BaseActivity {
 
     private void useLocation(Location l) {
         prefs.setLocation(l.getLatitude(), l.getLongitude());
+        prefs.setCity("");
         changed();
     }
 
@@ -349,6 +395,31 @@ public class PrayerActivity extends BaseActivity {
         if (code == REQ_LOC && res.length > 0 && res[0] == PackageManager.PERMISSION_GRANTED) {
             locate();
         } else if (code == REQ_NOTIF) {
+            render();
+        }
+    }
+
+    @Override
+    protected void onActivityResult(int code, int result, Intent data) {
+        super.onActivityResult(code, result, data);
+        if (code == REQ_AUDIO && result == RESULT_OK && data != null && data.getData() != null) {
+            try (java.io.InputStream in = getContentResolver().openInputStream(data.getData());
+                 java.io.FileOutputStream out = new java.io.FileOutputStream(com.csm.mushafi.prayer.SalawatVoiceService.customFile(this))) {
+                byte[] buf = new byte[16384];
+                int n;
+                long total = 0;
+                while (in != null && (n = in.read(buf)) > 0) {
+                    total += n;
+                    if (total > 8L * 1024 * 1024) {
+                        throw new java.io.IOException("too large");
+                    }
+                    out.write(buf, 0, n);
+                }
+            } catch (Exception e) {
+                //noinspection ResultOfMethodCallIgnored
+                com.csm.mushafi.prayer.SalawatVoiceService.customFile(this).delete();
+                Toast.makeText(this, R.string.prayer_voice_failed, Toast.LENGTH_LONG).show();
+            }
             render();
         }
     }
