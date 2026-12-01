@@ -15,6 +15,7 @@ import com.csm.mushafi.data.QuranRepository;
 import com.csm.mushafi.data.SurahEntity;
 import com.csm.mushafi.mushaf.MushafMeta;
 import com.csm.mushafi.quran.ArabicDigits;
+import com.csm.mushafi.view.Motion;
 
 import java.io.ByteArrayOutputStream;
 import java.io.InputStream;
@@ -42,6 +43,8 @@ public class SurahListActivity extends BaseActivity {
         Button tabSurah = findViewById(R.id.tab_surah);
         Button tabJuz = findViewById(R.id.tab_juz);
         Button tabHizb = findViewById(R.id.tab_hizb);
+        View indicator = findViewById(R.id.tab_indicator);
+        indicator.post(() -> Motion.slideIndicator(indicator, tabSurah));
 
         io.execute(() -> {
             List<SurahEntity> surahs = new QuranRepository(getApplicationContext())
@@ -70,16 +73,29 @@ public class SurahListActivity extends BaseActivity {
                     startActivity(intent);
                 });
                 list.setAdapter(surahAdapter);
+                Motion.listEntrance(list);
 
                 boolean hasIndex = meta != null && meta.hasJuzIndex();
                 tabJuz.setVisibility(hasIndex ? View.VISIBLE : View.GONE);
                 tabHizb.setVisibility(hasIndex ? View.VISIBLE : View.GONE);
-                tabSurah.setOnClickListener(v -> list.setAdapter(surahAdapter));
+                tabSurah.setOnClickListener(v -> {
+                    list.setAdapter(surahAdapter);
+                    Motion.slideIndicator(indicator, tabSurah);
+                    Motion.listEntrance(list);
+                });
                 if (!hasIndex) {
                     return;
                 }
-                tabJuz.setOnClickListener(v -> list.setAdapter(indexAdapter(meta, 30, true)));
-                tabHizb.setOnClickListener(v -> list.setAdapter(indexAdapter(meta, 60, false)));
+                tabJuz.setOnClickListener(v -> {
+                    list.setAdapter(indexAdapter(meta, 30, true));
+                    Motion.slideIndicator(indicator, tabJuz);
+                    Motion.listEntrance(list);
+                });
+                tabHizb.setOnClickListener(v -> {
+                    list.setAdapter(indexAdapter(meta, 60, false));
+                    Motion.slideIndicator(indicator, tabHizb);
+                    Motion.listEntrance(list);
+                });
             });
         });
     }

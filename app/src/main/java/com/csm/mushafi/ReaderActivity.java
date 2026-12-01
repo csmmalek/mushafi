@@ -52,6 +52,11 @@ public class ReaderActivity extends BaseActivity {
     private int ayahCount;
 
     @Override
+    protected boolean useAmbientBackground() {
+        return false;
+    }
+
+    @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_reader);

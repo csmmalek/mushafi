@@ -161,6 +161,11 @@ public class PageReaderActivity extends BaseActivity {
     private boolean appliedExact;
 
     @Override
+    protected boolean useAmbientBackground() {
+        return false;
+    }
+
+    @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_page_reader);
