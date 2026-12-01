@@ -60,6 +60,23 @@ public class SalawatVoiceService extends Service implements TextToSpeech.OnInitL
                 // الملف تالف: ننتقل للنطق الآلي
             }
         }
+        try {
+            player = android.media.MediaPlayer.create(this, R.raw.salawat_default,
+                    new AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_MEDIA)
+                            .setContentType(AudioAttributes.CONTENT_TYPE_MUSIC).build(),
+                    ((android.media.AudioManager) getSystemService(AUDIO_SERVICE)).generateAudioSessionId());
+            if (player != null) {
+                player.setOnCompletionListener(mp -> stopSelf());
+                player.setOnErrorListener((mp, w, e) -> {
+                    stopSelf();
+                    return true;
+                });
+                player.start();
+                return START_NOT_STICKY;
+            }
+        } catch (RuntimeException ignored) {
+            // يتابع إلى النطق الآلي
+        }
         if (tts != null) {
             tts.shutdown();
         }
