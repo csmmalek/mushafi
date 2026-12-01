@@ -250,7 +250,7 @@
     <string name="adhan_error_format">فشل التنزيل: %1$s</string>
     <string name="adhan_as_fajr">لأذان الفجر</string>
     <string name="adhan_size_format">%1$s م.ب</string>
-    <string name="adhan_licence_note">ملفات الأذان من مستودع عام لا يذكر ترخيصاً صريحاً؛ للاستخدام الشخصي حتى يُتحقق من الترخيص.</string>
+    <string name="adhan_licence_note">الأصوات من مستودع عام (Kiwifu/adhan-mp3) يصفها بأنها حرة للتطبيقات الإسلامية والاستخدام الشخصي، دون ترخيص رسمي.</string>
     <string name="prayer_am">ص</string>
     <string name="prayer_pm">م</string>
     <string name="prayer_hours">ساعة</string>
