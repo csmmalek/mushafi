@@ -1,6 +1,13 @@
 package com.csm.mushafi;
 
+import android.app.AlertDialog;
+import android.app.ProgressDialog;
 import android.content.Intent;
+import android.net.Uri;
+import android.provider.Settings;
+import android.widget.Toast;
+import com.csm.mushafi.update.UpdateChecker;
+import com.csm.mushafi.update.UpdateInstaller;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
@@ -106,6 +113,75 @@ public class MainActivity extends BaseActivity {
                 ? getString(R.string.btn_review_count, ArabicDigits.format(dueCount))
                 : getString(R.string.btn_review));
         showContinueLabel();
+        checkForUpdate();
+    }
+
+    private static boolean updateChecked;
+
+    private String currentVersion() {
+        try {
+            return getPackageManager().getPackageInfo(getPackageName(), 0).versionName;
+        } catch (Exception e) {
+            return "0";
+        }
+    }
+
+    /** مرة واحدة لكل تشغيل: إن وُجد إصدار أحدث تظهر رسالة التحديث. */
+    private void checkForUpdate() {
+        if (updateChecked) {
+            return;
+        }
+        updateChecked = true;
+        UpdateChecker.check(currentVersion(), info -> {
+            if (info != null && !isFinishing()) {
+                showUpdateDialog(info);
+            }
+        });
+    }
+
+    private void showUpdateDialog(UpdateChecker.Info info) {
+        String msg = getString(R.string.update_message, info.version, currentVersion());
+        if (!info.notes.isEmpty()) {
+            msg += "\n\n" + info.notes;
+        }
+        new AlertDialog.Builder(this)
+                .setTitle(R.string.update_title)
+                .setMessage(msg)
+                .setPositiveButton(R.string.update_now, (d, w) -> startUpdate(info))
+                .setNegativeButton(R.string.update_later, null)
+                .show();
+    }
+
+    private void startUpdate(UpdateChecker.Info info) {
+        if (!getPackageManager().canRequestPackageInstalls()) {
+            Toast.makeText(this, R.string.update_allow, Toast.LENGTH_LONG).show();
+            updateChecked = false; // يُعاد العرض عند الرجوع
+            startActivity(new Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES,
+                    Uri.parse("package:" + getPackageName())));
+            return;
+        }
+        ProgressDialog pd = new ProgressDialog(this);
+        pd.setCancelable(false);
+        pd.setMessage(getString(R.string.update_downloading, ArabicDigits.format(0)));
+        pd.show();
+        UpdateInstaller.download(this, info, new UpdateInstaller.Listener() {
+            @Override
+            public void onProgress(int percent) {
+                pd.setMessage(getString(R.string.update_downloading, ArabicDigits.format(percent)));
+            }
+
+            @Override
+            public void onReady(java.io.File apk) {
+                pd.dismiss();
+                UpdateInstaller.install(MainActivity.this, apk);
+            }
+
+            @Override
+            public void onError(String reason) {
+                pd.dismiss();
+                Toast.makeText(MainActivity.this, R.string.update_failed, Toast.LENGTH_LONG).show();
+            }
+        });
     }
 
     /** يعرض آخر موضع قراءة محفوظ تحت عنوان زر المتابعة، أو نصاً بديلاً إن لم توجد قراءة سابقة. */

@@ -306,4 +306,11 @@
     <string name="wird_stop">إنهاء الخطة</string>
     <string name="wird_notif_title">وردك اليوم</string>
     <string name="wird_notif_text">اليوم %1$s: من صفحة %2$s إلى %3$s</string>
+    <string name="update_title">يرجى التحديث إلى آخر إصدار</string>
+    <string name="update_message">الإصدار الجديد %1$s متاح (إصدارك %2$s).</string>
+    <string name="update_now">تحديث الآن</string>
+    <string name="update_later">لاحقاً</string>
+    <string name="update_downloading">جارٍ تنزيل التحديث… %1$s٪</string>
+    <string name="update_failed">تعذّر تنزيل التحديث. تحقق من الاتصال وحاول مجدداً.</string>
+    <string name="update_allow">اسمح لمصحفي بتثبيت التطبيقات في الصفحة التالية، ثم ارجع واضغط «تحديث الآن».</string>
 </resources>
