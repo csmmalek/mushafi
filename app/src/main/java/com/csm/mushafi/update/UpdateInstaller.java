@@ -28,7 +28,14 @@ public final class UpdateInstaller {
     }
 
     private static final ExecutorService POOL = Executors.newSingleThreadExecutor();
-    private static final Handler MAIN = new Handler(Looper.getMainLooper());
+    private static Handler main;
+
+    private static Handler main() {
+        if (main == null) {
+            main = new Handler(Looper.getMainLooper());
+        }
+        return main;
+    }
 
     private UpdateInstaller() {
     }
@@ -66,7 +73,7 @@ public final class UpdateInstaller {
                         int p = total > 0 ? (int) (done * 100 / total) : 0;
                         if (p != last) {
                             last = p;
-                            MAIN.post(() -> l.onProgress(p));
+                            main().post(() -> l.onProgress(p));
                         }
                     }
                 }
@@ -76,11 +83,11 @@ public final class UpdateInstaller {
                 if (!part.renameTo(apk)) {
                     throw new IllegalStateException("rename");
                 }
-                MAIN.post(() -> l.onReady(apk));
+                main().post(() -> l.onReady(apk));
             } catch (Exception e) {
                 part.delete();
                 String msg = e.getMessage() == null ? e.getClass().getSimpleName() : e.getMessage();
-                MAIN.post(() -> l.onError(msg));
+                main().post(() -> l.onError(msg));
             }
         });
     }

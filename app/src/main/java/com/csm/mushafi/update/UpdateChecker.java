@@ -39,7 +39,14 @@ public final class UpdateChecker {
     }
 
     private static final ExecutorService POOL = Executors.newSingleThreadExecutor();
-    private static final Handler MAIN = new Handler(Looper.getMainLooper());
+    private static Handler main;
+
+    private static Handler main() {
+        if (main == null) {
+            main = new Handler(Looper.getMainLooper());
+        }
+        return main;
+    }
 
     private UpdateChecker() {
     }
@@ -68,7 +75,7 @@ public final class UpdateChecker {
                 // بلا شبكة: لا رسالة ولا خطأ
             }
             Info result = info;
-            MAIN.post(() -> cb.onResult(result));
+            main().post(() -> cb.onResult(result));
         });
     }
 
