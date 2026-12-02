@@ -17,6 +17,13 @@ android {
 
     // التوقيع بمفتاح المطوّر: يُقرأ من متغيرات البيئة (أسرار GitHub) ولا يُخزَّن في المستودع.
     signingConfigs {
+        // مفتاح debug ثابت في المستودع ليبقى توقيع كل نسخ debug واحداً فيقبل أندرويد التحديث فوقها.
+        debug {
+            storeFile file("debug.keystore")
+            storePassword "android"
+            keyAlias "androiddebugkey"
+            keyPassword "android"
+        }
         release {
             def ksFile = System.getenv("MUSHAFI_KEYSTORE")
             if (ksFile != null && new File(ksFile).exists()) {

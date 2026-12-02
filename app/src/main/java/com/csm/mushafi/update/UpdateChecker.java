@@ -17,7 +17,7 @@ import java.util.concurrent.Executors;
 /** يسأل GitHub عن آخر إصدار منشور (غير تجريبي) ويقارنه بالإصدار المثبّت. */
 public final class UpdateChecker {
 
-    public static final String API = "https://api.github.com/repos/csmmalek/mushafi/releases/latest";
+    public static final String API = "https://api.github.com/repos/csmmalek/mushafi/releases?per_page=15";
 
     public static final class Info {
         public final String version;
@@ -72,30 +72,35 @@ public final class UpdateChecker {
         });
     }
 
-    /** يُرجع معلومات التحديث إن كان أحدث من الحالي ويحمل ملف APK، وإلا null. */
+    /** يختار أعلى إصدار منشور (يشمل التجريبي/debug) ويُرجعه إن كان أحدث من الحالي ويحمل APK، وإلا null. */
     public static Info parse(String json, String currentVersion) throws Exception {
-        JSONObject o = new JSONObject(json);
-        if (o.optBoolean("draft") || o.optBoolean("prerelease")) {
-            return null;
-        }
-        String tag = o.optString("tag_name", "");
-        String version = tag.startsWith("v") ? tag.substring(1) : tag;
-        if (!isNewer(version, currentVersion)) {
-            return null;
-        }
-        JSONArray assets = o.optJSONArray("assets");
-        if (assets == null) {
-            return null;
-        }
-        for (int i = 0; i < assets.length(); i++) {
-            JSONObject a = assets.getJSONObject(i);
-            String name = a.optString("name", "");
-            String url = a.optString("browser_download_url", "");
-            if (name.endsWith(".apk") && url.startsWith("https://")) {
-                return new Info(version, o.optString("body", ""), url, a.optLong("size", 0));
+        JSONArray list = json.trim().startsWith("[") ? new JSONArray(json)
+                : new JSONArray().put(new JSONObject(json));
+        Info best = null;
+        for (int k = 0; k < list.length(); k++) {
+            JSONObject o = list.getJSONObject(k);
+            if (o.optBoolean("draft")) {
+                continue;
+            }
+            String tag = o.optString("tag_name", "");
+            if (!tag.matches("v\\d+(\\.\\d+)*")) {
+                continue; // وسم «latest» بلا رقم إصدار
+            }
+            String version = tag.substring(1);
+            if (!isNewer(version, currentVersion) || (best != null && !isNewer(version, best.version))) {
+                continue;
+            }
+            JSONArray assets = o.optJSONArray("assets");
+            for (int i = 0; assets != null && i < assets.length(); i++) {
+                JSONObject a = assets.getJSONObject(i);
+                String url = a.optString("browser_download_url", "");
+                if (a.optString("name", "").endsWith(".apk") && url.startsWith("https://")) {
+                    best = new Info(version, o.optString("body", ""), url, a.optLong("size", 0));
+                    break;
+                }
             }
         }
-        return null;
+        return best;
     }
 
     /** مقارنة رقمية لـ x.y.z؛ أي جزء غير رقمي يُعدّ صفراً. */

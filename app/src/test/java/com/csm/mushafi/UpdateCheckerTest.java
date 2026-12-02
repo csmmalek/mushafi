@@ -33,8 +33,15 @@ public class UpdateCheckerTest {
     }
 
     @Test
-    public void ignores_same_version_and_prereleases() throws Exception {
+    public void ignores_same_version_and_unversioned_tags() throws Exception {
         assertNull(UpdateChecker.parse(REL, "0.18.0"));
-        assertNull(UpdateChecker.parse(REL.replace("{\"tag_name", "{\"prerelease\":true,\"tag_name"), "0.1.0"));
+        assertNull(UpdateChecker.parse("[" + REL.replace("v0.18.0", "latest") + "]", "0.1.0"));
+    }
+
+    @Test
+    public void includes_prereleases_and_picks_highest() throws Exception {
+        String pre = REL.replace("{\"tag_name", "{\"prerelease\":true,\"tag_name").replace("0.18.0", "0.19.0");
+        UpdateChecker.Info i = UpdateChecker.parse("[" + REL + "," + pre + "]", "0.17.0");
+        assertEquals("0.19.0", i.version);
     }
 }
