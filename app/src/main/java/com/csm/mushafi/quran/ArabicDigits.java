@@ -7,6 +7,10 @@ public final class ArabicDigits {
     private ArabicDigits() {
     }
 
+    public static String format(long value) {
+        return format((int) Math.max(Integer.MIN_VALUE, Math.min(Integer.MAX_VALUE, value)));
+    }
+
     public static String format(int value) {
         String s = Integer.toString(value);
         StringBuilder sb = new StringBuilder(s.length());
