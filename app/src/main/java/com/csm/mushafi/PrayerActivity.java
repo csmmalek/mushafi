@@ -3,6 +3,7 @@ package com.csm.mushafi;
 import android.Manifest;
 import android.app.AlertDialog;
 import android.content.Intent;
+import com.csm.mushafi.prayer.PrayerDnd;
 import android.content.pm.PackageManager;
 import android.location.Location;
 import android.location.LocationManager;
@@ -176,6 +177,36 @@ public class PrayerActivity extends BaseActivity {
         AdhanCatalogue.Entry sel = AdhanCatalogue.find(this, prefs.adhanId());
         body.addView(chip(sel != null && AdhanCatalogue.isDownloaded(this, sel) ? sel.name
                 : getString(R.string.prayer_adhan_none), v -> startActivity(new Intent(this, AdhanActivity.class))));
+
+        SwitchCompat dnd = new SwitchCompat(this);
+        dnd.setText(R.string.prayer_dnd);
+        dnd.setTextColor(primary);
+        dnd.setTextSize(15);
+        dnd.setChecked(prefs.dndOn() && PrayerDnd.hasAccess(this));
+        dnd.setOnCheckedChangeListener((b, on) -> {
+            if (on && !PrayerDnd.hasAccess(this)) {
+                b.setChecked(false);
+                Toast.makeText(this, R.string.prayer_dnd_allow, Toast.LENGTH_LONG).show();
+                startActivity(new Intent(Settings.ACTION_NOTIFICATION_POLICY_ACCESS_SETTINGS));
+                return;
+            }
+            prefs.setDnd(on);
+        });
+        LinearLayout.LayoutParams dlp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        dlp.topMargin = dp(12);
+        dnd.setLayoutParams(dlp);
+        body.addView(dnd);
+        body.addView(chip(getString(R.string.prayer_dnd_minutes, ArabicDigits.format(prefs.dndMinutes())), v -> {
+            int[] mins = {10, 20, 30, 45};
+            String[] labels = new String[mins.length];
+            for (int i = 0; i < mins.length; i++) {
+                labels[i] = getString(R.string.prayer_dnd_minutes, ArabicDigits.format(mins[i]));
+            }
+            new AlertDialog.Builder(this).setItems(labels, (d, w) -> {
+                prefs.setDndMinutes(mins[w]);
+                render();
+            }).show();
+        }));
 
         body.addView(section(getString(R.string.prayer_reminders)));
         body.addView(chip(getString(R.string.prayer_salawat) + ": " + every(prefs.salawatMinutes()), v ->

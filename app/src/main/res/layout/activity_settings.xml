@@ -252,6 +252,39 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="24dp"
+            android:text="@string/backup_section"
+            android:textColor="?attr/accent"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="@string/backup_text"
+            android:textColor="?attr/textPrimary"
+            android:textSize="14sp"
+            android:lineSpacingMultiplier="1.4" />
+
+        <Button
+            android:id="@+id/btn_backup_export"
+            style="@style/ChipButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:text="@string/backup_export" />
+
+        <Button
+            android:id="@+id/btn_backup_import"
+            style="@style/ChipButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="@string/backup_import" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
             android:text="@string/settings_section_privacy"
             android:textColor="?attr/accent"
             android:textStyle="bold" />

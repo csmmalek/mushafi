@@ -183,6 +183,7 @@ public class PageReaderActivity extends BaseActivity {
         findViewById(R.id.btn_pick_ayah).setOnClickListener(v -> pickAyah());
         findViewById(R.id.btn_sel_copy).setOnClickListener(v -> copySelected());
         findViewById(R.id.btn_sel_share).setOnClickListener(v -> shareSelected());
+        findViewById(R.id.btn_sel_share_image).setOnClickListener(v -> shareSelectedImage());
         findViewById(R.id.btn_sel_bookmark).setOnClickListener(v -> bookmarkSelected());
         findViewById(R.id.btn_sel_clear).setOnClickListener(v -> clearSelection());
         Button quizButton = findViewById(R.id.btn_quiz);
@@ -617,6 +618,7 @@ public class PageReaderActivity extends BaseActivity {
             @Override
             public void onPageSelected(int position) {
                 updatePage(position + 1);
+                new com.csm.mushafi.stats.ReadingStats(PageReaderActivity.this).recordPage(position + 1);
                 schedulePrefetch();
             }
         });
@@ -932,6 +934,27 @@ public class PageReaderActivity extends BaseActivity {
         send.putExtra(Intent.EXTRA_TEXT,
                 full + "\n" + getString(R.string.surah_name_format, meta.name(selSurah)));
         startActivity(Intent.createChooser(send, getString(R.string.share_title)));
+    }
+
+    private void shareSelectedImage() {
+        String full = selectedFullText();
+        if (full == null) {
+            return;
+        }
+        try {
+            String caption = getString(R.string.surah_name_format, meta.name(selSurah))
+                    + " • " + ArabicDigits.format(selAyah);
+            java.io.File file = com.csm.mushafi.share.AyahImage.save(this,
+                    com.csm.mushafi.share.AyahImage.render(this, full, caption));
+            android.net.Uri uri = androidx.core.content.FileProvider.getUriForFile(this, getPackageName() + ".update", file);
+            Intent send = new Intent(Intent.ACTION_SEND);
+            send.setType("image/png");
+            send.putExtra(Intent.EXTRA_STREAM, uri);
+            send.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+            startActivity(Intent.createChooser(send, getString(R.string.share_title)));
+        } catch (Exception e) {
+            Toast.makeText(this, R.string.share_image_failed, Toast.LENGTH_SHORT).show();
+        }
     }
 
     private void bookmarkSelected() {

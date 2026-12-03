@@ -16,6 +16,8 @@ public final class PrayerScheduler {
     public static final String ACTION_DUA = "com.csm.mushafi.DUA";
     public static final String ACTION_WIRD = "com.csm.mushafi.WIRD";
     public static final String ACTION_WIDGET = "com.csm.mushafi.WIDGET";
+    public static final String ACTION_DND_ON = "com.csm.mushafi.DND_ON";
+    public static final String ACTION_DND_OFF = "com.csm.mushafi.DND_OFF";
 
     private static final int RC_PRAYER = 21;
     private static final int RC_SALAWAT = 22;
@@ -144,6 +146,11 @@ public final class PrayerScheduler {
         cal.set(Calendar.SECOND, 0);
         cal.set(Calendar.MILLISECOND, 0);
         return cal.getTimeInMillis();
+    }
+
+    /** منبّه لمرة واحدة في وقت محدّد (يُستعمل لبدء/إنهاء الصامت). */
+    static void scheduleOneShot(Context c, String action, int rc, long at) {
+        set(c, intent(c, action), rc, at, false);
     }
 
     private static Intent intent(Context c, String action) {

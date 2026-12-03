@@ -29,6 +29,12 @@ public class PrayerReceiver extends BroadcastReceiver {
             case PrayerScheduler.ACTION_WIRD:
                 onWird(context);
                 break;
+            case PrayerScheduler.ACTION_DND_ON:
+                PrayerDnd.start(context);
+                break;
+            case PrayerScheduler.ACTION_DND_OFF:
+                PrayerDnd.stop(context);
+                break;
             case PrayerScheduler.ACTION_WIDGET:
                 PrayerScheduler.scheduleWidget(context);
                 com.csm.mushafi.widget.PrayerWidgetProvider.refresh(context);
@@ -47,6 +53,9 @@ public class PrayerReceiver extends BroadcastReceiver {
         // منبّه تأخّر كثيراً (الجهاز كان مطفأً مثلاً): لا نُصدر أذاناً بعد فوات وقته
         if (System.currentTimeMillis() - time > 10 * 60_000L) {
             return;
+        }
+        if (idx != PrayerTimes.SUNRISE) {
+            PrayerDnd.scheduleAround(c);
         }
         PrayerPrefs p = new PrayerPrefs(c);
         String id = idx == PrayerTimes.FAJR && !p.adhanFajrId().isEmpty() ? p.adhanFajrId() : p.adhanId();

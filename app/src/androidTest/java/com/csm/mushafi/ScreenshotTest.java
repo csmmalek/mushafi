@@ -189,6 +189,12 @@ public class ScreenshotTest {
             Thread.sleep(1200);
             shell("screencap -p /sdcard/shots/wird.png");
         }
+        new com.csm.mushafi.stats.ReadingStats(ctx).recordPage(1);
+        try (ActivityScenario<com.csm.mushafi.StatsActivity> s = ActivityScenario.launch(
+                new Intent(ctx, com.csm.mushafi.StatsActivity.class))) {
+            Thread.sleep(1200);
+            shell("screencap -p /sdcard/shots/stats.png");
+        }
         try (ActivityScenario<com.csm.mushafi.AdhanActivity> s = ActivityScenario.launch(
                 new Intent(ctx, com.csm.mushafi.AdhanActivity.class))) {
             Thread.sleep(1500);

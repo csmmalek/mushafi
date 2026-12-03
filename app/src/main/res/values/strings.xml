@@ -313,4 +313,25 @@
     <string name="update_downloading">جارٍ تنزيل التحديث… %1$s٪</string>
     <string name="update_failed">تعذّر تنزيل التحديث. تحقق من الاتصال وحاول مجدداً.</string>
     <string name="update_allow">اسمح لمصحفي بتثبيت التطبيقات في الصفحة التالية، ثم ارجع واضغط «تحديث الآن».</string>
+    <string name="btn_stats">الإحصاءات</string>
+    <string name="stats_streak">أيام متتالية</string>
+    <string name="stats_best">أطول سلسلة</string>
+    <string name="stats_today">صفحات اليوم</string>
+    <string name="stats_week">آخر ٧ أيام</string>
+    <string name="stats_total">مجموع الصفحات</string>
+    <string name="stats_chart">الصفحات في آخر أسبوع</string>
+    <string name="stats_note">تُحسب الصفحة مرة واحدة في اليوم عند فتحها في القارئ، وتبقى الإحصاءات على جهازك فقط.</string>
+    <string name="backup_section">النسخ الاحتياطي</string>
+    <string name="backup_text">احفظ إعداداتك وتقدّمك (العلامات المرجعية وموضع القراءة والأذان والورد والإحصاءات) في ملف، واستعدها على هذا الجهاز أو جهاز آخر. لا تُنسخ ملفات الصوت المنزّلة.</string>
+    <string name="backup_export">حفظ نسخة احتياطية</string>
+    <string name="backup_import">استعادة من نسخة</string>
+    <string name="backup_exported">تم حفظ النسخة الاحتياطية.</string>
+    <string name="backup_restored">تمت استعادة %1$d إعداداً. سيُعاد فتح التطبيق.</string>
+    <string name="backup_invalid">الملف ليس نسخة احتياطية صالحة لمصحفي.</string>
+    <string name="backup_failed">تعذّر حفظ النسخة الاحتياطية.</string>
+    <string name="prayer_dnd">كتم الإشعارات بعد الأذان</string>
+    <string name="prayer_dnd_minutes">مدة الكتم: %1$s دقيقة</string>
+    <string name="prayer_dnd_allow">اسمح لمصحفي بالتحكم بوضع «عدم الإزعاج» في الصفحة التالية، ثم فعّل الخيار.</string>
+    <string name="reader_share_image">صورة</string>
+    <string name="share_image_failed">تعذّر إنشاء الصورة.</string>
 </resources>

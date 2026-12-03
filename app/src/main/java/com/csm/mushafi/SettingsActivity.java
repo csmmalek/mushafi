@@ -24,6 +24,34 @@ import java.util.concurrent.Executors;
 
 /** الإعدادات: المصادر والحقوق، والتخزين، وسياسة الخصوصية. */
 public class SettingsActivity extends BaseActivity {
+    private final androidx.activity.result.ActivityResultLauncher<String> exportLauncher =
+            registerForActivityResult(new androidx.activity.result.contract.ActivityResultContracts.CreateDocument("application/json"), uri -> {
+                if (uri == null) {
+                    return;
+                }
+                try (java.io.OutputStream out = getContentResolver().openOutputStream(uri)) {
+                    out.write(com.csm.mushafi.backup.BackupManager.export(this).getBytes(java.nio.charset.StandardCharsets.UTF_8));
+                    Toast.makeText(this, R.string.backup_exported, Toast.LENGTH_LONG).show();
+                } catch (Exception e) {
+                    Toast.makeText(this, R.string.backup_failed, Toast.LENGTH_LONG).show();
+                }
+            });
+    private final androidx.activity.result.ActivityResultLauncher<String[]> importLauncher =
+            registerForActivityResult(new androidx.activity.result.contract.ActivityResultContracts.OpenDocument(), uri -> {
+                if (uri == null) {
+                    return;
+                }
+                try (java.io.InputStream in = getContentResolver().openInputStream(uri)) {
+                    String json = new String(in.readAllBytes(), java.nio.charset.StandardCharsets.UTF_8);
+                    int n = com.csm.mushafi.backup.BackupManager.restore(this, json);
+                    Toast.makeText(this, getString(R.string.backup_restored, n), Toast.LENGTH_LONG).show();
+                    finishAffinity();
+                    startActivity(new Intent(this, MainActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK));
+                } catch (Exception e) {
+                    Toast.makeText(this, R.string.backup_invalid, Toast.LENGTH_LONG).show();
+                }
+            });
+
 
     private final ExecutorService io = Executors.newSingleThreadExecutor();
     private final Handler main = new Handler(Looper.getMainLooper());
@@ -40,6 +68,8 @@ public class SettingsActivity extends BaseActivity {
         clear = findViewById(R.id.btn_clear_audio);
         findViewById(R.id.btn_back).setOnClickListener(v -> finish());
         bindReadingSettings();
+        findViewById(R.id.btn_backup_export).setOnClickListener(v -> exportLauncher.launch("mushafi-backup.json"));
+        findViewById(R.id.btn_backup_import).setOnClickListener(v -> importLauncher.launch(new String[]{"application/json", "text/plain", "*/*"}));
         clear.setOnClickListener(v -> confirmClear());
         refreshStorage();
     }

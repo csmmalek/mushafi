@@ -13,6 +13,32 @@ public final class PrayerPrefs {
         p = context.getApplicationContext().getSharedPreferences(FILE, Context.MODE_PRIVATE);
     }
 
+    /** كتم الإشعارات بعد الأذان مدة قصيرة (يتطلب إذن «عدم الإزعاج»). */
+    public boolean dndOn() {
+        return p.getBoolean("dnd", false);
+    }
+
+    public void setDnd(boolean on) {
+        p.edit().putBoolean("dnd", on).apply();
+    }
+
+    public int dndMinutes() {
+        return p.getInt("dnd_min", 20);
+    }
+
+    public void setDndMinutes(int m) {
+        p.edit().putInt("dnd_min", m).apply();
+    }
+
+    /** وضع المقاطعة السابق لنعيده؛ -1 إن لم نكن قد غيّرناه. */
+    public int dndPrevFilter() {
+        return p.getInt("dnd_prev", -1);
+    }
+
+    public void setDndPrevFilter(int f) {
+        p.edit().putInt("dnd_prev", f).apply();
+    }
+
     public boolean hasLocation() {
         return p.contains("lat") && p.contains("lon");
     }
