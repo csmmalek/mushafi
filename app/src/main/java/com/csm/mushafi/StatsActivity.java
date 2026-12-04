@@ -132,7 +132,12 @@ public class StatsActivity extends BaseActivity {
             chart.addView(col);
         }
         body.addView(chart);
-        body.addView(text(getString(R.string.stats_note), 11, muted, false, Gravity.START));
+        TextView note = text(getString(R.string.stats_note), 11, muted, false, Gravity.START);
+        LinearLayout.LayoutParams nlp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        nlp.topMargin = dp(16);
+        note.setLayoutParams(nlp);
+        body.addView(note);
     }
 
     private void addCard(LinearLayout row, LinearLayout card) {
