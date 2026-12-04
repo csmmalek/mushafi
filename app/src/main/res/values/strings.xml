@@ -335,4 +335,5 @@
     <string name="reader_share_image">صورة</string>
     <string name="share_image_failed">تعذّر إنشاء الصورة.</string>
     <string name="settings_wifi_only">التنزيل عبر الواي فاي فقط (توفير الباقة)</string>
+    <string name="drawer_open">القائمة</string>
 </resources>

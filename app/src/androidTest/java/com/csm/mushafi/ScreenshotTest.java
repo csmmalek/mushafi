@@ -31,6 +31,9 @@ public class ScreenshotTest {
         try (ActivityScenario<MainActivity> s = ActivityScenario.launch(MainActivity.class)) {
             Thread.sleep(3000);
             shell("screencap -p /sdcard/shots/main.png");
+            s.onActivity(a -> a.findViewById(R.id.btn_drawer).performClick());
+            Thread.sleep(1200);
+            shell("screencap -p /sdcard/shots/main_drawer.png");
         }
 
         Intent reader = new Intent(ctx, ReaderActivity.class);
