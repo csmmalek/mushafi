@@ -116,6 +116,30 @@ public class MainActivity extends BaseActivity {
                 : getString(R.string.btn_review));
         showContinueLabel();
         checkForUpdate();
+        com.csm.mushafi.content.ContentUpdater.runAsync(this);
+        showAnnouncement();
+    }
+
+    /** إعلان من حزمة المحتوى (announcement.json: id + text)، يُعرض مرة واحدة لكل id. */
+    private void showAnnouncement() {
+        try (java.io.InputStream in = com.csm.mushafi.content.ContentStore.open(this, "announcement.json")) {
+            java.io.ByteArrayOutputStream bos = new java.io.ByteArrayOutputStream();
+            byte[] buf = new byte[2048];
+            int n;
+            while ((n = in.read(buf)) > 0) {
+                bos.write(buf, 0, n);
+            }
+            org.json.JSONObject o = new org.json.JSONObject(new String(bos.toByteArray(), java.nio.charset.StandardCharsets.UTF_8));
+            int id = o.optInt("id", 0);
+            String text = o.optString("text", "").trim();
+            android.content.SharedPreferences p = getSharedPreferences("content_prefs", MODE_PRIVATE);
+            if (id > 0 && !text.isEmpty() && id > p.getInt("shown_announcement", 0) && !isFinishing()) {
+                p.edit().putInt("shown_announcement", id).apply();
+                new AlertDialog.Builder(this).setMessage(text).setPositiveButton(android.R.string.ok, null).show();
+            }
+        } catch (Exception ignored) {
+            // لا إعلان
+        }
     }
 
     private static boolean updateChecked;

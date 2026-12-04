@@ -130,7 +130,7 @@ public final class DuaPicker {
     }
 
     private static String read(Context context) throws Exception {
-        try (InputStream in = context.getAssets().open("adhkar.json")) {
+        try (InputStream in = com.csm.mushafi.content.ContentStore.open(context, "adhkar.json")) {
             ByteArrayOutputStream bos = new ByteArrayOutputStream();
             byte[] buf = new byte[8192];
             int n;
