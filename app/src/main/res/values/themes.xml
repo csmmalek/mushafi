@@ -54,9 +54,9 @@
     <style name="Theme.Mushafi.Ramadan" parent="Theme.Mushafi">
         <item name="appBackground">@drawable/bg_app_ramadan</item>
         <item name="android:windowBackground">@drawable/bg_app_ramadan</item>
-        <item name="glassTop">#40C8F0B0</item>
-        <item name="glassBottom">#1400A060</item>
-        <item name="glassStroke">#CCE2B84F</item>
+        <item name="glassTop">#661E9A6A</item>
+        <item name="glassBottom">#40063A2A</item>
+        <item name="glassStroke">#E0E2B84F</item>
         <item name="glassGloss">#2EFFFFFF</item>
         <item name="textPrimary">#FFF6E0</item>
         <item name="textMuted">#B9D4C4</item>

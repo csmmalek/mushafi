@@ -17,7 +17,7 @@
         <FrameLayout
             android:id="@+id/ornament_bar"
             android:layout_width="match_parent"
-            android:layout_height="112dp"
+            android:layout_height="150dp"
             android:layout_marginTop="-16dp"
             android:visibility="gone">
 
@@ -31,12 +31,12 @@
                 android:src="@drawable/ornament_lantern" />
 
             <ImageView
-                android:layout_width="72dp"
-                android:layout_height="72dp"
+                android:layout_width="240dp"
+                android:layout_height="130dp"
                 android:layout_gravity="top|center_horizontal"
-                android:layout_marginTop="12dp"
+                android:layout_marginTop="10dp"
                 android:importantForAccessibility="no"
-                android:src="@drawable/ornament_crescent" />
+                android:src="@drawable/ornament_mosque_gold" />
 
             <ImageView
                 android:id="@+id/lantern_end"
