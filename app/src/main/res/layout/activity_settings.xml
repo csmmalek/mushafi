@@ -194,6 +194,13 @@
             android:textColor="?attr/textPrimary" />
 
         <androidx.appcompat.widget.SwitchCompat
+            android:id="@+id/switch_wifi_only"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:text="@string/settings_wifi_only"
+            android:textColor="?attr/textPrimary" />
+
+        <androidx.appcompat.widget.SwitchCompat
             android:id="@+id/switch_muqattaat"
             android:layout_width="match_parent"
             android:layout_height="52dp"

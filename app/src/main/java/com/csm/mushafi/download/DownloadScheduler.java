@@ -62,9 +62,19 @@ public final class DownloadScheduler {
         schedule(app);
     }
 
+    public static boolean wifiOnly(Context c) {
+        return c.getSharedPreferences("download_prefs", Context.MODE_PRIVATE).getBoolean("wifi_only", false);
+    }
+
+    public static void setWifiOnly(Context c, boolean on) {
+        c.getSharedPreferences("download_prefs", Context.MODE_PRIVATE).edit().putBoolean("wifi_only", on).apply();
+        androidx.work.WorkManager.getInstance(c.getApplicationContext()).cancelUniqueWork(WORK_NAME);
+        schedule(c.getApplicationContext());
+    }
+
     public static void schedule(Context app) {
         Constraints constraints = new Constraints.Builder()
-                .setRequiredNetworkType(NetworkType.CONNECTED)
+                .setRequiredNetworkType(wifiOnly(app) ? NetworkType.UNMETERED : NetworkType.CONNECTED)
                 .build();
         OneTimeWorkRequest request = new OneTimeWorkRequest.Builder(DownloadWorker.class)
                 .setConstraints(constraints)
