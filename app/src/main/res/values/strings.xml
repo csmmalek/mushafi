@@ -184,6 +184,7 @@
     <string name="reader_pick_ayah">نسخ أو مشاركة آية</string>
 
     <string name="btn_prayer">أوقات الصلاة</string>
+    <string name="nav_prayer">الصلاة</string>
     <string name="adhan_title">أصوات الأذان</string>
     <string name="adhan_stop">إيقاف</string>
     <string name="channel_prayer">تنبيهات الصلاة</string>
@@ -336,4 +337,8 @@
     <string name="share_image_failed">تعذّر إنشاء الصورة.</string>
     <string name="settings_wifi_only">التنزيل عبر الواي فاي فقط (توفير الباقة)</string>
     <string name="drawer_open">القائمة</string>
+    <string name="nav_home">الرئيسية</string>
+    <string name="ayah_of_day">آية اليوم</string>
+    <string name="ayah_day_open">افتح في المصحف</string>
+    <string name="ayah_day_share">شارك كصورة</string>
 </resources>
