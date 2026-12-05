@@ -156,7 +156,7 @@ public class MainActivity extends BaseActivity {
                 if (ref[1] > list.size()) {
                     return;
                 }
-                String text = list.get(ref[1] - 1).text + " ﴿" + ArabicDigits.format(ref[1]) + "﴾";
+                String text = list.get(ref[1] - 1).text + " \u06DD" + ArabicDigits.format(ref[1]);
                 main.post(() -> bindAyahOfDay(ref, text));
             } catch (Exception ignored) {
                 // البطاقة تبقى مخفية

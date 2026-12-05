@@ -113,6 +113,59 @@
             android:textSize="18sp"
             android:textStyle="bold" />
 
+        <HorizontalScrollView
+            android:id="@+id/main_carousel"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="-24dp"
+            android:layout_marginEnd="-24dp"
+            android:layout_marginTop="22dp"
+            android:clipToPadding="false"
+            android:overScrollMode="never"
+            android:scrollbars="none">
+
+            <LinearLayout
+                android:id="@+id/carousel_row"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:clipChildren="false"
+                android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/btn_quran"
+                style="@style/CarouselCard"
+                android:drawableTop="@drawable/ic_big_quran"
+            android:enabled="false"
+                android:text="@string/btn_quran" />
+            <Button
+                android:id="@+id/btn_recitations"
+                style="@style/CarouselCard"
+                android:drawableTop="@drawable/ic_big_recitations"
+            android:enabled="false"
+                android:text="@string/btn_recitations" />
+            <Button
+                android:id="@+id/btn_adhkar"
+                style="@style/CarouselCard"
+                android:drawableTop="@drawable/ic_big_adhkar"
+                android:text="@string/btn_adhkar" />
+            <Button
+                android:id="@+id/btn_prayer"
+                style="@style/CarouselCard"
+                android:drawableTop="@drawable/ic_big_prayer"
+                android:text="@string/btn_prayer" />
+            <Button
+                android:id="@+id/btn_qibla"
+                style="@style/CarouselCard"
+                android:drawableTop="@drawable/ic_big_qibla"
+                android:text="@string/btn_qibla" />
+            <Button
+                android:id="@+id/btn_tasbih"
+                style="@style/CarouselCard"
+                android:drawableTop="@drawable/ic_big_tasbih"
+                android:text="@string/btn_tasbih" />
+            </LinearLayout>
+        </HorizontalScrollView>
+
         <LinearLayout
             android:id="@+id/ayah_day_card"
             android:layout_width="match_parent"
@@ -175,59 +228,6 @@
                     android:text="@string/ayah_day_share" />
             </LinearLayout>
         </LinearLayout>
-
-        <HorizontalScrollView
-            android:id="@+id/main_carousel"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="-24dp"
-            android:layout_marginEnd="-24dp"
-            android:layout_marginTop="22dp"
-            android:clipToPadding="false"
-            android:overScrollMode="never"
-            android:scrollbars="none">
-
-            <LinearLayout
-                android:id="@+id/carousel_row"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:clipChildren="false"
-                android:orientation="horizontal">
-
-            <Button
-                android:id="@+id/btn_quran"
-                style="@style/CarouselCard"
-                android:drawableTop="@drawable/ic_big_quran"
-            android:enabled="false"
-                android:text="@string/btn_quran" />
-            <Button
-                android:id="@+id/btn_recitations"
-                style="@style/CarouselCard"
-                android:drawableTop="@drawable/ic_big_recitations"
-            android:enabled="false"
-                android:text="@string/btn_recitations" />
-            <Button
-                android:id="@+id/btn_adhkar"
-                style="@style/CarouselCard"
-                android:drawableTop="@drawable/ic_big_adhkar"
-                android:text="@string/btn_adhkar" />
-            <Button
-                android:id="@+id/btn_prayer"
-                style="@style/CarouselCard"
-                android:drawableTop="@drawable/ic_big_prayer"
-                android:text="@string/btn_prayer" />
-            <Button
-                android:id="@+id/btn_qibla"
-                style="@style/CarouselCard"
-                android:drawableTop="@drawable/ic_big_qibla"
-                android:text="@string/btn_qibla" />
-            <Button
-                android:id="@+id/btn_tasbih"
-                style="@style/CarouselCard"
-                android:drawableTop="@drawable/ic_big_tasbih"
-                android:text="@string/btn_tasbih" />
-            </LinearLayout>
-        </HorizontalScrollView>
 
         <TextView
             android:layout_width="match_parent"
