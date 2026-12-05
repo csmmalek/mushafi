@@ -98,6 +98,7 @@ public class MainActivity extends BaseActivity {
         btnDownloads.setAlpha(1f);
 
         setupDrawer();
+        setupBottomNav();
         setupCarousel();
         showContinueLabel();
         loadQuran();
@@ -145,6 +146,69 @@ public class MainActivity extends BaseActivity {
     }
 
     private androidx.drawerlayout.widget.DrawerLayout drawer;
+
+    /** بطاقة آية اليوم: النص من قاعدة القرآن المتحقق منها بعد اكتمال الاستيراد. */
+    private void showAyahOfDay() {
+        final int[] ref = com.csm.mushafi.quran.AyahOfDay.forDay(java.time.LocalDate.now().getDayOfYear());
+        io.execute(() -> {
+            try {
+                java.util.List<com.csm.mushafi.data.AyahEntity> list = new QuranRepository(this).dao().ayahsOfSurah(ref[0]);
+                if (ref[1] > list.size()) {
+                    return;
+                }
+                String text = list.get(ref[1] - 1).text + " \u06DD" + ArabicDigits.format(ref[1]);
+                main.post(() -> bindAyahOfDay(ref, text));
+            } catch (Exception ignored) {
+                // البطاقة تبقى مخفية
+            }
+        });
+    }
+
+    private void bindAyahOfDay(int[] ref, String text) {
+        if (isFinishing()) {
+            return;
+        }
+        String name = SurahNames.name(this, ref[0]);
+        String caption = getString(R.string.surah_name_format, name) + " • " + ArabicDigits.format(ref[1]);
+        ((TextView) findViewById(R.id.ayah_day_text)).setText(text);
+        ((TextView) findViewById(R.id.ayah_day_caption)).setText(caption);
+        findViewById(R.id.ayah_day_card).setVisibility(View.VISIBLE);
+        findViewById(R.id.ayah_day_open).setOnClickListener(v -> {
+            Intent i = new Intent(this, PageReaderActivity.class);
+            i.putExtra(ReaderActivity.EXTRA_SURAH, ref[0]);
+            i.putExtra(ReaderActivity.EXTRA_AYAH, ref[1]);
+            startActivity(i);
+        });
+        findViewById(R.id.ayah_day_share).setOnClickListener(v -> {
+            try {
+                java.io.File f = com.csm.mushafi.share.AyahImage.save(this,
+                        com.csm.mushafi.share.AyahImage.render(this, text, caption));
+                android.net.Uri uri = androidx.core.content.FileProvider.getUriForFile(this, getPackageName() + ".update", f);
+                Intent send = new Intent(Intent.ACTION_SEND);
+                send.setType("image/png");
+                send.putExtra(Intent.EXTRA_STREAM, uri);
+                send.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+                startActivity(Intent.createChooser(send, getString(R.string.share_title)));
+            } catch (Exception e) {
+                Toast.makeText(this, R.string.share_image_failed, Toast.LENGTH_SHORT).show();
+            }
+        });
+    }
+
+    private void setupBottomNav() {
+        findViewById(R.id.nav_home).setOnClickListener(v ->
+                ((android.widget.ScrollView) findViewById(R.id.main_scroll)).smoothScrollTo(0, 0));
+        int[][] map = {{R.id.nav_quran, R.id.btn_quran}, {R.id.nav_recitations, R.id.btn_recitations},
+                {R.id.nav_adhkar, R.id.btn_adhkar}, {R.id.nav_prayer, R.id.btn_prayer}};
+        for (int[] m : map) {
+            findViewById(m[0]).setOnClickListener(v -> {
+                View t = findViewById(m[1]);
+                if (t.isEnabled()) {
+                    t.performClick();
+                }
+            });
+        }
+    }
 
     private void setupDrawer() {
         drawer = findViewById(R.id.main_drawer);
@@ -337,6 +401,7 @@ public class MainActivity extends BaseActivity {
                 main.post(() -> {
                     statusText.setText(R.string.quran_ready);
                     setQuranControlsEnabled(true);
+                    showAyahOfDay();
                 });
             } catch (QuranIntegrityException e) {
                 showError(e.getMessage());
