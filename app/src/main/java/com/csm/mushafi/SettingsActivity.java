@@ -175,6 +175,9 @@ public class SettingsActivity extends BaseActivity {
             public void onStopTrackingTouch(SeekBar bar) {
             }
         });
+        SwitchCompat wifiSwitch = findViewById(R.id.switch_wifi_only);
+        wifiSwitch.setChecked(com.csm.mushafi.download.DownloadScheduler.wifiOnly(this));
+        wifiSwitch.setOnCheckedChangeListener((b, on) -> com.csm.mushafi.download.DownloadScheduler.setWifiOnly(this, on));
         SwitchCompat soundSwitch = findViewById(R.id.switch_page_sound);
         soundSwitch.setChecked(reading.pageSound());
         soundSwitch.setOnCheckedChangeListener((b, on) -> reading.savePageSound(on));

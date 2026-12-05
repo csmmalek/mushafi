@@ -34,7 +34,7 @@ public class AdhkarActivity extends BaseActivity {
     }
 
     static List<Category> load(Context ctx) {
-        try (InputStream in = ctx.getAssets().open("adhkar.json")) {
+        try (InputStream in = com.csm.mushafi.content.ContentStore.open(ctx, "adhkar.json")) {
             Category[] all = new Gson().fromJson(new InputStreamReader(in, "UTF-8"), Category[].class);
             List<Category> out = new ArrayList<>();
             for (Category c : all) {

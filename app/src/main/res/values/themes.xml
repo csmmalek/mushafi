@@ -54,17 +54,17 @@
     <style name="Theme.Mushafi.Ramadan" parent="Theme.Mushafi">
         <item name="appBackground">@drawable/bg_app_ramadan</item>
         <item name="android:windowBackground">@drawable/bg_app_ramadan</item>
-        <item name="glassTop">#4D8B5A2B</item>
-        <item name="glassBottom">#1F5C3A1A</item>
-        <item name="glassStroke">#B3F5C65A</item>
-        <item name="glassGloss">#26FFFFFF</item>
-        <item name="textPrimary">#FFFFFF</item>
-        <item name="textMuted">#E6D9C2</item>
-        <item name="accent">#F5C65A</item>
+        <item name="glassTop">#661E9A6A</item>
+        <item name="glassBottom">#40063A2A</item>
+        <item name="glassStroke">#E0E2B84F</item>
+        <item name="glassGloss">#2EFFFFFF</item>
+        <item name="textPrimary">#FFF6E0</item>
+        <item name="textMuted">#B9D4C4</item>
+        <item name="accent">#F0C85A</item>
         <item name="accentSoft">#FFE9A8</item>
-        <item name="onAccent">#0B1F4B</item>
-        <item name="android:statusBarColor">#0B1F4B</item>
-        <item name="android:navigationBarColor">#06122E</item>
+        <item name="onAccent">#04241A</item>
+        <item name="android:statusBarColor">#04241A</item>
+        <item name="android:navigationBarColor">#021A12</item>
         <item name="android:windowLightStatusBar">false</item>
         <item name="android:windowLightNavigationBar">false</item>
     </style>
@@ -175,17 +175,20 @@
     </style>
     <style name="TileCard" parent="Widget.AppCompat.Button.Borderless">
         <item name="android:layout_width">0dp</item>
-        <item name="android:layout_height">104dp</item>
+        <item name="android:layout_height">96dp</item>
         <item name="android:layout_columnWeight">1</item>
-        <item name="android:layout_margin">5dp</item>
-        <item name="android:background">@drawable/bg_feature_card</item>
+        <item name="android:layout_margin">2dp</item>
+        <item name="android:background">@drawable/bg_tile_plain</item>
         <item name="android:textColor">?attr/textPrimary</item>
-        <item name="android:textSize">13sp</item>
+        <item name="android:textSize">11sp</item>
         <item name="android:textStyle">bold</item>
         <item name="android:textAllCaps">false</item>
-        <item name="android:paddingTop">16dp</item>
-        <item name="android:paddingBottom">10dp</item>
-        <item name="android:drawablePadding">8dp</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:paddingTop">2dp</item>
+        <item name="android:paddingBottom">2dp</item>
+        <item name="android:paddingStart">0dp</item>
+        <item name="android:paddingEnd">0dp</item>
+        <item name="android:drawablePadding">2dp</item>
     </style>
     <style name="RowItem" parent="Widget.AppCompat.Button.Borderless">
         <item name="android:layout_width">match_parent</item>
@@ -198,6 +201,32 @@
         <item name="android:gravity">start|center_vertical</item>
         <item name="android:paddingStart">18dp</item>
         <item name="android:paddingEnd">18dp</item>
+        <item name="android:drawablePadding">14dp</item>
+    </style>
+    <style name="CarouselCard" parent="Widget.AppCompat.Button.Borderless">
+        <item name="android:layout_width">148dp</item>
+        <item name="android:layout_height">188dp</item>
+        <item name="android:layout_marginStart">8dp</item>
+        <item name="android:layout_marginEnd">8dp</item>
+        <item name="android:background">@drawable/bg_feature_card</item>
+        <item name="android:textColor">?attr/textPrimary</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:paddingTop">22dp</item>
+        <item name="android:paddingBottom">16dp</item>
+        <item name="android:drawablePadding">12dp</item>
+    </style>
+    <style name="DrawerRow" parent="Widget.AppCompat.Button.Borderless">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">62dp</item>
+        <item name="android:gravity">start|center_vertical</item>
+        <item name="android:textColor">?attr/textPrimary</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:paddingStart">14dp</item>
+        <item name="android:paddingEnd">14dp</item>
         <item name="android:drawablePadding">14dp</item>
     </style>
 </resources>

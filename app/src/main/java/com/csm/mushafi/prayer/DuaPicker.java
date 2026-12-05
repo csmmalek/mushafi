@@ -44,10 +44,38 @@ public final class DuaPicker {
         return all.isEmpty() ? null : all.get(random.nextInt(all.size()));
     }
 
+    /** أذكار وأدعية مشهورة: الاستغفار والتسبيح والكرب والهم والدين وجوامع الدعاء وما بعد الصلاة. */
+    static final int[] WELL_KNOWN = {26, 27, 34, 35, 41, 43, 44, 128, 129, 130, 132};
+    /** أذكار الصباح والمساء + الاستيقاظ. */
+    static final int[] MORNING = {1, 3};
+    static final int[] EVENING = {1};
+    static final int[] NIGHT = {2, 28};
+
+    /** الفئات المناسبة لساعة اليوم: صباحاً أذكار الصباح، مساءً أذكار المساء، ليلاً أذكار النوم، وإلا المشهورة. */
+    static int[] categoriesFor(int hour) {
+        if (hour >= 5 && hour < 10) {
+            return MORNING;
+        }
+        if (hour >= 16 && hour < 20) {
+            return EVENING;
+        }
+        if (hour >= 22 || hour < 4) {
+            return NIGHT;
+        }
+        return WELL_KNOWN;
+    }
+
     static List<String> extractSuitable(String json) throws Exception {
+        return extractFrom(json, null);
+    }
+
+    static List<String> extractFrom(String json, int[] ids) throws Exception {
         List<String> out = new ArrayList<>();
         JSONArray cats = new JSONArray(json);
         for (int i = 0; i < cats.length(); i++) {
+            if (ids != null && !contains(ids, cats.getJSONObject(i).getInt("id"))) {
+                continue;
+            }
             JSONArray items = cats.getJSONObject(i).getJSONArray("a");
             for (int j = 0; j < items.length(); j++) {
                 String x = clean(items.getJSONObject(j).optString("x", ""));
@@ -57,6 +85,15 @@ public final class DuaPicker {
             }
         }
         return out;
+    }
+
+    private static boolean contains(int[] ids, int id) {
+        for (int x : ids) {
+            if (x == id) {
+                return true;
+            }
+        }
+        return false;
     }
 
     /** يقبل الدعاء الخالص فقط: المحاط بـ (( )) دون سرد الراوي، ويزيل الأقواس. */
@@ -93,7 +130,7 @@ public final class DuaPicker {
     }
 
     private static String read(Context context) throws Exception {
-        try (InputStream in = context.getAssets().open("adhkar.json")) {
+        try (InputStream in = com.csm.mushafi.content.ContentStore.open(context, "adhkar.json")) {
             ByteArrayOutputStream bos = new ByteArrayOutputStream();
             byte[] buf = new byte[8192];
             int n;
@@ -106,7 +143,13 @@ public final class DuaPicker {
 
     public static String randomDua(Context context) {
         try {
-            return pick(extractSuitable(read(context)), new Random());
+            String json = read(context);
+            int hour = java.time.LocalTime.now().getHour();
+            List<String> pool = extractFrom(json, categoriesFor(hour));
+            if (pool.isEmpty()) {
+                pool = extractFrom(json, WELL_KNOWN);
+            }
+            return pick(pool, new Random());
         } catch (Exception e) {
             return null;
         }

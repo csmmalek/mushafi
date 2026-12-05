@@ -97,6 +97,8 @@ public class MainActivity extends BaseActivity {
         btnSettings.setOnClickListener(v -> startActivity(new Intent(this, SettingsActivity.class)));
         btnDownloads.setAlpha(1f);
 
+        setupDrawer();
+        setupCarousel();
         showContinueLabel();
         loadQuran();
         com.csm.mushafi.prayer.PrayerScheduler.rescheduleAll(this);
@@ -116,6 +118,111 @@ public class MainActivity extends BaseActivity {
                 : getString(R.string.btn_review));
         showContinueLabel();
         checkForUpdate();
+        com.csm.mushafi.content.ContentUpdater.runAsync(this);
+        showAnnouncement();
+    }
+
+    /** إعلان من حزمة المحتوى (announcement.json: id + text)، يُعرض مرة واحدة لكل id. */
+    private void showAnnouncement() {
+        try (java.io.InputStream in = com.csm.mushafi.content.ContentStore.open(this, "announcement.json")) {
+            java.io.ByteArrayOutputStream bos = new java.io.ByteArrayOutputStream();
+            byte[] buf = new byte[2048];
+            int n;
+            while ((n = in.read(buf)) > 0) {
+                bos.write(buf, 0, n);
+            }
+            org.json.JSONObject o = new org.json.JSONObject(new String(bos.toByteArray(), java.nio.charset.StandardCharsets.UTF_8));
+            int id = o.optInt("id", 0);
+            String text = o.optString("text", "").trim();
+            android.content.SharedPreferences p = getSharedPreferences("content_prefs", MODE_PRIVATE);
+            if (id > 0 && !text.isEmpty() && id > p.getInt("shown_announcement", 0) && !isFinishing()) {
+                p.edit().putInt("shown_announcement", id).apply();
+                new AlertDialog.Builder(this).setMessage(text).setPositiveButton(android.R.string.ok, null).show();
+            }
+        } catch (Exception ignored) {
+            // لا إعلان
+        }
+    }
+
+    private androidx.drawerlayout.widget.DrawerLayout drawer;
+
+    private void setupDrawer() {
+        drawer = findViewById(R.id.main_drawer);
+        findViewById(R.id.btn_drawer).setOnClickListener(v -> drawer.openDrawer(android.view.Gravity.START));
+    }
+
+    @Override
+    protected void onStop() {
+        super.onStop();
+        if (drawer != null) {
+            drawer.closeDrawers();
+        }
+    }
+
+    /** شريط منزلق: البطاقة الوسطى كبيرة ومضيئة وما حولها أصغر وأخفت، مع التقاط تلقائي عند رفع الإصبع ودخول متتابع. */
+    private void setupCarousel() {
+        final android.widget.HorizontalScrollView scroll = findViewById(R.id.main_carousel);
+        final android.view.ViewGroup row = findViewById(R.id.carousel_row);
+        final float density = getResources().getDisplayMetrics().density;
+        scroll.post(() -> {
+            int pad = Math.max(0, (scroll.getWidth() - row.getChildAt(0).getWidth()) / 2);
+            scroll.setPadding(pad, (int) (12 * density), pad, (int) (12 * density));
+            scroll.scrollTo(rtlStart(scroll, row), 0);
+            applyCarouselScale(scroll, row);
+            for (int i = 0; i < row.getChildCount(); i++) {
+                View c = row.getChildAt(i);
+                float dx = (i % 2 == 0 ? 1 : -1) * 90 * density;
+                c.setTranslationX(c.getTranslationX() + dx);
+                c.setTranslationY(40 * density);
+                c.setAlpha(0f);
+                c.animate().translationX(0).translationY(0).alpha(1f).setStartDelay(80L * i)
+                        .setDuration(520).setInterpolator(new android.view.animation.OvershootInterpolator(1.1f))
+                        .setUpdateListener(a -> applyCarouselScale(scroll, row)).start();
+            }
+        });
+        scroll.setOnScrollChangeListener((v, x, y, ox, oy) -> applyCarouselScale(scroll, row));
+        scroll.setOnTouchListener((v, ev) -> {
+            if (ev.getAction() == android.view.MotionEvent.ACTION_UP || ev.getAction() == android.view.MotionEvent.ACTION_CANCEL) {
+                scroll.postDelayed(() -> snapCarousel(scroll, row), 120);
+            }
+            return false;
+        });
+    }
+
+    private static int rtlStart(android.widget.HorizontalScrollView scroll, android.view.ViewGroup row) {
+        return scroll.getLayoutDirection() == View.LAYOUT_DIRECTION_RTL
+                ? Math.max(0, row.getWidth() + scroll.getPaddingLeft() + scroll.getPaddingRight() - scroll.getWidth()) : 0;
+    }
+
+    private static void applyCarouselScale(android.widget.HorizontalScrollView scroll, android.view.ViewGroup row) {
+        float center = scroll.getScrollX() + scroll.getWidth() / 2f - scroll.getPaddingLeft() + scroll.getPaddingLeft();
+        for (int i = 0; i < row.getChildCount(); i++) {
+            View c = row.getChildAt(i);
+            float cc = scroll.getPaddingLeft() + c.getLeft() + c.getWidth() / 2f;
+            float d = Math.min(1f, Math.abs(cc - center) / (scroll.getWidth() * 0.55f));
+            float sc = 1f - 0.2f * d;
+            c.setScaleX(sc);
+            c.setScaleY(sc);
+            c.setRotationY((cc < center ? 1 : -1) * 14f * d);
+            c.setCameraDistance(9000f);
+            c.setTranslationZ((1f - d) * 12f);
+            c.setAlpha(Math.max(0.0f, 1f - 0.45f * d) * (c.getAlpha() >= 0.999f || c.getAlpha() <= 0.001f ? 1f : 1f));
+        }
+    }
+
+    private static void snapCarousel(android.widget.HorizontalScrollView scroll, android.view.ViewGroup row) {
+        float center = scroll.getScrollX() + scroll.getWidth() / 2f;
+        float best = Float.MAX_VALUE;
+        int target = scroll.getScrollX();
+        for (int i = 0; i < row.getChildCount(); i++) {
+            View c = row.getChildAt(i);
+            float cc = scroll.getPaddingLeft() + c.getLeft() + c.getWidth() / 2f;
+            if (Math.abs(cc - center) < best) {
+                best = Math.abs(cc - center);
+                target = (int) (cc - scroll.getWidth() / 2f);
+            }
+        }
+        scroll.smoothScrollTo(Math.max(0, target), 0);
     }
 
     private static boolean updateChecked;

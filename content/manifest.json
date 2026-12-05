@@ -1,0 +1,11 @@
+{
+ "version": 1,
+ "files": {
+  "adhkar.json": {
+   "sha256": "7205b3457809df9d51cad6c6dec79dc3730241f61dd72a8ba62cbb91a7442025"
+  },
+  "announcement.json": {
+   "sha256": "827467319fddf097505749a235f5b6da6e84e0fb0e65a4483baddb6eee34be16"
+  }
+ }
+}

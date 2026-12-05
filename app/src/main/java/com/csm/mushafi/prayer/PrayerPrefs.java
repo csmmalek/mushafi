@@ -56,7 +56,11 @@ public final class PrayerPrefs {
     }
 
     public PrayerTimes.Method method() {
-        int i = p.getInt("method", 0);
+        if (!p.getBoolean("mwl_migrated", false)) {
+            // رابطة العالم الإسلامي هي الطريقة المعتمدة؛ يُنقل إليها مرة واحدة ثم يبقى اختيار المستخدم.
+            p.edit().putInt("method", PrayerTimes.Method.MWL.ordinal()).putBoolean("mwl_migrated", true).apply();
+        }
+        int i = p.getInt("method", PrayerTimes.Method.MWL.ordinal());
         PrayerTimes.Method[] all = PrayerTimes.Method.values();
         return all[Math.max(0, Math.min(i, all.length - 1))];
     }

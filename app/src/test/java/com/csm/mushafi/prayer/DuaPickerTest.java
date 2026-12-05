@@ -51,4 +51,20 @@ public class DuaPickerTest {
         c.set(2026, 5, 10, 12, 0, 0);
         assertEquals(c.getTimeInMillis(), PrayerScheduler.afterQuietHours(c.getTimeInMillis()));
     }
+
+    @Test
+    public void categoriesFollowTimeOfDay() {
+        assertEquals(DuaPicker.MORNING, DuaPicker.categoriesFor(7));
+        assertEquals(DuaPicker.EVENING, DuaPicker.categoriesFor(17));
+        assertEquals(DuaPicker.NIGHT, DuaPicker.categoriesFor(23));
+        assertEquals(DuaPicker.WELL_KNOWN, DuaPicker.categoriesFor(13));
+    }
+
+    @Test
+    public void extractFromFiltersByCategory() throws Exception {
+        String json = "[{\"id\":129,\"t\":\"x\",\"a\":[{\"x\":\"((سبحان الله وبحمده))\",\"n\":\"\"}]},"
+                + "{\"id\":99,\"t\":\"y\",\"a\":[{\"x\":\"((اللهم اغفر لي ذنبي كله))\",\"n\":\"\"}]}]";
+        assertEquals(1, DuaPicker.extractFrom(json, DuaPicker.WELL_KNOWN).size());
+        assertEquals(2, DuaPicker.extractFrom(json, null).size());
+    }
 }
