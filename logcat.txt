@@ -1,0 +1,78 @@
+--------- beginning of main
+--------- beginning of system
+12-05 18:34:29.101  1910  2806 E ActivityManager: Sending non-protected broadcast com.android.systemui.demo from system 2056:com.android.systemui/u0a102 pkg com.android.systemui
+12-05 18:34:29.101  1910  2806 E ActivityManager: java.lang.Throwable
+12-05 18:34:29.101  1910  2806 E ActivityManager: 	at com.android.server.am.ActivityManagerService.checkBroadcastFromSystem(ActivityManagerService.java:14783)
+12-05 18:34:29.101  1910  2806 E ActivityManager: 	at com.android.server.am.ActivityManagerService.broadcastIntentLocked(ActivityManagerService.java:15330)
+12-05 18:34:29.101  1910  2806 E ActivityManager: 	at com.android.server.am.ActivityManagerService.broadcastIntentLocked(ActivityManagerService.java:14800)
+12-05 18:34:29.101  1910  2806 E ActivityManager: 	at com.android.server.am.ActivityManagerService.broadcastIntent(ActivityManagerService.java:15566)
+12-05 18:34:29.101  1910  2806 E ActivityManager: 	at android.app.IActivityManager$Stub.onTransact(IActivityManager.java:1950)
+12-05 18:34:29.101  1910  2806 E ActivityManager: 	at com.android.server.am.ActivityManagerService.onTransact(ActivityManagerService.java:2741)
+12-05 18:34:29.101  1910  2806 E ActivityManager: 	at android.os.Binder.execTransactInternal(Binder.java:1021)
+12-05 18:34:29.101  1910  2806 E ActivityManager: 	at android.os.Binder.execTransact(Binder.java:994)
+12-05 18:34:29.107  1910  2806 E ActivityManager: Sending non-protected broadcast com.android.systemui.demo from system 2056:com.android.systemui/u0a102 pkg com.android.systemui
+12-05 18:34:29.107  1910  2806 E ActivityManager: java.lang.Throwable
+12-05 18:34:29.107  1910  2806 E ActivityManager: 	at com.android.server.am.ActivityManagerService.checkBroadcastFromSystem(ActivityManagerService.java:14783)
+12-05 18:34:29.107  1910  2806 E ActivityManager: 	at com.android.server.am.ActivityManagerService.broadcastIntentLocked(ActivityManagerService.java:15424)
+12-05 18:34:29.107  1910  2806 E ActivityManager: 	at com.android.server.am.ActivityManagerService.broadcastIntentLocked(ActivityManagerService.java:14800)
+12-05 18:34:29.107  1910  2806 E ActivityManager: 	at com.android.server.am.ActivityManagerService.broadcastIntent(ActivityManagerService.java:15566)
+12-05 18:34:29.107  1910  2806 E ActivityManager: 	at android.app.IActivityManager$Stub.onTransact(IActivityManager.java:1950)
+12-05 18:34:29.107  1910  2806 E ActivityManager: 	at com.android.server.am.ActivityManagerService.onTransact(ActivityManagerService.java:2741)
+12-05 18:34:29.107  1910  2806 E ActivityManager: 	at android.os.Binder.execTransactInternal(Binder.java:1021)
+12-05 18:34:29.107  1910  2806 E ActivityManager: 	at android.os.Binder.execTransact(Binder.java:994)
+12-05 18:35:12.525  3559  3559 W PERF    : snapshot page 1 ms=61
+12-05 18:35:12.682  3559  3559 W PERF    : snapshot page 2 ms=34
+12-05 18:36:42.432  3559  3559 W PERF    : snapshot page 604 ms=261
+12-05 18:36:42.654  3559  3579 E PAGECHECK: bad=0 []
+12-05 18:36:58.532  3559  3559 W PERF    : snapshot page 293 ms=36
+12-05 18:36:58.686  3559  3559 W PERF    : snapshot page 294 ms=33
+12-05 18:36:58.842  3559  3559 W PERF    : snapshot page 292 ms=35
+12-05 18:37:48.669  3559  3559 W PERF    : snapshot page 22 ms=34
+12-05 18:37:48.823  3559  3559 W PERF    : snapshot page 23 ms=34
+12-05 18:37:48.978  3559  3559 W PERF    : snapshot page 21 ms=33
+12-05 18:37:53.927  3559  3559 W PERF    : snapshot page 440 ms=37
+12-05 18:37:54.082  3559  3559 W PERF    : snapshot page 441 ms=34
+12-05 18:37:54.238  3559  3559 W PERF    : snapshot page 439 ms=35
+12-05 18:37:56.860  3559  3559 W PERF    : startCurl ms=0
+12-05 18:37:59.700  3559  3559 W PERF    : snapshot page 442 ms=33
+12-05 18:38:13.894  3559  3559 W PERF    : snapshot page 1 ms=34
+12-05 18:38:14.050  3559  3559 W PERF    : snapshot page 2 ms=34
+12-05 18:38:18.857  3559  3559 W PERF    : snapshot page 2 ms=33
+12-05 18:38:19.011  3559  3559 W PERF    : snapshot page 3 ms=33
+12-05 18:38:19.166  3559  3559 W PERF    : snapshot page 1 ms=34
+12-05 18:38:23.921  3559  3559 W PERF    : snapshot page 22 ms=32
+12-05 18:38:24.074  3559  3559 W PERF    : snapshot page 23 ms=33
+12-05 18:38:24.228  3559  3559 W PERF    : snapshot page 21 ms=33
+12-05 18:38:29.583  3559  3559 W PERF    : snapshot page 440 ms=36
+12-05 18:38:29.739  3559  3559 W PERF    : snapshot page 441 ms=35
+12-05 18:38:29.893  3559  3559 W PERF    : snapshot page 439 ms=32
+12-05 18:38:35.107  3559  3559 W PERF    : snapshot page 293 ms=35
+12-05 18:38:35.263  3559  3559 W PERF    : snapshot page 294 ms=35
+12-05 18:38:35.421  3559  3559 W PERF    : snapshot page 292 ms=37
+12-05 18:38:40.160  3559  3559 W PERF    : snapshot page 604 ms=37
+12-05 18:38:40.438  3559  3559 W PERF    : snapshot page 603 ms=37
+12-05 18:38:45.347  3559  3559 W PERF    : snapshot page 440 ms=36
+12-05 18:38:45.502  3559  3559 W PERF    : snapshot page 441 ms=34
+12-05 18:38:45.660  3559  3559 W PERF    : snapshot page 439 ms=37
+12-05 18:38:48.892  3559  3559 W PERF    : snapshot page 440 ms=115
+12-05 18:38:49.080  3559  3559 W PERF    : snapshot page 441 ms=33
+12-05 18:38:49.246  3559  3559 W PERF    : snapshot page 439 ms=45
+12-05 18:39:03.306  3559  3559 W PERF    : snapshot page 604 ms=42
+12-05 18:39:03.611  3559  3559 W PERF    : snapshot page 603 ms=63
+12-05 18:39:06.728  3559  3559 W PERF    : snapshot page 604 ms=38
+12-05 18:39:07.008  3559  3559 W PERF    : snapshot page 603 ms=39
+12-05 18:39:33.392  3559  3559 W PERF    : snapshot page 440 ms=27
+12-05 18:39:33.537  3559  3559 W PERF    : snapshot page 441 ms=23
+12-05 18:39:33.681  3559  3559 W PERF    : snapshot page 439 ms=23
+12-05 18:39:35.270  3559  3559 W PERF    : snapshot page 440 ms=22
+12-05 18:39:35.413  3559  3559 W PERF    : snapshot page 441 ms=22
+12-05 18:39:35.555  3559  3559 W PERF    : snapshot page 439 ms=21
+12-05 18:39:38.522  3559  3559 W PERF    : snapshot page 440 ms=24
+12-05 18:39:38.670  3559  3559 W PERF    : snapshot page 441 ms=27
+12-05 18:39:38.813  3559  3559 W PERF    : snapshot page 439 ms=23
+12-05 18:39:41.210  3559  3559 W PERF    : snapshot page 440 ms=28
+12-05 18:39:41.355  3559  3559 W PERF    : snapshot page 441 ms=24
+12-05 18:39:41.506  3559  3559 W PERF    : snapshot page 439 ms=30
+12-05 18:39:43.859  3559  3559 W PERF    : snapshot page 440 ms=25
+12-05 18:39:44.005  3559  3559 W PERF    : snapshot page 441 ms=25
+12-05 18:39:44.150  3559  3559 W PERF    : snapshot page 439 ms=25
