@@ -344,4 +344,8 @@
     <string name="today_reading">قراءة اليوم</string>
     <string name="today_reading_value">%1$s / %2$s صفحات</string>
     <string name="next_prayer_format">%1$s بعد</string>
+    <string name="settings_goal_title">هدف القراءة اليومي</string>
+    <string name="settings_goal_value">%1$s صفحات في اليوم</string>
+    <string name="stats_badges">الشارات</string>
+    <string name="stats_badge_days">يوماً</string>
 </resources>
