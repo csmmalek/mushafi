@@ -341,4 +341,7 @@
     <string name="ayah_of_day">آية اليوم</string>
     <string name="ayah_day_open">افتح في المصحف</string>
     <string name="ayah_day_share">شارك كصورة</string>
+    <string name="today_reading">قراءة اليوم</string>
+    <string name="today_reading_value">%1$s / %2$s صفحات</string>
+    <string name="next_prayer_format">%1$s بعد</string>
 </resources>

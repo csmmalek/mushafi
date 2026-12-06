@@ -21,7 +21,7 @@
         android:layout_height="wrap_content"
         android:gravity="center_vertical"
         android:orientation="horizontal"
-        android:background="@drawable/bg_reader_panel"
+        android:background="@drawable/bg_reader_top"
         android:visibility="gone"
         android:layout_gravity="top"
         android:paddingStart="12dp"
