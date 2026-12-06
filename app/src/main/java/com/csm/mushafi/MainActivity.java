@@ -121,6 +121,152 @@ public class MainActivity extends BaseActivity {
         checkForUpdate();
         com.csm.mushafi.content.ContentUpdater.runAsync(this);
         showAnnouncement();
+        refreshStatus();
+        main.removeCallbacks(ticker);
+        main.post(ticker);
+        startLanternMotion();
+    }
+
+    @Override
+    protected void onPause() {
+        super.onPause();
+        main.removeCallbacks(ticker);
+        for (int id : new int[]{R.id.lantern_start, R.id.lantern_end, R.id.ornament_bar}) {
+            View v = findViewById(id);
+            if (v != null) {
+                v.animate().cancel();
+            }
+        }
+        for (android.animation.Animator a : motion) {
+            a.cancel();
+        }
+        motion.clear();
+    }
+
+    private final java.util.List<android.animation.Animator> motion = new java.util.ArrayList<>();
+    private static final int DAILY_GOAL_PAGES = 5;
+
+    private final Runnable ticker = new Runnable() {
+        @Override
+        public void run() {
+            updatePrayerCard();
+            main.postDelayed(this, 1000);
+        }
+    };
+
+    /** فوانيس تتأرجح من نقطة التعليق وتتوهج، والمسجد يتنفس بهدوء. */
+    private void startLanternMotion() {
+        for (android.animation.Animator a : motion) {
+            a.cancel();
+        }
+        motion.clear();
+        int[] ids = {R.id.lantern_start, R.id.lantern_end};
+        for (int k = 0; k < ids.length; k++) {
+            View v = findViewById(ids[k]);
+            if (v == null) {
+                continue;
+            }
+            v.setPivotX(v.getWidth() / 2f);
+            v.setPivotY(0f);
+            float amp = k == 0 ? 5f : -5f;
+            android.animation.ObjectAnimator sway = android.animation.ObjectAnimator.ofFloat(v, View.ROTATION, -amp, amp);
+            sway.setDuration(2600 + 400L * k);
+            sway.setRepeatCount(android.animation.ValueAnimator.INFINITE);
+            sway.setRepeatMode(android.animation.ValueAnimator.REVERSE);
+            sway.setInterpolator(new android.view.animation.AccelerateDecelerateInterpolator());
+            sway.start();
+            android.animation.ObjectAnimator glow = android.animation.ObjectAnimator.ofFloat(v, View.ALPHA, 0.82f, 1f);
+            glow.setDuration(1700);
+            glow.setRepeatCount(android.animation.ValueAnimator.INFINITE);
+            glow.setRepeatMode(android.animation.ValueAnimator.REVERSE);
+            glow.start();
+            motion.add(sway);
+            motion.add(glow);
+        }
+        View bar = findViewById(R.id.ornament_bar);
+        if (bar instanceof android.view.ViewGroup) {
+            View mosque = ((android.view.ViewGroup) bar).getChildAt(1);
+            if (mosque != null) {
+                android.animation.ObjectAnimator sx = android.animation.ObjectAnimator.ofFloat(mosque, View.SCALE_X, 1f, 1.035f);
+                android.animation.ObjectAnimator sy = android.animation.ObjectAnimator.ofFloat(mosque, View.SCALE_Y, 1f, 1.035f);
+                for (android.animation.ObjectAnimator a : new android.animation.ObjectAnimator[]{sx, sy}) {
+                    a.setDuration(3200);
+                    a.setRepeatCount(android.animation.ValueAnimator.INFINITE);
+                    a.setRepeatMode(android.animation.ValueAnimator.REVERSE);
+                    a.start();
+                    motion.add(a);
+                }
+            }
+        }
+    }
+
+    private static String arabicDigits(String s) {
+        StringBuilder sb = new StringBuilder();
+        for (char c : s.toCharArray()) {
+            sb.append(c >= '0' && c <= '9' ? (char) ('\u0660' + (c - '0')) : c);
+        }
+        return sb.toString();
+    }
+
+    private void refreshStatus() {
+        int pages = new com.csm.mushafi.stats.ReadingStats(this).pagesOn(java.time.LocalDate.now());
+        ((TextView) findViewById(R.id.today_reading_value)).setText(getString(R.string.today_reading_value,
+                ArabicDigits.format(pages), ArabicDigits.format(DAILY_GOAL_PAGES)));
+        ((com.csm.mushafi.view.RingView) findViewById(R.id.ring_reading)).setProgress(pages / (float) DAILY_GOAL_PAGES);
+        updatePrayerCard();
+    }
+
+    /** الصلاة القادمة وعدّاد تنازلي حي؛ تُخفى البطاقة إن لم يُحدَّد الموقع بعد. */
+    private void updatePrayerCard() {
+        com.csm.mushafi.prayer.PrayerPrefs pp = new com.csm.mushafi.prayer.PrayerPrefs(this);
+        View card = findViewById(R.id.card_next_prayer);
+        if (!pp.hasLocation()) {
+            card.setVisibility(View.GONE);
+            return;
+        }
+        java.util.TimeZone tz = java.util.TimeZone.getDefault();
+        java.time.LocalDate d = java.time.LocalDate.now();
+        long now = System.currentTimeMillis();
+        long[] today = com.csm.mushafi.prayer.PrayerTimes.compute(d.getYear(), d.getMonthValue(), d.getDayOfMonth(),
+                pp.lat(), pp.lon(), tz, pp.method(), pp.asrFactor());
+        java.time.LocalDate n = d.plusDays(1);
+        long[] tomorrow = com.csm.mushafi.prayer.PrayerTimes.compute(n.getYear(), n.getMonthValue(), n.getDayOfMonth(),
+                pp.lat(), pp.lon(), tz, pp.method(), pp.asrFactor());
+        int[] order = {com.csm.mushafi.prayer.PrayerTimes.FAJR, com.csm.mushafi.prayer.PrayerTimes.DHUHR,
+                com.csm.mushafi.prayer.PrayerTimes.ASR, com.csm.mushafi.prayer.PrayerTimes.MAGHRIB,
+                com.csm.mushafi.prayer.PrayerTimes.ISHA};
+        long prev = now - 6L * 3_600_000L;
+        long next = 0;
+        int nextIdx = -1;
+        if (today != null) {
+            for (int i : order) {
+                if (today[i] > now) {
+                    next = today[i];
+                    nextIdx = i;
+                    break;
+                }
+                prev = today[i];
+            }
+        }
+        if (nextIdx < 0 && tomorrow != null) {
+            nextIdx = com.csm.mushafi.prayer.PrayerTimes.FAJR;
+            next = tomorrow[nextIdx];
+        }
+        if (nextIdx < 0 || next <= now) {
+            card.setVisibility(View.GONE);
+            return;
+        }
+        long left = next - now;
+        long h = left / 3_600_000L;
+        long m = (left / 60_000L) % 60;
+        long sec = (left / 1000L) % 60;
+        ((TextView) findViewById(R.id.next_prayer_name)).setText(getString(R.string.next_prayer_format,
+                getResources().getStringArray(R.array.prayer_names)[nextIdx]));
+        ((TextView) findViewById(R.id.next_prayer_countdown)).setText(arabicDigits(
+                String.format(java.util.Locale.US, "%02d:%02d:%02d", h, m, sec)));
+        ((com.csm.mushafi.view.RingView) findViewById(R.id.ring_prayer))
+                .setProgressNow(Math.max(0f, Math.min(1f, (now - prev) / (float) Math.max(1, next - prev))));
+        card.setVisibility(View.VISIBLE);
     }
 
     /** إعلان من حزمة المحتوى (announcement.json: id + text)، يُعرض مرة واحدة لكل id. */
@@ -233,6 +379,7 @@ public class MainActivity extends BaseActivity {
             scroll.setPadding(pad, (int) (12 * density), pad, (int) (12 * density));
             scroll.scrollTo(rtlStart(scroll, row), 0);
             applyCarouselScale(scroll, row);
+            updateDots(centerIndex(scroll, row));
             for (int i = 0; i < row.getChildCount(); i++) {
                 View c = row.getChildAt(i);
                 float dx = (i % 2 == 0 ? 1 : -1) * 90 * density;
@@ -244,7 +391,10 @@ public class MainActivity extends BaseActivity {
                         .setUpdateListener(a -> applyCarouselScale(scroll, row)).start();
             }
         });
-        scroll.setOnScrollChangeListener((v, x, y, ox, oy) -> applyCarouselScale(scroll, row));
+        scroll.setOnScrollChangeListener((v, x, y, ox, oy) -> {
+            applyCarouselScale(scroll, row);
+            updateDots(centerIndex(scroll, row));
+        });
         scroll.setOnTouchListener((v, ev) -> {
             if (ev.getAction() == android.view.MotionEvent.ACTION_UP || ev.getAction() == android.view.MotionEvent.ACTION_CANCEL) {
                 scroll.postDelayed(() -> snapCarousel(scroll, row), 120);
@@ -256,6 +406,31 @@ public class MainActivity extends BaseActivity {
     private static int rtlStart(android.widget.HorizontalScrollView scroll, android.view.ViewGroup row) {
         return scroll.getLayoutDirection() == View.LAYOUT_DIRECTION_RTL
                 ? Math.max(0, row.getWidth() + scroll.getPaddingLeft() + scroll.getPaddingRight() - scroll.getWidth()) : 0;
+    }
+
+    private void updateDots(int active) {
+        android.view.ViewGroup dots = findViewById(R.id.carousel_dots);
+        android.view.ViewGroup row = findViewById(R.id.carousel_row);
+        float d = getResources().getDisplayMetrics().density;
+        if (dots.getChildCount() != row.getChildCount()) {
+            dots.removeAllViews();
+            for (int i = 0; i < row.getChildCount(); i++) {
+                View dot = new View(this);
+                android.widget.LinearLayout.LayoutParams lp = new android.widget.LinearLayout.LayoutParams((int) (8 * d), (int) (8 * d));
+                lp.setMargins((int) (4 * d), 0, (int) (4 * d), 0);
+                dot.setLayoutParams(lp);
+                dots.addView(dot);
+            }
+        }
+        for (int i = 0; i < dots.getChildCount(); i++) {
+            android.graphics.drawable.GradientDrawable g = new android.graphics.drawable.GradientDrawable();
+            g.setShape(android.graphics.drawable.GradientDrawable.OVAL);
+            g.setColor(i == active ? 0xFFF0C85A : 0x55FFFFFF);
+            View dot = dots.getChildAt(i);
+            dot.setBackground(g);
+            dot.setScaleX(i == active ? 1.4f : 1f);
+            dot.setScaleY(i == active ? 1.4f : 1f);
+        }
     }
 
     private static void applyCarouselScale(android.widget.HorizontalScrollView scroll, android.view.ViewGroup row) {
@@ -272,6 +447,21 @@ public class MainActivity extends BaseActivity {
             c.setTranslationZ((1f - d) * 12f);
             c.setAlpha(Math.max(0.0f, 1f - 0.45f * d) * (c.getAlpha() >= 0.999f || c.getAlpha() <= 0.001f ? 1f : 1f));
         }
+    }
+
+    private static int centerIndex(android.widget.HorizontalScrollView scroll, android.view.ViewGroup row) {
+        float center = scroll.getScrollX() + scroll.getWidth() / 2f;
+        int best = 0;
+        float bd = Float.MAX_VALUE;
+        for (int i = 0; i < row.getChildCount(); i++) {
+            View c = row.getChildAt(i);
+            float dd = Math.abs(scroll.getPaddingLeft() + c.getLeft() + c.getWidth() / 2f - center);
+            if (dd < bd) {
+                bd = dd;
+                best = i;
+            }
+        }
+        return best;
     }
 
     private static void snapCarousel(android.widget.HorizontalScrollView scroll, android.view.ViewGroup row) {
