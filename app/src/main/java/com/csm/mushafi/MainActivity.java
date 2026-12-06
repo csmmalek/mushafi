@@ -99,6 +99,7 @@ public class MainActivity extends BaseActivity {
 
         setupDrawer();
         setupBottomNav();
+        setupHeaderCollapse();
         setupCarousel();
         showContinueLabel();
         loadQuran();
@@ -144,7 +145,6 @@ public class MainActivity extends BaseActivity {
     }
 
     private final java.util.List<android.animation.Animator> motion = new java.util.ArrayList<>();
-    private static final int DAILY_GOAL_PAGES = 5;
 
     private final Runnable ticker = new Runnable() {
         @Override
@@ -209,10 +209,11 @@ public class MainActivity extends BaseActivity {
     }
 
     private void refreshStatus() {
+        final int goalPages = com.csm.mushafi.stats.DailyGoal.get(this);
         int pages = new com.csm.mushafi.stats.ReadingStats(this).pagesOn(java.time.LocalDate.now());
         ((TextView) findViewById(R.id.today_reading_value)).setText(getString(R.string.today_reading_value,
-                ArabicDigits.format(pages), ArabicDigits.format(DAILY_GOAL_PAGES)));
-        ((com.csm.mushafi.view.RingView) findViewById(R.id.ring_reading)).setProgress(pages / (float) DAILY_GOAL_PAGES);
+                ArabicDigits.format(pages), ArabicDigits.format(goalPages)));
+        ((com.csm.mushafi.view.RingView) findViewById(R.id.ring_reading)).setProgress(pages / (float) goalPages);
         updatePrayerCard();
     }
 
@@ -338,6 +339,19 @@ public class MainActivity extends BaseActivity {
             } catch (Exception e) {
                 Toast.makeText(this, R.string.share_image_failed, Toast.LENGTH_SHORT).show();
             }
+        });
+    }
+
+    /** عند التمرير يخفت رأس المسجد ويتحرك أبطأ من المحتوى فيتقلص تدريجياً. */
+    private void setupHeaderCollapse() {
+        final View bar = findViewById(R.id.ornament_bar);
+        final float range = 170 * getResources().getDisplayMetrics().density;
+        ((android.widget.ScrollView) findViewById(R.id.main_scroll)).setOnScrollChangeListener((v, x, y, ox, oy) -> {
+            float f = Math.min(1f, y / range);
+            bar.setTranslationY(y * 0.45f);
+            bar.setAlpha(1f - f);
+            bar.setScaleX(1f - 0.15f * f);
+            bar.setScaleY(1f - 0.15f * f);
         });
     }
 

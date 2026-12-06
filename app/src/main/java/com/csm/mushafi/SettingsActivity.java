@@ -175,6 +175,18 @@ public class SettingsActivity extends BaseActivity {
             public void onStopTrackingTouch(SeekBar bar) {
             }
         });
+        final TextView goalValue = findViewById(R.id.goal_value);
+        final Runnable showGoal = () -> goalValue.setText(getString(R.string.settings_goal_value,
+                com.csm.mushafi.quran.ArabicDigits.format(com.csm.mushafi.stats.DailyGoal.get(this))));
+        showGoal.run();
+        findViewById(R.id.goal_plus).setOnClickListener(v -> {
+            com.csm.mushafi.stats.DailyGoal.set(this, com.csm.mushafi.stats.DailyGoal.get(this) + 1);
+            showGoal.run();
+        });
+        findViewById(R.id.goal_minus).setOnClickListener(v -> {
+            com.csm.mushafi.stats.DailyGoal.set(this, com.csm.mushafi.stats.DailyGoal.get(this) - 1);
+            showGoal.run();
+        });
         SwitchCompat wifiSwitch = findViewById(R.id.switch_wifi_only);
         wifiSwitch.setChecked(com.csm.mushafi.download.DownloadScheduler.wifiOnly(this));
         wifiSwitch.setOnCheckedChangeListener((b, on) -> com.csm.mushafi.download.DownloadScheduler.setWifiOnly(this, on));

@@ -94,6 +94,22 @@ public class StatsActivity extends BaseActivity {
                 getString(R.string.stats_total), primary, muted, accent));
         body.addView(row2);
 
+        TextView badgesTitle = text(getString(R.string.stats_badges), 15, accent, true, Gravity.START);
+        LinearLayout.LayoutParams blp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        blp.topMargin = dp(22);
+        badgesTitle.setLayoutParams(blp);
+        body.addView(badgesTitle);
+        LinearLayout row3 = new LinearLayout(this);
+        row3.setOrientation(LinearLayout.HORIZONTAL);
+        int best = StreakMath.best(days);
+        for (int n : new int[]{7, 30, 100}) {
+            LinearLayout b = card(ArabicDigits.format(n), getString(R.string.stats_badge_days), primary, muted, accent);
+            b.setAlpha(best >= n ? 1f : 0.3f);
+            addCard(row3, b);
+        }
+        body.addView(row3);
+
         TextView chartTitle = text(getString(R.string.stats_chart), 15, accent, true, Gravity.START);
         LinearLayout.LayoutParams tlp = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
