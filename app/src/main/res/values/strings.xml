@@ -93,6 +93,17 @@
     <string name="settings_clear_title">حذف كل الملفات الصوتية؟</string>
     <string name="settings_clear_message">ستُحذف كل السور المحمّلة من الجهاز. يمكنك تنزيلها مجدداً لاحقاً. لا تُحذف العلامات ولا النص القرآني.</string>
     <string name="settings_cleared">تم حذف الملفات الصوتية</string>
+    <string name="settings_section_status">حالة واتساب</string>
+    <string name="settings_status_switch">تجهيز آية اليوم لحالة واتساب</string>
+    <string name="settings_status_time">وقت التجهيز: %1$s</string>
+    <string name="status_time_am">ص</string>
+    <string name="status_time_pm">م</string>
+    <string name="settings_status_note">يجهّز التطبيق صورة آية اليوم عند الاتصال بالإنترنت ويُظهر إشعاراً. اضغطه فيفتح واتساب ثم اختر «حالتي» وانشر. واتساب لا يسمح لأي تطبيق بالنشر في الحالة دون ضغطتك.</string>
+    <string name="settings_status_denied">فعّل إذن الإشعارات من إعدادات الجهاز ليصلك تنبيه آية اليوم.</string>
+    <string name="channel_status">آية اليوم لحالة واتساب</string>
+    <string name="status_notif_title">آية اليوم جاهزة لحالتك</string>
+    <string name="status_notif_text">اضغط لفتح واتساب ونشرها في حالتك.</string>
+    <string name="status_image_missing">لم تعد صورة آية اليوم موجودة، ستُجهَّز غداً بإذن الله.</string>
     <string name="settings_section_storage">التخزين</string>
     <string name="settings_section_sources">المصادر والحقوق</string>
     <string name="settings_sources_text">النص القرآني: Tanzil Quran Text (Simple، الإصدار 1.1)، © Tanzil Project، مرخّص بموجب Creative Commons Attribution 3.0. المصدر: https://tanzil.net\n\nالفهرس والصوت: MP3Quran API v3. الصوت يُبث ويُنزّل من خوادم القراء الأصلية. المصدر: https://www.mp3quran.net/ar/api\n\nأسماء القراء والروايات مملوكة لأصحابها ومصدرها الفهرس المذكور.\n\nالتطبيق لا يعيد استضافة أي ملف صوتي.\n\nأسماء السور وترقيم صفحات مصحف المدينة (604 صفحة): مأخوذة من مستودع quran-library (ahmadmounir، رخصة MIT للشيفرة)، وهي مبنية على بيانات Tarteel QUL ومجمع الملك فهد. حقوق البيانات لأصحابها.</string>

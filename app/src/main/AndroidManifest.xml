@@ -117,6 +117,12 @@
                 android:resource="@xml/update_paths" />
         </provider>
         <activity
+            android:name=".status.StatusShareActivity"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:noHistory="true"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+        <activity
             android:name=".AdhanActivity"
             android:exported="false" />
         <receiver

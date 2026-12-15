@@ -104,6 +104,7 @@ public class MainActivity extends BaseActivity {
         showContinueLabel();
         loadQuran();
         com.csm.mushafi.prayer.PrayerScheduler.rescheduleAll(this);
+        com.csm.mushafi.status.StatusScheduler.ensure(this);
         if (new ReadingPrefs(this).appTheme() == AppThemes.RAMADAN) {
             findViewById(R.id.ornament_bar).setVisibility(View.VISIBLE);
             swing(findViewById(R.id.lantern_start), 0);

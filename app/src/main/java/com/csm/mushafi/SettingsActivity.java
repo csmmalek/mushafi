@@ -205,5 +205,71 @@ public class SettingsActivity extends BaseActivity {
         SwitchCompat muq = findViewById(R.id.switch_muqattaat);
         muq.setChecked(reading.muqattaatUthmani());
         muq.setOnCheckedChangeListener((b, on) -> reading.saveMuqattaatUthmani(on));
+        setupStatusSection();
+    }
+
+    // ---- آية اليوم لحالة واتساب ----
+
+    private SwitchCompat statusSwitch;
+    private boolean statusSwitchSilent;
+    private final androidx.activity.result.ActivityResultLauncher<String> notifPermission =
+            registerForActivityResult(new androidx.activity.result.contract.ActivityResultContracts.RequestPermission(), granted -> {
+                if (granted) {
+                    enableStatus(true);
+                } else {
+                    Toast.makeText(this, R.string.settings_status_denied, Toast.LENGTH_LONG).show();
+                    setStatusSwitchSilently(false);
+                }
+            });
+
+    private void setupStatusSection() {
+        final com.csm.mushafi.status.StatusPrefs prefs = new com.csm.mushafi.status.StatusPrefs(this);
+        statusSwitch = findViewById(R.id.switch_status);
+        final Button timeButton = findViewById(R.id.btn_status_time);
+        final Runnable showTime = () -> timeButton.setText(getString(R.string.settings_status_time, statusTimeLabel(prefs.minutes())));
+        showTime.run();
+        setStatusSwitchSilently(prefs.enabled());
+        statusSwitch.setOnCheckedChangeListener((b, on) -> {
+            if (statusSwitchSilent) {
+                return;
+            }
+            if (on && android.os.Build.VERSION.SDK_INT >= 33
+                    && checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS)
+                    != android.content.pm.PackageManager.PERMISSION_GRANTED) {
+                notifPermission.launch(android.Manifest.permission.POST_NOTIFICATIONS);
+                return;
+            }
+            enableStatus(on);
+        });
+        timeButton.setOnClickListener(v -> {
+            int m = prefs.minutes();
+            new android.app.TimePickerDialog(this, (picker, h, min) -> {
+                prefs.setMinutes(h * 60 + min);
+                showTime.run();
+                com.csm.mushafi.status.StatusScheduler.reschedule(this);
+            }, m / 60, m % 60, false).show();
+        });
+    }
+
+    private void enableStatus(boolean on) {
+        new com.csm.mushafi.status.StatusPrefs(this).setEnabled(on);
+        setStatusSwitchSilently(on);
+        com.csm.mushafi.status.StatusScheduler.reschedule(this);
+    }
+
+    private void setStatusSwitchSilently(boolean on) {
+        statusSwitchSilent = true;
+        statusSwitch.setChecked(on);
+        statusSwitchSilent = false;
+    }
+
+    /** مثال: «٨:٠٠ ص». */
+    private String statusTimeLabel(int minutesOfDay) {
+        int h = minutesOfDay / 60;
+        int m = minutesOfDay % 60;
+        int h12 = h % 12 == 0 ? 12 : h % 12;
+        String mm = (m < 10 ? "\u0660" : "") + com.csm.mushafi.quran.ArabicDigits.format(m);
+        String suffix = getString(h < 12 ? R.string.status_time_am : R.string.status_time_pm);
+        return com.csm.mushafi.quran.ArabicDigits.format(h12) + ":" + mm + " " + suffix;
     }
 }
