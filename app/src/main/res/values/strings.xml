@@ -72,6 +72,12 @@
     <string name="download_all">تنزيل كل السور المتاحة</string>
     <string name="download_all_title">تنزيل جميع السور</string>
     <string name="download_all_message">سيتم وضع %1$s سورة في قائمة التنزيل. التنزيل يحتاج اتصالاً بالإنترنت، ويتوقف إذا انقطع.</string>
+    <string name="surah_btn_download">تنزيل</string>
+    <string name="surah_btn_waiting">في الانتظار</string>
+    <string name="surah_btn_running">جارٍ التنزيل</string>
+    <string name="surah_btn_retry">إعادة</string>
+    <string name="surah_btn_done">✓ محمّلة</string>
+    <string name="download_play">تشغيل</string>
     <string name="download_surah">تنزيل هذه السورة</string>
     <string name="download_delete_file">حذف الملف المحمّل</string>
     <string name="download_delete">حذف</string>

@@ -80,43 +80,86 @@ public class ReciterActivity extends BaseActivity {
 
     @Override
     protected void onDestroy() {
+        main.removeCallbacks(refresh);
         io.shutdownNow();
         super.onDestroy();
     }
 
     private void reload() {
         io.execute(() -> {
+            Map<Integer, DownloadEntity> items = new HashMap<>();
             Map<Integer, DownloadEntity> completed = new HashMap<>();
+            boolean active = false;
             for (DownloadEntity d : AppDatabase.get(getApplicationContext()).downloadDao()
-                    .completedFor(moshaf.server)) {
-                if (new File(d.path).exists()) {
-                    completed.put(d.surah, d);
+                    .forServer(moshaf.server)) {
+                if (DownloadEntity.COMPLETED.equals(d.state)) {
+                    if (new File(d.path).exists()) {
+                        completed.put(d.surah, d);
+                        items.put(d.surah, d);
+                    }
+                } else {
+                    items.put(d.surah, d);
+                    if (DownloadEntity.QUEUED.equals(d.state) || DownloadEntity.RUNNING.equals(d.state)) {
+                        active = true;
+                    }
                 }
             }
             boolean online = NetworkStatus.isOnline(getApplicationContext());
+            final boolean stillActive = active;
             main.post(() -> {
                 if (isFinishing()) {
                     return;
                 }
-                list.setAdapter(new SurahAudioAdapter(moshaf.surahs, completed, online,
-                        new SurahAudioAdapter.Listener() {
-                            @Override
-                            public void onPlay(int index) {
-                                play(index);
-                            }
+                if (list.getAdapter() instanceof SurahAudioAdapter) {
+                    ((SurahAudioAdapter) list.getAdapter()).update(items, completed, online);
+                } else {
+                    list.setAdapter(new SurahAudioAdapter(moshaf.surahs, items, completed, online,
+                            new SurahAudioAdapter.Listener() {
+                                @Override
+                                public void onPlay(int index) {
+                                    play(index);
+                                }
 
-                            @Override
-                            public void onLongPress(int surah) {
-                                manageSurah(surah);
-                            }
+                                @Override
+                                public void onManage(int surah) {
+                                    manageSurah(surah);
+                                }
 
-                            @Override
-                            public void onBlocked(int surah) {
-                                Toast.makeText(ReciterActivity.this,
-                                        R.string.play_needs_network, Toast.LENGTH_SHORT).show();
-                            }
-                        }));
+                                @Override
+                                public void onDownload(int surah, DownloadEntity existing) {
+                                    if (existing != null) {
+                                        requeueSurah(existing);
+                                    } else {
+                                        enqueue(java.util.Collections.singletonList(surah));
+                                    }
+                                }
+
+                                @Override
+                                public void onBlocked(int surah) {
+                                    Toast.makeText(ReciterActivity.this,
+                                            R.string.play_needs_network, Toast.LENGTH_SHORT).show();
+                                }
+                            }));
+                }
+                main.removeCallbacks(refresh);
+                if (stillActive) {
+                    main.postDelayed(refresh, 2000);
+                }
             });
+        });
+    }
+
+    /** يحدّث أزرار السور كل ثانيتين ما دام هناك تنزيل جارٍ أو في الانتظار. */
+    private final Runnable refresh = this::reload;
+
+    private void requeueSurah(DownloadEntity item) {
+        io.execute(() -> {
+            if (!com.csm.mushafi.download.DownloadStore.hasSpace(getApplicationContext())) {
+                main.post(() -> Toast.makeText(this, R.string.download_no_space, Toast.LENGTH_LONG).show());
+                return;
+            }
+            DownloadScheduler.requeue(getApplicationContext(), item);
+            main.post(this::reload);
         });
     }
 
