@@ -12,9 +12,6 @@ import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
 import android.view.View;
-import android.text.SpannableString;
-import android.text.Spanned;
-import android.text.style.RelativeSizeSpan;
 import android.widget.Button;
 import android.widget.TextView;
 
@@ -22,13 +19,13 @@ import android.widget.TextView;
 import com.csm.mushafi.data.QuranRepository;
 import com.csm.mushafi.quran.ArabicDigits;
 import com.csm.mushafi.quran.QuranIntegrityException;
+import com.csm.mushafi.view.Motion;
 
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
 /**
- * المرحلة الثالثة: التحقق من النص القرآني واستيراده، ثم فتح القارئ أو الفهرس.
- * الأزرار غير المنفذة بعد (التلاوات والمحفوظات والإعدادات) تبقى معطّلة.
+ * يتحقق من النص القرآني ويستورد بياناته، ثم يوفّر مداخل القراءة والأدوات الشخصية.
  */
 public class MainActivity extends BaseActivity {
 
@@ -36,27 +33,57 @@ public class MainActivity extends BaseActivity {
     private final Handler main = new Handler(Looper.getMainLooper());
 
     private TextView statusText;
-    private Button btnContinue;
+    private View btnContinue;
     private Button btnQuran;
     private Button btnRetry;
+    private View quranProgress;
     private ReadingPrefs prefs;
+    private boolean reducedMotion;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
         prefs = new ReadingPrefs(this);
+        reducedMotion = Motion.reduced(this);
 
         statusText = findViewById(R.id.status_text);
+        quranProgress = findViewById(R.id.quran_progress);
         btnContinue = findViewById(R.id.btn_continue);
+        btnContinue.setTag(R.id.motion_press, Boolean.TRUE);
         btnQuran = findViewById(R.id.btn_quran);
         btnRetry = findViewById(R.id.btn_retry);
         Button btnSearch = findViewById(R.id.btn_search);
         Button btnKhatmah = findViewById(R.id.btn_khatmah);
         Button btnBookmarks = findViewById(R.id.btn_bookmarks);
+        Button btnNotes = findViewById(R.id.btn_notes);
+        Button btnNotesCard = findViewById(R.id.btn_notes_card);
         Button btnRecitations = findViewById(R.id.btn_recitations);
         Button btnDownloads = findViewById(R.id.btn_downloads);
         Button btnSettings = findViewById(R.id.btn_settings);
+
+        UiAssets.setTopIcon(this, btnQuran, R.drawable.ui_icon_quran_stand, 44);
+        UiAssets.setTopIcon(this, btnNotesCard, R.drawable.ui_icon_qalam, 44);
+        UiAssets.setTopIcon(this, btnRecitations, R.drawable.ui_icon_headphones, 44);
+        UiAssets.setTopIcon(this, (Button) findViewById(R.id.btn_adhkar), R.drawable.ui_icon_moon, 44);
+        UiAssets.setTopIcon(this, (Button) findViewById(R.id.btn_prayer), R.drawable.ui_icon_mosque, 44);
+        UiAssets.setTopIcon(this, (Button) findViewById(R.id.btn_qibla), R.drawable.ui_icon_compass, 44);
+        UiAssets.setTopIcon(this, (Button) findViewById(R.id.btn_tasbih), R.drawable.ui_icon_beads, 44);
+        UiAssets.setStartIcon(this, btnSearch, R.drawable.ui_icon_search, 22);
+        UiAssets.setStartIcon(this, btnBookmarks, R.drawable.ui_icon_bookmark, 22);
+        UiAssets.setStartIcon(this, btnNotes, R.drawable.ui_icon_qalam, 22);
+        UiAssets.setStartIcon(this, btnKhatmah, R.drawable.ui_icon_trophy, 22);
+        UiAssets.setStartIcon(this, btnDownloads, R.drawable.ui_icon_cloud_sync, 22);
+        UiAssets.setStartIcon(this, (Button) findViewById(R.id.btn_review), R.drawable.ui_icon_eye, 22);
+        UiAssets.setStartIcon(this, (Button) findViewById(R.id.btn_calendar), R.drawable.ui_icon_calendar, 22);
+        UiAssets.setStartIcon(this, (Button) findViewById(R.id.btn_stats), R.drawable.ui_icon_trophy, 22);
+        UiAssets.setStartIcon(this, btnSettings, R.drawable.ui_icon_settings, 22);
+        UiAssets.setStartIcon(this, (Button) findViewById(R.id.btn_help), R.drawable.ui_icon_check, 22);
+        UiAssets.setTopIcon(this, (Button) findViewById(R.id.nav_home), R.drawable.gl_home, 34);
+        UiAssets.setTopIcon(this, (Button) findViewById(R.id.nav_quran), R.drawable.ui_icon_mushaf, 20);
+        UiAssets.setTopIcon(this, (Button) findViewById(R.id.nav_recitations), R.drawable.ui_icon_headphones, 20);
+        UiAssets.setTopIcon(this, (Button) findViewById(R.id.nav_adhkar), R.drawable.ui_icon_beads, 20);
+        UiAssets.setTopIcon(this, (Button) findViewById(R.id.nav_prayer), R.drawable.ui_icon_mosque, 20);
 
         int[] disabledControls = {};
         for (int id : disabledControls) {
@@ -72,6 +99,8 @@ public class MainActivity extends BaseActivity {
         btnSearch.setOnClickListener(v -> startActivity(new Intent(this, SearchActivity.class)));
         btnKhatmah.setOnClickListener(v -> startActivity(new Intent(this, KhatmahActivity.class)));
         btnBookmarks.setOnClickListener(v -> startActivity(new Intent(this, BookmarksActivity.class)));
+        btnNotes.setOnClickListener(v -> startActivity(new Intent(this, NotesActivity.class)));
+        btnNotesCard.setOnClickListener(v -> startActivity(new Intent(this, NotesActivity.class)));
         btnRecitations.setOnClickListener(v -> startActivity(new Intent(this, LibraryActivity.class)));
         // التلاوات تعتمد على الإنترنت فقط، ولا تتعطل بسبب تحميل النص القرآني.
         btnRecitations.setEnabled(true);
@@ -104,16 +133,16 @@ public class MainActivity extends BaseActivity {
         showContinueLabel();
         loadQuran();
         com.csm.mushafi.prayer.PrayerScheduler.rescheduleAll(this);
+        com.csm.mushafi.status.StatusScheduler.ensure(this);
         if (new ReadingPrefs(this).appTheme() == AppThemes.RAMADAN) {
             findViewById(R.id.ornament_bar).setVisibility(View.VISIBLE);
-            swing(findViewById(R.id.lantern_start), 0);
-            swing(findViewById(R.id.lantern_end), 900);
         }
     }
 
     @Override
     protected void onResume() {
         super.onResume();
+        reducedMotion = Motion.reduced(this);
         int dueCount = new ReviewStore(this).due().size();
         ((Button) findViewById(R.id.btn_review)).setText(dueCount > 0
                 ? getString(R.string.btn_review_count, ArabicDigits.format(dueCount))
@@ -160,6 +189,10 @@ public class MainActivity extends BaseActivity {
             a.cancel();
         }
         motion.clear();
+        View bar = findViewById(R.id.ornament_bar);
+        if (Motion.reduced(this) || bar == null || bar.getVisibility() != View.VISIBLE) {
+            return;
+        }
         int[] ids = {R.id.lantern_start, R.id.lantern_end};
         for (int k = 0; k < ids.length; k++) {
             View v = findViewById(ids[k]);
@@ -183,7 +216,6 @@ public class MainActivity extends BaseActivity {
             motion.add(sway);
             motion.add(glow);
         }
-        View bar = findViewById(R.id.ornament_bar);
         if (bar instanceof android.view.ViewGroup) {
             View mosque = ((android.view.ViewGroup) bar).getChildAt(1);
             if (mosque != null) {
@@ -326,6 +358,15 @@ public class MainActivity extends BaseActivity {
             i.putExtra(ReaderActivity.EXTRA_AYAH, ref[1]);
             startActivity(i);
         });
+        Button noteButton = findViewById(R.id.ayah_day_note);
+        UiAssets.setStartIcon(this, noteButton, R.drawable.ui_icon_qalam, 16);
+        noteButton.setOnClickListener(v -> {
+            Intent i = new Intent(this, NotesActivity.class);
+            i.putExtra(ReaderActivity.EXTRA_SURAH, ref[0]);
+            i.putExtra(ReaderActivity.EXTRA_AYAH, ref[1]);
+            i.putExtra(NotesActivity.EXTRA_CREATE, true);
+            startActivity(i);
+        });
         findViewById(R.id.ayah_day_share).setOnClickListener(v -> {
             try {
                 java.io.File f = com.csm.mushafi.share.AyahImage.save(this,
@@ -342,11 +383,17 @@ public class MainActivity extends BaseActivity {
         });
     }
 
-    /** عند التمرير يخفت رأس المسجد ويتحرك أبطأ من المحتوى فيتقلص تدريجياً. */
+    /** عند التمرير تخفت زينة المسجد وتتحرك أبطأ من المحتوى ثم تتقلص تدريجياً. */
     private void setupHeaderCollapse() {
         final View bar = findViewById(R.id.ornament_bar);
-        final float range = 170 * getResources().getDisplayMetrics().density;
+        final float range = 144 * getResources().getDisplayMetrics().density;
         ((android.widget.ScrollView) findViewById(R.id.main_scroll)).setOnScrollChangeListener((v, x, y, ox, oy) -> {
+            if (reducedMotion) {
+                bar.setTranslationY(0f);
+                bar.setScaleX(1f);
+                bar.setScaleY(1f);
+                return;
+            }
             float f = Math.min(1f, y / range);
             bar.setTranslationY(y * 0.45f);
             bar.setAlpha(1f - f);
@@ -356,17 +403,34 @@ public class MainActivity extends BaseActivity {
     }
 
     private void setupBottomNav() {
-        findViewById(R.id.nav_home).setOnClickListener(v ->
-                ((android.widget.ScrollView) findViewById(R.id.main_scroll)).smoothScrollTo(0, 0));
+        selectBottomNav(R.id.nav_home);
+        findViewById(R.id.nav_home).setOnClickListener(v -> {
+            selectBottomNav(R.id.nav_home);
+            android.widget.ScrollView scroll = findViewById(R.id.main_scroll);
+            if (reducedMotion) {
+                scroll.scrollTo(0, 0);
+            } else {
+                scroll.smoothScrollTo(0, 0);
+            }
+        });
         int[][] map = {{R.id.nav_quran, R.id.btn_quran}, {R.id.nav_recitations, R.id.btn_recitations},
                 {R.id.nav_adhkar, R.id.btn_adhkar}, {R.id.nav_prayer, R.id.btn_prayer}};
         for (int[] m : map) {
             findViewById(m[0]).setOnClickListener(v -> {
-                View t = findViewById(m[1]);
-                if (t.isEnabled()) {
-                    t.performClick();
+                View target = findViewById(m[1]);
+                if (target.isEnabled()) {
+                    selectBottomNav(m[0]);
+                    target.performClick();
                 }
             });
+        }
+    }
+
+    private void selectBottomNav(int selected) {
+        int[] ids = {R.id.nav_home, R.id.nav_quran, R.id.nav_recitations,
+                R.id.nav_adhkar, R.id.nav_prayer};
+        for (int id : ids) {
+            findViewById(id).setSelected(id == selected);
         }
     }
 
@@ -383,25 +447,48 @@ public class MainActivity extends BaseActivity {
         }
     }
 
-    /** شريط منزلق: البطاقة الوسطى كبيرة ومضيئة وما حولها أصغر وأخفت، مع التقاط تلقائي عند رفع الإصبع ودخول متتابع. */
+    /** بطاقات سريعة قابلة للسحب، تتكيّف مع عرض الجهاز وتوقف المؤثرات عند تقليل الحركة. */
     private void setupCarousel() {
         final android.widget.HorizontalScrollView scroll = findViewById(R.id.main_carousel);
         final android.view.ViewGroup row = findViewById(R.id.carousel_row);
         final float density = getResources().getDisplayMetrics().density;
+        int widthDp = getResources().getConfiguration().screenWidthDp;
+        int cardWidthDp = widthDp >= 720 ? 164 : (widthDp < 360 ? 124 : 136);
+        int cardHeightDp = widthDp >= 720 ? 158 : (widthDp < 360 ? 136 : 148);
+        for (int i = 0; i < row.getChildCount(); i++) {
+            View card = row.getChildAt(i);
+            android.view.ViewGroup.LayoutParams lp = card.getLayoutParams();
+            lp.width = Math.round(cardWidthDp * density);
+            lp.height = Math.round(cardHeightDp * density);
+            card.setLayoutParams(lp);
+        }
         scroll.post(() -> {
+            if (row.getChildCount() == 0) {
+                return;
+            }
             int pad = Math.max(0, (scroll.getWidth() - row.getChildAt(0).getWidth()) / 2);
-            scroll.setPadding(pad, (int) (12 * density), pad, (int) (12 * density));
+            scroll.setPadding(pad, (int) (10 * density), pad, (int) (10 * density));
             scroll.scrollTo(rtlStart(scroll, row), 0);
+            for (int i = 0; i < row.getChildCount(); i++) {
+                View card = row.getChildAt(i);
+                card.animate().cancel();
+                card.setTranslationX(0f);
+                card.setTranslationY(0f);
+                card.setAlpha(1f);
+            }
             applyCarouselScale(scroll, row);
             updateDots(centerIndex(scroll, row));
+            if (reducedMotion) {
+                return;
+            }
             for (int i = 0; i < row.getChildCount(); i++) {
-                View c = row.getChildAt(i);
-                float dx = (i % 2 == 0 ? 1 : -1) * 90 * density;
-                c.setTranslationX(c.getTranslationX() + dx);
-                c.setTranslationY(40 * density);
-                c.setAlpha(0f);
-                c.animate().translationX(0).translationY(0).alpha(1f).setStartDelay(80L * i)
-                        .setDuration(520).setInterpolator(new android.view.animation.OvershootInterpolator(1.1f))
+                View card = row.getChildAt(i);
+                float dx = (i % 2 == 0 ? 1 : -1) * 56 * density;
+                card.setTranslationX(dx);
+                card.setTranslationY(20 * density);
+                card.setAlpha(0f);
+                card.animate().translationX(0).translationY(0).alpha(1f).setStartDelay(55L * i)
+                        .setDuration(360).setInterpolator(new android.view.animation.DecelerateInterpolator(1.2f))
                         .setUpdateListener(a -> applyCarouselScale(scroll, row)).start();
             }
         });
@@ -410,8 +497,13 @@ public class MainActivity extends BaseActivity {
             updateDots(centerIndex(scroll, row));
         });
         scroll.setOnTouchListener((v, ev) -> {
-            if (ev.getAction() == android.view.MotionEvent.ACTION_UP || ev.getAction() == android.view.MotionEvent.ACTION_CANCEL) {
-                scroll.postDelayed(() -> snapCarousel(scroll, row), 120);
+            if (ev.getAction() == android.view.MotionEvent.ACTION_UP
+                    || ev.getAction() == android.view.MotionEvent.ACTION_CANCEL) {
+                if (reducedMotion) {
+                    scroll.post(() -> snapCarousel(scroll, row));
+                } else {
+                    scroll.postDelayed(() -> snapCarousel(scroll, row), 120);
+                }
             }
             return false;
         });
@@ -426,6 +518,10 @@ public class MainActivity extends BaseActivity {
         android.view.ViewGroup dots = findViewById(R.id.carousel_dots);
         android.view.ViewGroup row = findViewById(R.id.carousel_row);
         float d = getResources().getDisplayMetrics().density;
+        int accent = Themes.color(this, R.attr.accent);
+        int muted = Themes.color(this, R.attr.textMuted);
+        int inactive = android.graphics.Color.argb(110, android.graphics.Color.red(muted),
+                android.graphics.Color.green(muted), android.graphics.Color.blue(muted));
         if (dots.getChildCount() != row.getChildCount()) {
             dots.removeAllViews();
             for (int i = 0; i < row.getChildCount(); i++) {
@@ -439,7 +535,7 @@ public class MainActivity extends BaseActivity {
         for (int i = 0; i < dots.getChildCount(); i++) {
             android.graphics.drawable.GradientDrawable g = new android.graphics.drawable.GradientDrawable();
             g.setShape(android.graphics.drawable.GradientDrawable.OVAL);
-            g.setColor(i == active ? 0xFFF0C85A : 0x55FFFFFF);
+            g.setColor(i == active ? accent : inactive);
             View dot = dots.getChildAt(i);
             dot.setBackground(g);
             dot.setScaleX(i == active ? 1.4f : 1f);
@@ -447,19 +543,27 @@ public class MainActivity extends BaseActivity {
         }
     }
 
-    private static void applyCarouselScale(android.widget.HorizontalScrollView scroll, android.view.ViewGroup row) {
-        float center = scroll.getScrollX() + scroll.getWidth() / 2f - scroll.getPaddingLeft() + scroll.getPaddingLeft();
+    private void applyCarouselScale(android.widget.HorizontalScrollView scroll, android.view.ViewGroup row) {
+        float center = scroll.getScrollX() + scroll.getWidth() / 2f;
         for (int i = 0; i < row.getChildCount(); i++) {
-            View c = row.getChildAt(i);
-            float cc = scroll.getPaddingLeft() + c.getLeft() + c.getWidth() / 2f;
-            float d = Math.min(1f, Math.abs(cc - center) / (scroll.getWidth() * 0.55f));
-            float sc = 1f - 0.2f * d;
-            c.setScaleX(sc);
-            c.setScaleY(sc);
-            c.setRotationY((cc < center ? 1 : -1) * 14f * d);
-            c.setCameraDistance(9000f);
-            c.setTranslationZ((1f - d) * 12f);
-            c.setAlpha(Math.max(0.0f, 1f - 0.45f * d) * (c.getAlpha() >= 0.999f || c.getAlpha() <= 0.001f ? 1f : 1f));
+            View card = row.getChildAt(i);
+            if (reducedMotion) {
+                card.setScaleX(1f);
+                card.setScaleY(1f);
+                card.setRotationY(0f);
+                card.setTranslationZ(0f);
+                card.setAlpha(1f);
+                continue;
+            }
+            float cardCenter = scroll.getPaddingLeft() + card.getLeft() + card.getWidth() / 2f;
+            float distance = Math.min(1f, Math.abs(cardCenter - center) / (scroll.getWidth() * 0.55f));
+            float scale = 1f - 0.16f * distance;
+            card.setScaleX(scale);
+            card.setScaleY(scale);
+            card.setRotationY((cardCenter < center ? 1 : -1) * 10f * distance);
+            card.setCameraDistance(9000f);
+            card.setTranslationZ((1f - distance) * 8f);
+            card.setAlpha(1f);
         }
     }
 
@@ -478,7 +582,7 @@ public class MainActivity extends BaseActivity {
         return best;
     }
 
-    private static void snapCarousel(android.widget.HorizontalScrollView scroll, android.view.ViewGroup row) {
+    private void snapCarousel(android.widget.HorizontalScrollView scroll, android.view.ViewGroup row) {
         float center = scroll.getScrollX() + scroll.getWidth() / 2f;
         float best = Float.MAX_VALUE;
         int target = scroll.getScrollX();
@@ -490,7 +594,12 @@ public class MainActivity extends BaseActivity {
                 target = (int) (cc - scroll.getWidth() / 2f);
             }
         }
-        scroll.smoothScrollTo(Math.max(0, target), 0);
+        int safeTarget = Math.max(0, target);
+        if (reducedMotion) {
+            scroll.scrollTo(safeTarget, 0);
+        } else {
+            scroll.smoothScrollTo(safeTarget, 0);
+        }
     }
 
     private static boolean updateChecked;
@@ -561,18 +670,21 @@ public class MainActivity extends BaseActivity {
         });
     }
 
-    /** يعرض آخر موضع قراءة محفوظ تحت عنوان زر المتابعة، أو نصاً بديلاً إن لم توجد قراءة سابقة. */
+    /** يحدّث زر القراءة المزخرف والموضع المحفوظ تحته دون إخفاء الحالة عن قارئات الشاشة. */
     private void showContinueLabel() {
         int surah = prefs.lastSurah();
         String second = surah > 0
                 ? getString(R.string.continue_position,
                         ArabicDigits.format(surah), ArabicDigits.format(prefs.lastAyah()))
                 : getString(R.string.continue_from_start);
-        String title = getString(R.string.btn_continue);
-        SpannableString label = new SpannableString(title + "\n" + second);
-        label.setSpan(new RelativeSizeSpan(0.7f), title.length() + 1, label.length(),
-                Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
-        btnContinue.setText(label);
+        android.widget.ImageButton action = (android.widget.ImageButton) btnContinue;
+        TextView position = findViewById(R.id.continue_position);
+        action.setImageResource(surah > 0
+                ? R.drawable.ui_button_continue_reading : R.drawable.ui_button_start_reading);
+        position.setText(second);
+        position.setVisibility(View.VISIBLE);
+        action.setContentDescription(getString(R.string.home_continue_accessibility,
+                getString(surah > 0 ? R.string.btn_continue : R.string.home_start_reading), second));
     }
 
     @Override
@@ -597,13 +709,16 @@ public class MainActivity extends BaseActivity {
     private void loadQuran() {
         setQuranControlsEnabled(false);
         btnRetry.setVisibility(View.GONE);
+        statusText.setVisibility(View.VISIBLE);
         statusText.setText(R.string.quran_loading);
+        quranProgress.setVisibility(Motion.reduced(this) ? View.GONE : View.VISIBLE);
 
         io.execute(() -> {
             try {
                 new QuranRepository(getApplicationContext()).verifyAndImportIfNeeded();
                 main.post(() -> {
-                    statusText.setText(R.string.quran_ready);
+                    statusText.setVisibility(View.GONE);
+                    quranProgress.setVisibility(View.GONE);
                     setQuranControlsEnabled(true);
                     showAyahOfDay();
                 });
@@ -618,6 +733,8 @@ public class MainActivity extends BaseActivity {
     private void showError(String message) {
         main.post(() -> {
             statusText.setText(message);
+            statusText.setVisibility(View.VISIBLE);
+            quranProgress.setVisibility(View.GONE);
             btnRetry.setVisibility(View.VISIBLE);
             setQuranControlsEnabled(false);
         });
@@ -633,21 +750,4 @@ public class MainActivity extends BaseActivity {
         findViewById(R.id.btn_bookmarks).setEnabled(enabled);
     }
 
-    /** الفانوس يتأرجح برفق من نقطة تعليقه. */
-    private void swing(View lantern, long delay) {
-        lantern.post(() -> {
-            lantern.setPivotX(lantern.getWidth() / 2f);
-            lantern.setPivotY(0f);
-            if (com.csm.mushafi.view.Motion.reduced(this)) {
-                return;
-            }
-            android.animation.ObjectAnimator a = android.animation.ObjectAnimator.ofFloat(lantern, View.ROTATION, -4f, 4f);
-            a.setDuration(2800);
-            a.setStartDelay(delay);
-            a.setRepeatMode(android.animation.ValueAnimator.REVERSE);
-            a.setRepeatCount(android.animation.ValueAnimator.INFINITE);
-            a.setInterpolator(new android.view.animation.AccelerateDecelerateInterpolator());
-            a.start();
-        });
-    }
 }

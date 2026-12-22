@@ -4,10 +4,13 @@
         <item name="colorPrimary">@color/emerald_deep</item>
         <item name="colorPrimaryDark">@color/emerald_rich</item>
         <item name="colorAccent">?attr/accent</item>
+        <item name="buttonStyle">@style/Mushafi.Button</item>
+        <item name="android:buttonStyle">@style/Mushafi.Button</item>
         <item name="android:layoutDirection">rtl</item>
         <item name="android:windowAnimationStyle">@style/Mushafi.WindowAnim</item>
         <item name="switchStyle">@style/Mushafi.Switch</item>
         <item name="alertDialogTheme">@style/Mushafi.Dialog</item>
+        <item name="android:alertDialogTheme">@style/Mushafi.Dialog</item>
     </style>
     <style name="Mushafi.WindowAnim" parent="@android:style/Animation.Activity">
         <item name="android:activityOpenEnterAnimation">@anim/screen_in</item>
@@ -18,6 +21,10 @@
     <style name="Mushafi.DialogAnim" parent="@android:style/Animation.Dialog">
         <item name="android:windowEnterAnimation">@anim/dialog_in</item>
         <item name="android:windowExitAnimation">@anim/dialog_out</item>
+    </style>
+    <style name="Mushafi.DialogAnim.None" parent="@android:style/Animation.Dialog">
+        <item name="android:windowEnterAnimation">@anim/none</item>
+        <item name="android:windowExitAnimation">@anim/none</item>
     </style>
     <style name="Mushafi.Switch" parent="Widget.AppCompat.CompoundButton.Switch">
         <item name="android:thumb">@drawable/switch_thumb</item>
@@ -34,13 +41,27 @@
         <item name="android:windowAnimationStyle">@style/Mushafi.DialogAnim</item>
         <item name="android:layoutDirection">rtl</item>
     </style>
+    <style name="Mushafi.Dialog.NoMotion" parent="Mushafi.Dialog">
+        <item name="android:windowAnimationStyle">@style/Mushafi.DialogAnim.None</item>
+    </style>
+    <style name="MushafiReduceMotion">
+        <item name="alertDialogTheme">@style/Mushafi.Dialog.NoMotion</item>
+        <item name="android:alertDialogTheme">@style/Mushafi.Dialog.NoMotion</item>
+        <item name="android:windowAnimationStyle">@style/Mushafi.WindowAnim.None</item>
+    </style>
+    <style name="Mushafi.WindowAnim.None" parent="@android:style/Animation.Activity">
+        <item name="android:activityOpenEnterAnimation">@anim/none</item>
+        <item name="android:activityOpenExitAnimation">@anim/none</item>
+        <item name="android:activityCloseEnterAnimation">@anim/none</item>
+        <item name="android:activityCloseExitAnimation">@anim/none</item>
+    </style>
     <style name="Theme.Mushafi.Emerald" parent="Theme.Mushafi">
         <item name="appBackground">@drawable/bg_app_emerald</item>
         <item name="android:windowBackground">@drawable/bg_app_emerald</item>
-        <item name="glassTop">#24FFFFFF</item>
-        <item name="glassBottom">#0FFFFFFF</item>
+        <item name="glassTop">#FF164A3B</item>
+        <item name="glassBottom">#FF0A2C24</item>
         <item name="glassStroke">#4DE2C28B</item>
-        <item name="glassGloss">#14FFFFFF</item>
+        <item name="glassGloss">#00FFFFFF</item>
         <item name="textPrimary">#F6EFE0</item>
         <item name="textMuted">#A9BDBA</item>
         <item name="accent">#E2C28B</item>
@@ -54,10 +75,10 @@
     <style name="Theme.Mushafi.Ramadan" parent="Theme.Mushafi">
         <item name="appBackground">@drawable/bg_app_ramadan</item>
         <item name="android:windowBackground">@drawable/bg_app_ramadan</item>
-        <item name="glassTop">#661E9A6A</item>
-        <item name="glassBottom">#40063A2A</item>
+        <item name="glassTop">#FF176246</item>
+        <item name="glassBottom">#FF0A3828</item>
         <item name="glassStroke">#E0E2B84F</item>
-        <item name="glassGloss">#2EFFFFFF</item>
+        <item name="glassGloss">#00FFFFFF</item>
         <item name="textPrimary">#FFF6E0</item>
         <item name="textMuted">#B9D4C4</item>
         <item name="accent">#F0C85A</item>
@@ -71,10 +92,10 @@
     <style name="Theme.Mushafi.Night" parent="Theme.Mushafi">
         <item name="appBackground">@drawable/bg_app_night</item>
         <item name="android:windowBackground">@drawable/bg_app_night</item>
-        <item name="glassTop">#2EFFFFFF</item>
-        <item name="glassBottom">#0DFFFFFF</item>
+        <item name="glassTop">#FF1A1D2B</item>
+        <item name="glassBottom">#FF0C0F18</item>
         <item name="glassStroke">#55AAB4FF</item>
-        <item name="glassGloss">#26FFFFFF</item>
+        <item name="glassGloss">#00FFFFFF</item>
         <item name="textPrimary">#ECEEF5</item>
         <item name="textMuted">#9AA0B4</item>
         <item name="accent">#AEBBFF</item>
@@ -88,10 +109,10 @@
     <style name="Theme.Mushafi.Sapphire" parent="Theme.Mushafi">
         <item name="appBackground">@drawable/bg_app_sapphire</item>
         <item name="android:windowBackground">@drawable/bg_app_sapphire</item>
-        <item name="glassTop">#26FFFFFF</item>
-        <item name="glassBottom">#10FFFFFF</item>
+        <item name="glassTop">#FF17396B</item>
+        <item name="glassBottom">#FF0A1D4A</item>
         <item name="glassStroke">#668CC8FF</item>
-        <item name="glassGloss">#14FFFFFF</item>
+        <item name="glassGloss">#00FFFFFF</item>
         <item name="textPrimary">#EEF4FF</item>
         <item name="textMuted">#A9B9D6</item>
         <item name="accent">#8CC8FF</item>
@@ -105,10 +126,10 @@
     <style name="Theme.Mushafi.Amber" parent="Theme.Mushafi">
         <item name="appBackground">@drawable/bg_app_amber</item>
         <item name="android:windowBackground">@drawable/bg_app_amber</item>
-        <item name="glassTop">#26FFFFFF</item>
-        <item name="glassBottom">#10FFFFFF</item>
+        <item name="glassTop">#FF5A321C</item>
+        <item name="glassBottom">#FF2A1209</item>
         <item name="glassStroke">#66FFC27A</item>
-        <item name="glassGloss">#14FFFFFF</item>
+        <item name="glassGloss">#00FFFFFF</item>
         <item name="textPrimary">#FFF2E4</item>
         <item name="textMuted">#D9BFA8</item>
         <item name="accent">#FFC27A</item>
@@ -122,10 +143,10 @@
     <style name="Theme.Mushafi.Pearl" parent="Theme.Mushafi">
         <item name="appBackground">@drawable/bg_app_pearl</item>
         <item name="android:windowBackground">@drawable/bg_app_pearl</item>
-        <item name="glassTop">#CCFFFFFF</item>
-        <item name="glassBottom">#80FFFFFF</item>
+        <item name="glassTop">#FFF6FAF7</item>
+        <item name="glassBottom">#FFE4ECE7</item>
         <item name="glassStroke">#661C6B50</item>
-        <item name="glassGloss">#99FFFFFF</item>
+        <item name="glassGloss">#00FFFFFF</item>
         <item name="textPrimary">#12372A</item>
         <item name="textMuted">#4F6A5F</item>
         <item name="accent">#1C6B50</item>
@@ -137,6 +158,17 @@
         <item name="android:windowLightNavigationBar">true</item>
     </style>
 
+    <style name="Mushafi.Button" parent="Widget.AppCompat.Button.Borderless">
+        <item name="android:background">@drawable/bg_chip</item>
+        <item name="android:textColor">?attr/accent</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:minHeight">48dp</item>
+        <item name="android:minWidth">48dp</item>
+        <item name="android:paddingStart">14dp</item>
+        <item name="android:paddingEnd">14dp</item>
+    </style>
     <style name="FeatureCard" parent="Widget.AppCompat.Button">
         <item name="android:layout_width">0dp</item>
         <item name="android:layout_height">110dp</item>
@@ -148,7 +180,7 @@
         <item name="android:textStyle">bold</item>
         <item name="android:textAllCaps">false</item>
     </style>
-    <style name="ChipButton" parent="Widget.AppCompat.Button.Borderless">
+    <style name="ChipButton" parent="Mushafi.Button">
         <item name="android:background">@drawable/bg_chip</item>
         <item name="android:textColor">?attr/accent</item>
         <item name="android:textSize">14sp</item>
@@ -204,18 +236,18 @@
         <item name="android:drawablePadding">14dp</item>
     </style>
     <style name="CarouselCard" parent="Widget.AppCompat.Button.Borderless">
-        <item name="android:layout_width">148dp</item>
-        <item name="android:layout_height">176dp</item>
-        <item name="android:layout_marginStart">8dp</item>
-        <item name="android:layout_marginEnd">8dp</item>
+        <item name="android:layout_width">136dp</item>
+        <item name="android:layout_height">148dp</item>
+        <item name="android:layout_marginStart">7dp</item>
+        <item name="android:layout_marginEnd">7dp</item>
         <item name="android:background">@drawable/bg_feature_card</item>
         <item name="android:textColor">?attr/textPrimary</item>
-        <item name="android:textSize">15sp</item>
+        <item name="android:textSize">14sp</item>
         <item name="android:textStyle">bold</item>
         <item name="android:textAllCaps">false</item>
-        <item name="android:paddingTop">22dp</item>
-        <item name="android:paddingBottom">16dp</item>
-        <item name="android:drawablePadding">12dp</item>
+        <item name="android:paddingTop">18dp</item>
+        <item name="android:paddingBottom">12dp</item>
+        <item name="android:drawablePadding">8dp</item>
     </style>
     <style name="DrawerRow" parent="Widget.AppCompat.Button.Borderless">
         <item name="android:layout_width">match_parent</item>
@@ -233,12 +265,12 @@
         <item name="android:layout_width">0dp</item>
         <item name="android:layout_height">match_parent</item>
         <item name="android:layout_weight">1</item>
-        <item name="android:textColor">?attr/textPrimary</item>
-        <item name="android:textSize">10sp</item>
+        <item name="android:textColor">@color/nav_text</item>
+        <item name="android:textSize">11sp</item>
         <item name="android:textStyle">bold</item>
         <item name="android:textAllCaps">false</item>
-        <item name="android:paddingTop">6dp</item>
+        <item name="android:paddingTop">5dp</item>
         <item name="android:paddingBottom">4dp</item>
-        <item name="android:drawablePadding">1dp</item>
+        <item name="android:drawablePadding">2dp</item>
     </style>
 </resources>

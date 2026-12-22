@@ -75,6 +75,9 @@ public class TasbihActivity extends BaseActivity {
 
     @SuppressWarnings("deprecation")
     private void buzz(long ms) {
+        if (!new ReadingPrefs(this).haptics()) {
+            return;
+        }
         try {
             Vibrator vib = (Vibrator) getSystemService(Context.VIBRATOR_SERVICE);
             if (vib != null && vib.hasVibrator()) {

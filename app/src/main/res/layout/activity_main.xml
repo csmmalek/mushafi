@@ -34,59 +34,27 @@
         android:paddingBottom="96dp">
 
         <FrameLayout
-            android:id="@+id/ornament_bar"
             android:layout_width="match_parent"
-            android:layout_height="170dp"
-            android:layout_marginTop="-16dp"
-            android:visibility="gone">
+            android:layout_height="96dp"
+            android:layout_marginTop="2dp">
 
             <ImageView
-                android:id="@+id/lantern_start"
-                android:layout_width="44dp"
-                android:layout_height="96dp"
-                android:layout_gravity="top|start"
-                android:layout_marginTop="56dp"
-                android:layout_marginStart="12dp"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
                 android:importantForAccessibility="no"
-                android:src="@drawable/ornament_lantern" />
+                android:scaleType="fitCenter"
+                android:src="@drawable/ui_decor_label_long" />
 
-            <ImageView
-                android:layout_width="240dp"
-                android:layout_height="130dp"
-                android:layout_gravity="top|center_horizontal"
-                android:layout_marginTop="10dp"
-                android:importantForAccessibility="no"
-                android:src="@drawable/ornament_mosque_gold" />
-
-            <ImageView
-                android:id="@+id/lantern_end"
-                android:layout_width="44dp"
-                android:layout_height="96dp"
-                android:layout_gravity="top|end"
-                android:layout_marginTop="56dp"
-                android:layout_marginEnd="12dp"
-                android:importantForAccessibility="no"
-                android:src="@drawable/ornament_lantern" />
+            <TextView
+                android:id="@+id/title_text"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:gravity="center"
+                android:text="@string/app_title"
+                android:textColor="?attr/accentSoft"
+                android:textSize="28sp"
+                android:textStyle="bold" />
         </FrameLayout>
-
-        <TextView
-            android:id="@+id/title_text"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:gravity="center"
-            android:text="@string/app_title"
-            android:textColor="?attr/accent"
-            android:textSize="36sp"
-            android:textStyle="bold" />
-
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:gravity="center"
-            android:text="@string/app_tagline"
-            android:textColor="?attr/textMuted"
-            android:textSize="14sp" />
 
         <TextView
             android:id="@+id/status_text"
@@ -98,6 +66,16 @@
             android:textColor="?attr/textPrimary"
             android:textSize="14sp" />
 
+        <ProgressBar
+            android:id="@+id/quran_progress"
+            style="?android:attr/progressBarStyleHorizontal"
+            android:layout_width="match_parent"
+            android:layout_height="4dp"
+            android:layout_marginTop="10dp"
+            android:indeterminate="true"
+            android:indeterminateTint="?attr/accent"
+            android:visibility="visible" />
+
         <Button
             android:id="@+id/btn_retry"
             android:layout_width="match_parent"
@@ -106,17 +84,203 @@
             android:text="@string/btn_retry"
             android:visibility="gone" />
 
-        <com.csm.mushafi.view.ShimmerButton
+        <HorizontalScrollView
+            android:id="@+id/main_carousel"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="-24dp"
+            android:layout_marginEnd="-24dp"
+            android:layout_marginTop="8dp"
+            android:clipToPadding="false"
+            android:overScrollMode="never"
+            android:scrollbars="none">
+
+            <LinearLayout
+                android:id="@+id/carousel_row"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:clipChildren="false"
+                android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/btn_quran"
+                style="@style/CarouselCard"
+                android:drawableTop="@drawable/ic_big_quran"
+                android:enabled="false"
+                android:text="@string/btn_quran" />
+            <Button
+                android:id="@+id/btn_notes_card"
+                style="@style/CarouselCard"
+                android:drawableTop="@drawable/ui_icon_qalam"
+                android:text="@string/btn_notes" />
+            <Button
+                android:id="@+id/btn_recitations"
+                style="@style/CarouselCard"
+                android:drawableTop="@drawable/ic_big_recitations"
+            android:enabled="false"
+                android:text="@string/btn_recitations" />
+            <Button
+                android:id="@+id/btn_adhkar"
+                style="@style/CarouselCard"
+                android:drawableTop="@drawable/ic_big_adhkar"
+                android:text="@string/btn_adhkar" />
+            <Button
+                android:id="@+id/btn_prayer"
+                style="@style/CarouselCard"
+                android:drawableTop="@drawable/ic_big_prayer"
+                android:text="@string/btn_prayer" />
+            <Button
+                android:id="@+id/btn_qibla"
+                style="@style/CarouselCard"
+                android:drawableTop="@drawable/ic_big_qibla"
+                android:text="@string/btn_qibla" />
+            <Button
+                android:id="@+id/btn_tasbih"
+                style="@style/CarouselCard"
+                android:drawableTop="@drawable/ic_big_tasbih"
+                android:text="@string/btn_tasbih" />
+            </LinearLayout>
+        </HorizontalScrollView>
+
+        <LinearLayout
+            android:id="@+id/carousel_dots"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:gravity="center"
+            android:orientation="horizontal" />
+
+        <FrameLayout
+            android:id="@+id/ornament_bar"
+            android:layout_width="match_parent"
+            android:layout_height="144dp"
+            android:layout_marginTop="4dp"
+            android:visibility="gone">
+
+            <ImageView
+                android:id="@+id/lantern_start"
+                android:layout_width="32dp"
+                android:layout_height="72dp"
+                android:layout_gravity="top|start"
+                android:layout_marginTop="48dp"
+                android:layout_marginStart="12dp"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ornament_lantern" />
+
+            <ImageView
+                android:layout_width="140dp"
+                android:layout_height="140dp"
+                android:layout_gravity="top|center_horizontal"
+                android:layout_marginTop="2dp"
+                android:importantForAccessibility="no"
+                android:scaleType="fitCenter"
+                android:src="@drawable/ornament_mosque_cc0" />
+
+            <ImageView
+                android:id="@+id/lantern_end"
+                android:layout_width="32dp"
+                android:layout_height="72dp"
+                android:layout_gravity="top|end"
+                android:layout_marginTop="48dp"
+                android:layout_marginEnd="12dp"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ornament_lantern" />
+        </FrameLayout>
+
+        <LinearLayout
+            android:id="@+id/ayah_day_card"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:background="@drawable/bg_panel"
+            android:orientation="vertical"
+            android:padding="16dp"
+            android:visibility="gone">
+
+            <TextView
+                android:id="@+id/ayah_day_title"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/ayah_of_day"
+                android:textColor="?attr/accent"
+                android:textSize="13sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/ayah_day_text"
+                android:tag="ui_typography_skip"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:fontFamily="@font/hafs_uthmanic"
+                android:gravity="center"
+                android:lineSpacingMultiplier="1.5"
+                android:textColor="?attr/textPrimary"
+                android:textSize="22sp" />
+
+            <TextView
+                android:id="@+id/ayah_day_caption"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:gravity="center"
+                android:textColor="?attr/textMuted"
+                android:textSize="12sp" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:gravity="center"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/ayah_day_open"
+                    style="@style/ChipButton"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/ayah_day_open" />
+
+                <Button
+                    android:id="@+id/ayah_day_note"
+                    style="@style/ChipButton"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="10dp"
+                    android:text="@string/notes_add_short" />
+
+                <Button
+                    android:id="@+id/ayah_day_share"
+                    style="@style/ChipButton"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="10dp"
+                    android:text="@string/ayah_day_share" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <ImageButton
             android:id="@+id/btn_continue"
             android:layout_width="match_parent"
-            android:layout_height="84dp"
-            android:layout_marginTop="20dp"
-            android:background="@drawable/bg_gold_button"
+            android:layout_height="96dp"
+            android:layout_marginTop="14dp"
+            android:background="@android:color/transparent"
+            android:contentDescription="@string/btn_continue"
             android:enabled="false"
-            android:text="@string/btn_continue"
-            android:textColor="?attr/onAccent"
-            android:textSize="18sp"
-            android:textStyle="bold" />
+            android:padding="0dp"
+            android:scaleType="fitCenter"
+            android:src="@drawable/ui_button_start_reading" />
+
+        <TextView
+            android:id="@+id/continue_position"
+            android:importantForAccessibility="no"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="-4dp"
+            android:gravity="center"
+            android:textColor="?attr/textMuted"
+            android:textSize="14sp"
+            android:visibility="gone" />
 
         <LinearLayout
             android:id="@+id/status_row"
@@ -226,138 +390,6 @@
             </LinearLayout>
         </LinearLayout>
 
-        <HorizontalScrollView
-            android:id="@+id/main_carousel"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="-24dp"
-            android:layout_marginEnd="-24dp"
-            android:layout_marginTop="22dp"
-            android:clipToPadding="false"
-            android:overScrollMode="never"
-            android:scrollbars="none">
-
-            <LinearLayout
-                android:id="@+id/carousel_row"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:clipChildren="false"
-                android:orientation="horizontal">
-
-            <Button
-                android:id="@+id/btn_quran"
-                style="@style/CarouselCard"
-                android:drawableTop="@drawable/ic_big_quran"
-            android:enabled="false"
-                android:text="@string/btn_quran" />
-            <Button
-                android:id="@+id/btn_recitations"
-                style="@style/CarouselCard"
-                android:drawableTop="@drawable/ic_big_recitations"
-            android:enabled="false"
-                android:text="@string/btn_recitations" />
-            <Button
-                android:id="@+id/btn_adhkar"
-                style="@style/CarouselCard"
-                android:drawableTop="@drawable/ic_big_adhkar"
-                android:text="@string/btn_adhkar" />
-            <Button
-                android:id="@+id/btn_prayer"
-                style="@style/CarouselCard"
-                android:drawableTop="@drawable/ic_big_prayer"
-                android:text="@string/btn_prayer" />
-            <Button
-                android:id="@+id/btn_qibla"
-                style="@style/CarouselCard"
-                android:drawableTop="@drawable/ic_big_qibla"
-                android:text="@string/btn_qibla" />
-            <Button
-                android:id="@+id/btn_tasbih"
-                style="@style/CarouselCard"
-                android:drawableTop="@drawable/ic_big_tasbih"
-                android:text="@string/btn_tasbih" />
-            </LinearLayout>
-        </HorizontalScrollView>
-
-        <LinearLayout
-            android:id="@+id/carousel_dots"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="2dp"
-            android:gravity="center"
-            android:orientation="horizontal" />
-
-        <LinearLayout
-            android:id="@+id/ayah_day_card"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="18dp"
-            android:background="@drawable/bg_panel"
-            android:orientation="vertical"
-            android:padding="16dp"
-            android:visibility="gone">
-
-            <TextView
-                android:id="@+id/ayah_day_title"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="@string/ayah_of_day"
-                android:textColor="?attr/accent"
-                android:textSize="13sp"
-                android:textStyle="bold" />
-
-            <TextView
-                android:id="@+id/ayah_day_text"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:fontFamily="@font/hafs_uthmanic"
-                android:gravity="center"
-                android:lineSpacingMultiplier="1.5"
-                android:textColor="?attr/textPrimary"
-                android:textSize="22sp" />
-
-            <TextView
-                android:id="@+id/ayah_day_caption"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="6dp"
-                android:gravity="center"
-                android:textColor="?attr/textMuted"
-                android:textSize="12sp" />
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="10dp"
-                android:gravity="center"
-                android:orientation="horizontal">
-
-                <Button
-                    android:id="@+id/ayah_day_open"
-                    style="@style/ChipButton"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/ayah_day_open" />
-
-                <Button
-                    android:id="@+id/ayah_day_share"
-                    style="@style/ChipButton"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="10dp"
-                    android:text="@string/ayah_day_share" />
-            </LinearLayout>
-        </LinearLayout>
-
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="32dp"
-            android:gravity="center"
-            android:text="@string/verification_notice"
-            android:textColor="?attr/accent"
-            android:textSize="12sp" />
     </LinearLayout>
 </ScrollView>
 
@@ -375,7 +407,7 @@
     <LinearLayout
         android:id="@+id/bottom_nav"
         android:layout_width="match_parent"
-        android:layout_height="68dp"
+        android:layout_height="72dp"
         android:layout_gravity="bottom"
         android:background="@drawable/bg_nav"
         android:orientation="horizontal"
@@ -402,6 +434,14 @@
         android:paddingTop="36dp"
         android:paddingBottom="24dp">
 
+        <ImageView
+            android:layout_width="64dp"
+            android:layout_height="64dp"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginBottom="4dp"
+            android:importantForAccessibility="no"
+            android:src="@drawable/ic_launcher_foreground" />
+
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -409,7 +449,7 @@
             android:gravity="center"
             android:text="@string/app_title"
             android:textColor="?attr/accent"
-            android:textSize="28sp"
+            android:textSize="26sp"
             android:textStyle="bold" />
 
         <Button
@@ -424,6 +464,10 @@
             android:drawableStart="@drawable/ic_bookmarks"
             android:enabled="false"
             android:text="@string/btn_bookmarks" />
+        <Button
+            android:id="@+id/btn_notes"
+            style="@style/DrawerRow"
+            android:text="@string/btn_notes" />
         <Button
             android:id="@+id/btn_khatmah"
             style="@style/DrawerRow"

@@ -3,7 +3,9 @@ package com.csm.mushafi;
 import android.os.Bundle;
 import android.util.TypedValue;
 import android.view.Gravity;
+import android.view.View;
 import android.view.ViewGroup;
+import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
@@ -67,6 +69,24 @@ public class StatsActivity extends BaseActivity {
         return c;
     }
 
+    private LinearLayout achievementBadge(int days, int icon, int best, int muted, int accent) {
+        LinearLayout badge = new LinearLayout(this);
+        badge.setOrientation(LinearLayout.VERTICAL);
+        badge.setGravity(Gravity.CENTER);
+        badge.setBackgroundResource(R.drawable.bg_feature_card);
+        badge.setPadding(dp(6), dp(10), dp(6), dp(10));
+
+        ImageView artwork = new ImageView(this);
+        artwork.setImageResource(icon);
+        artwork.setScaleType(ImageView.ScaleType.FIT_CENTER);
+        artwork.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+        badge.addView(artwork, new LinearLayout.LayoutParams(dp(58), dp(58)));
+        badge.addView(text(ArabicDigits.format(days), 20, accent, true, Gravity.CENTER));
+        badge.addView(text(getString(R.string.stats_badge_days), 11, muted, false, Gravity.CENTER));
+        badge.setAlpha(best >= days ? 1f : 0.32f);
+        return badge;
+    }
+
     private void render() {
         body.removeAllViews();
         int primary = attr(R.attr.textPrimary);
@@ -94,6 +114,15 @@ public class StatsActivity extends BaseActivity {
                 getString(R.string.stats_total), primary, muted, accent));
         body.addView(row2);
 
+        ImageView divider = new ImageView(this);
+        divider.setImageResource(R.drawable.ui_ornament_divider);
+        divider.setScaleType(ImageView.ScaleType.FIT_CENTER);
+        divider.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+        LinearLayout.LayoutParams dividerLp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, dp(40));
+        dividerLp.topMargin = dp(8);
+        body.addView(divider, dividerLp);
+
         TextView badgesTitle = text(getString(R.string.stats_badges), 15, accent, true, Gravity.START);
         LinearLayout.LayoutParams blp = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
@@ -103,10 +132,10 @@ public class StatsActivity extends BaseActivity {
         LinearLayout row3 = new LinearLayout(this);
         row3.setOrientation(LinearLayout.HORIZONTAL);
         int best = StreakMath.best(days);
-        for (int n : new int[]{7, 30, 100}) {
-            LinearLayout b = card(ArabicDigits.format(n), getString(R.string.stats_badge_days), primary, muted, accent);
-            b.setAlpha(best >= n ? 1f : 0.3f);
-            addCard(row3, b);
+        int[] milestones = {7, 30, 100};
+        int[] badgeArt = {R.drawable.ui_badge_crown, R.drawable.ui_badge_medal, R.drawable.ui_badge_star};
+        for (int i = 0; i < milestones.length; i++) {
+            addCard(row3, achievementBadge(milestones[i], badgeArt[i], best, muted, accent));
         }
         body.addView(row3);
 

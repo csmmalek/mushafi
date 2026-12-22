@@ -126,6 +126,15 @@ public final class PageCurlView extends View {
         } else {
             tx = ax;
         }
+        if (Motion.reduced(getContext())) {
+            fx = tx;
+            fy = ay;
+            invalidate();
+            if (done != null) {
+                done.onFinished(complete);
+            }
+            return;
+        }
         final float sx = fx;
         final float sy = fy;
         animator = ValueAnimator.ofFloat(0f, 1f);

@@ -40,6 +40,7 @@ import android.text.style.RelativeSizeSpan;
 import android.view.LayoutInflater;
 import android.graphics.Bitmap;
 import android.graphics.Canvas;
+import android.view.HapticFeedbackConstants;
 import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewGroup;
@@ -61,6 +62,7 @@ import com.csm.mushafi.mushaf.MuqattaatDisplay;
 import com.csm.mushafi.quran.ArabicDigits;
 import com.csm.mushafi.view.AyahMarkerSpan;
 import com.csm.mushafi.view.FitPageTextView;
+import com.csm.mushafi.view.Motion;
 import com.csm.mushafi.view.PageTheme;
 import com.csm.mushafi.view.SurahFrameSpan;
 
@@ -75,7 +77,7 @@ import java.util.concurrent.Executors;
 /**
  * قراءة بالصفحات: 604 صفحة تُقلَّب بالسحب أو بالمنزلق. نص كل صفحة من النص القرآني الموثّق،
  * ويُقاس الخط ليملأ الصفحة بلا فراغ. راية السورة والبسملة في أول السورة فقط.
- * الضغط على آية يحددها ويفتح النسخ والمشاركة والعلامة.
+ * الضغط على آية يحددها ويفتح النسخ والمشاركة والعلامة وإضافة ملاحظة مرتبطة بها.
  */
 public class PageReaderActivity extends BaseActivity {
 
@@ -157,6 +159,7 @@ public class PageReaderActivity extends BaseActivity {
     private int appliedTheme = -1;
     private boolean appliedMuq;
     private int appliedFont;
+    private int appliedSpacing;
     private boolean appliedKashida;
     private boolean appliedExact;
 
@@ -178,9 +181,14 @@ public class PageReaderActivity extends BaseActivity {
         selectionBar = findViewById(R.id.page_selection_bar);
         setupImmersive();
         selectionText = findViewById(R.id.page_selection_text);
+        UiAssets.setStartIcon(this, (Button) findViewById(R.id.btn_bookmark), R.drawable.ui_icon_bookmark, 18);
+        UiAssets.setImage((android.widget.ImageView) findViewById(R.id.btn_reader_search), R.drawable.ui_icon_search);
         findViewById(R.id.btn_back).setOnClickListener(v -> finish());
         findViewById(R.id.btn_bookmark).setOnClickListener(v -> bookmarkPage());
         findViewById(R.id.btn_pick_ayah).setOnClickListener(v -> pickAyah());
+        Button notesButton = findViewById(R.id.btn_reader_notes);
+        UiAssets.setStartIcon(this, notesButton, R.drawable.ui_icon_qalam, 18);
+        notesButton.setOnClickListener(v -> openNotesEditor());
         findViewById(R.id.btn_sel_copy).setOnClickListener(v -> copySelected());
         findViewById(R.id.btn_sel_share).setOnClickListener(v -> shareSelected());
         findViewById(R.id.btn_sel_share_image).setOnClickListener(v -> shareSelectedImage());
@@ -194,6 +202,8 @@ public class PageReaderActivity extends BaseActivity {
         findViewById(R.id.btn_font_larger).setOnClickListener(v -> changeFont(10));
         listenButton = findViewById(R.id.btn_listen);
         reciterButton = findViewById(R.id.btn_reciter);
+        UiAssets.setStartIcon(this, listenButton, R.drawable.ui_icon_headphones, 20);
+        UiAssets.setStartIcon(this, reciterButton, R.drawable.ui_icon_microphone, 20);
         listenButton.setOnClickListener(v -> toggleListen());
         reciterButton.setOnClickListener(v -> chooseReciter());
         titleText.setOnClickListener(v -> startActivity(new Intent(this, SurahListActivity.class)));
@@ -256,12 +266,15 @@ public class PageReaderActivity extends BaseActivity {
         int theme = prefs.pageTheme();
         boolean muq = prefs.muqattaatUthmani();
         if (adapter != null && (theme != appliedTheme || muq != appliedMuq
-                || prefs.pageFontPercent() != appliedFont || prefs.kashida() != appliedKashida || prefs.exactLayout() != appliedExact)) {
+                || prefs.pageFontPercent() != appliedFont
+                || prefs.quranLineSpacingPercent() != appliedSpacing
+                || prefs.kashida() != appliedKashida || prefs.exactLayout() != appliedExact)) {
             adapter.notifyDataSetChanged();
         }
         appliedTheme = theme;
         appliedMuq = muq;
         appliedFont = prefs.pageFontPercent();
+        appliedSpacing = prefs.quranLineSpacingPercent();
         appliedKashida = prefs.kashida();
         appliedExact = prefs.exactLayout();
     }
@@ -487,6 +500,9 @@ public class PageReaderActivity extends BaseActivity {
     }
 
     private boolean startCurl(int dir) {
+        if (Motion.reduced(this)) {
+            return false;
+        }
         int pos = pager.getCurrentItem();
         int other = pos + dir;
         if (other < 0 || other >= MushafMeta.PAGES) {
@@ -518,6 +534,9 @@ public class PageReaderActivity extends BaseActivity {
         curl.finish(complete, done -> {
             if (complete) {
                 pager.setCurrentItem(target, false);
+                if (prefs.haptics()) {
+                    curl.performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK);
+                }
             }
             curl.post(() -> curl.end());
             curling = false;
@@ -609,10 +628,12 @@ public class PageReaderActivity extends BaseActivity {
         flipSound = soundPool.load(this, R.raw.page_flip, 1);
         Button soundButton = findViewById(R.id.btn_sound);
         soundButton.setText(prefs.pageSound() ? R.string.sound_on : R.string.sound_off);
+        renderSoundIcon(soundButton);
         soundButton.setOnClickListener(v -> {
             boolean on = !prefs.pageSound();
             prefs.savePageSound(on);
             soundButton.setText(on ? R.string.sound_on : R.string.sound_off);
+            renderSoundIcon(soundButton);
         });
         pager.registerOnPageChangeCallback(new ViewPager2.OnPageChangeCallback() {
             @Override
@@ -740,9 +761,17 @@ public class PageReaderActivity extends BaseActivity {
         listenButton.setEnabled(reciter != null);
     }
 
+    private void renderSoundIcon(Button button) {
+        // The supplied board contains a volume symbol but no muted-speaker variant;
+        // the button's localized on/off label conveys the actual state.
+        UiAssets.setStartIcon(this, button, R.drawable.ui_icon_volume, 16);
+    }
+
     private void renderListenButton() {
         boolean playing = controller != null && controller.isPlaying();
         listenButton.setText(playing ? R.string.listen_pause : R.string.listen_play);
+        UiAssets.setStartIcon(this, listenButton,
+                playing ? R.drawable.ui_icon_pause : R.drawable.ui_icon_headphones, 20);
     }
 
     private void toggleListen() {
@@ -847,7 +876,7 @@ public class PageReaderActivity extends BaseActivity {
         playAyah = ayah;
         int newPage = surah == 0 ? 0 : meta.pageOf(surah, ayah);
         if (newPage > 0 && newPage != currentPage && (oldPage == 0 || oldPage == currentPage)) {
-            pager.setCurrentItem(newPage - 1, true);
+            pager.setCurrentItem(newPage - 1, !Motion.reduced(this));
         }
         if (oldPage > 0 && oldPage != newPage) {
             adapter.notifyItemChanged(oldPage - 1);
@@ -896,6 +925,19 @@ public class PageReaderActivity extends BaseActivity {
                     setMenuOpen(false);
                 })
                 .show();
+    }
+
+    private void openNotesEditor() {
+        int surah = selSurah > 0 && selAyah > 0 ? selSurah : 0;
+        int ayah = surah > 0 ? selAyah : 0;
+        Intent intent = new Intent(this, NotesActivity.class);
+        if (surah > 0) {
+            intent.putExtra(ReaderActivity.EXTRA_SURAH, surah);
+            intent.putExtra(ReaderActivity.EXTRA_AYAH, ayah);
+        }
+        intent.putExtra(NotesActivity.EXTRA_CREATE, true);
+        setMenuOpen(false);
+        startActivity(intent);
     }
 
     private void clearSelection() {
@@ -1271,6 +1313,7 @@ public class PageReaderActivity extends BaseActivity {
             boolean exact = lines != null && !quizMode && prefs.exactLayout();
             int count = exact ? lines.page(position + 1).size() : 0;
             holder.text.setExactLines(exact, count, count >= 15 ? 15 : 10);
+            holder.text.setLineSpacingScale(prefs.quranLineSpacingPercent() / 100f);
             holder.text.setText(exact
                     ? buildExactPage(position + 1, holder.text, theme, prefs.muqattaatUthmani())
                     : buildPage(position + 1, holder.text, theme, prefs.muqattaatUthmani()));

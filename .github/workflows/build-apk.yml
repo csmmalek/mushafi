@@ -2,7 +2,7 @@ name: Build and test
 
 on:
   push:
-    branches: [build-apk, stage-3, stage-4, stage-5, stage-6, stage-7, stage-8, stage-9, stage-10, stage-11, stage-12, stage-13, stage-14, stage-15, stage-16, stage-17, stage-18, stage-19, stage-20, stage-21, stage-22, stage-23, stage-24, stage-25, stage-26, stage-27, stage-28, stage-29, stage-30, stage-31, stage-32, main]
+    branches: [arena/5a26f2e5-mushafi, build-apk, stage-3, stage-4, stage-5, stage-6, stage-7, stage-8, stage-9, stage-10, stage-11, stage-12, stage-13, stage-14, stage-15, stage-16, stage-17, stage-18, stage-19, stage-20, stage-21, stage-22, stage-23, stage-24, stage-25, stage-26, stage-27, stage-28, stage-29, stage-30, stage-31, stage-32, main]
   workflow_dispatch:
 
 jobs:
@@ -19,7 +19,7 @@ jobs:
       - name: Install Android SDK packages
         run: |
           yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
-          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-35" "platforms;android-36" "build-tools;35.0.0" "build-tools;36.0.0"
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-35" "platforms;android-36" "build-tools;34.0.0" "build-tools;35.0.0" "build-tools;36.0.0"
 
       - uses: gradle/actions/setup-gradle@v4
         with:
@@ -29,10 +29,35 @@ jobs:
         run: gradle wrapper --gradle-version 8.9
 
       - name: Unit tests
-        run: ./gradlew :app:testDebugUnitTest --no-daemon
+        shell: bash
+        run: |
+          set +e
+          ./gradlew :app:testDebugUnitTest --no-daemon > "$RUNNER_TEMP/unit-test.log" 2>&1
+          status=$?
+          cat "$RUNNER_TEMP/unit-test.log"
+          if [[ "$status" -ne 0 ]]; then
+            diagnostics="$(grep -A 6 -B 1 'error:' "$RUNNER_TEMP/unit-test.log" | head -n 50 || true)"
+            if [[ -z "$diagnostics" ]]; then diagnostics="$(tail -n 24 "$RUNNER_TEMP/unit-test.log")"; fi
+            summary="$(printf '%s' "$diagnostics" | tr '\n' ' ' | sed 's/%/%25/g; s/\r/%0D/g')"
+            echo "::error title=Gradle unit tests failed::$summary"
+          fi
+          exit "$status"
 
       - name: Build debug APK
-        run: ./gradlew :app:assembleDebug --no-daemon
+        if: always()
+        shell: bash
+        run: |
+          set +e
+          ./gradlew :app:assembleDebug --no-daemon > "$RUNNER_TEMP/apk-build.log" 2>&1
+          status=$?
+          cat "$RUNNER_TEMP/apk-build.log"
+          if [[ "$status" -ne 0 ]]; then
+            diagnostics="$(grep -A 6 -B 1 'error:' "$RUNNER_TEMP/apk-build.log" | head -n 50 || true)"
+            if [[ -z "$diagnostics" ]]; then diagnostics="$(tail -n 24 "$RUNNER_TEMP/apk-build.log")"; fi
+            summary="$(printf '%s' "$diagnostics" | tr '\n' ' ' | sed 's/%/%25/g; s/\r/%0D/g')"
+            echo "::error title=APK build failed::$summary"
+          fi
+          exit "$status"
 
       - name: Build unsigned release bundle
         run: ./gradlew :app:bundleRelease --no-daemon
@@ -51,6 +76,8 @@ jobs:
           path: app/build/reports/tests/testDebugUnitTest/
 
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: mushafi-debug-apk
           path: app/build/outputs/apk/debug/*.apk
+          if-no-files-found: warn

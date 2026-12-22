@@ -85,7 +85,7 @@ public class QiblaActivity extends BaseActivity implements SensorEventListener {
         double diff = QiblaMath.delta(smoothed, (float) qibla);
         boolean aligned = Math.abs(diff) <= 3;
         view.set(smoothed, (float) qibla, aligned);
-        if (aligned && !wasAligned) {
+        if (aligned && !wasAligned && new ReadingPrefs(this).haptics()) {
             Vibrator v = getSystemService(Vibrator.class);
             if (v != null && v.hasVibrator()) {
                 v.vibrate(VibrationEffect.createOneShot(40, VibrationEffect.DEFAULT_AMPLITUDE));
