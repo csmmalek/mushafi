@@ -8,7 +8,6 @@ import android.view.ViewGroup;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
-import androidx.core.content.ContextCompat;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.csm.mushafi.data.AyahEntity;
@@ -22,6 +21,9 @@ final class AyahAdapter extends RecyclerView.Adapter<AyahAdapter.Holder> {
 
     private final List<AyahEntity> ayahs = new ArrayList<>();
     private int fontSp;
+    private int lineSpacingPercent;
+    private int ink;
+    private int highlight;
     private int selectedAyah;
     private OnAyahClick clickListener;
 
@@ -49,8 +51,11 @@ final class AyahAdapter extends RecyclerView.Adapter<AyahAdapter.Holder> {
         return null;
     }
 
-    AyahAdapter(int fontSp) {
+    AyahAdapter(int fontSp, int lineSpacingPercent, int ink, int highlight) {
         this.fontSp = fontSp;
+        this.lineSpacingPercent = lineSpacingPercent;
+        this.ink = ink;
+        this.highlight = highlight;
     }
 
     void setAyahs(List<AyahEntity> items) {
@@ -68,6 +73,7 @@ final class AyahAdapter extends RecyclerView.Adapter<AyahAdapter.Holder> {
     @Override
     public Holder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
         View v = LayoutInflater.from(parent.getContext()).inflate(R.layout.item_ayah, parent, false);
+        v.findViewById(R.id.ayah_text).setTag(R.id.ui_typography_skip, Boolean.TRUE);
         return new Holder(v);
     }
 
@@ -75,11 +81,11 @@ final class AyahAdapter extends RecyclerView.Adapter<AyahAdapter.Holder> {
     public void onBindViewHolder(@NonNull Holder holder, int position) {
         AyahEntity a = ayahs.get(position);
         holder.text.setTextSize(TypedValue.COMPLEX_UNIT_SP, fontSp);
+        holder.text.setLineSpacing(0f, 1.35f * lineSpacingPercent / 100f);
+        holder.text.setTextColor(ink);
         holder.text.setText(a.text + "\u00A0﴿" + ArabicDigits.format(a.ayah) + "﴾");
         boolean selected = a.ayah == selectedAyah;
-        holder.text.setBackgroundColor(selected
-                ? ContextCompat.getColor(holder.text.getContext(), R.color.gold_soft)
-                : Color.TRANSPARENT);
+        holder.text.setBackgroundColor(selected ? highlight : Color.TRANSPARENT);
         holder.text.setOnClickListener(v -> {
             if (clickListener != null) {
                 clickListener.onAyahClick(a.ayah);

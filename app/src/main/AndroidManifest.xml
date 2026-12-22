@@ -47,6 +47,9 @@
             android:name=".BookmarksActivity"
             android:exported="false" />
         <activity
+            android:name=".NotesActivity"
+            android:exported="false" />
+        <activity
             android:name=".SearchActivity"
             android:exported="false" />
         <activity
@@ -116,6 +119,12 @@
                 android:name="android.support.FILE_PROVIDER_PATHS"
                 android:resource="@xml/update_paths" />
         </provider>
+        <activity
+            android:name=".status.StatusShareActivity"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:noHistory="true"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
         <activity
             android:name=".AdhanActivity"
             android:exported="false" />

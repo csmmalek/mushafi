@@ -8,3 +8,5 @@ app/build/
 *.aab
 *.jks
 *.keystore
+__pycache__/
+*.py[cod]

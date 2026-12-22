@@ -19,6 +19,7 @@ import androidx.dynamicanimation.animation.SpringForce;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.csm.mushafi.R;
+import com.csm.mushafi.ReadingPrefs;
 
 /** مركز الحركة: نوابض طبيعية، ظهور متتابع، واحترام تفضيل تقليل الحركة وتوفير الطاقة. */
 public final class Motion {
@@ -33,7 +34,7 @@ public final class Motion {
     public static boolean reduced(Context c) {
         float scale = Settings.Global.getFloat(c.getContentResolver(), Settings.Global.ANIMATOR_DURATION_SCALE, 1f);
         PowerManager pm = c.getSystemService(PowerManager.class);
-        return scale == 0f || (pm != null && pm.isPowerSaveMode());
+        return scale == 0f || (pm != null && pm.isPowerSaveMode()) || ReadingPrefs.reduceMotion(c);
     }
 
     private static SpringAnimation spring(View v, DynamicAnimation.ViewProperty prop, float to, float stiffness, float damping) {
@@ -81,6 +82,8 @@ public final class Motion {
         if (root instanceof ScrollView && ((ScrollView) root).getChildCount() > 0
                 && ((ScrollView) root).getChildAt(0) instanceof ViewGroup) {
             column = (ViewGroup) ((ScrollView) root).getChildAt(0);
+        } else if (root instanceof ViewGroup) {
+            column = (ViewGroup) root;
         }
         if (column == null) {
             return;

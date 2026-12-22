@@ -1,6 +1,5 @@
 package com.csm.mushafi.view;
 
-import android.animation.ValueAnimator;
 import android.graphics.Canvas;
 import android.graphics.ColorFilter;
 import android.graphics.Paint;
@@ -8,7 +7,8 @@ import android.graphics.PixelFormat;
 import android.graphics.RadialGradient;
 import android.graphics.Shader;
 import android.graphics.drawable.Drawable;
-import android.view.animation.LinearInterpolator;
+import android.os.Handler;
+import android.os.Looper;
 
 import androidx.annotation.NonNull;
 
@@ -21,8 +21,20 @@ public final class AmbientDrawable extends Drawable {
     private final RadialGradient unitA;
     private final RadialGradient unitB;
     private final android.graphics.Matrix m = new android.graphics.Matrix();
-    private ValueAnimator anim;
+    private final Handler handler = new Handler(Looper.getMainLooper());
+    private boolean running;
     private float t;
+    private final Runnable frame = new Runnable() {
+        @Override
+        public void run() {
+            if (!running) {
+                return;
+            }
+            t += 0.01f;
+            invalidateSelf();
+            handler.postDelayed(this, 100);
+        }
+    };
 
     private float[] starX;
     private float[] starY;
@@ -58,25 +70,17 @@ public final class AmbientDrawable extends Drawable {
     }
 
     public void start() {
-        if (anim != null) {
+        if (running) {
             return;
         }
-        anim = ValueAnimator.ofFloat(0f, (float) (Math.PI * 2));
-        anim.setDuration(40_000);
-        anim.setInterpolator(new LinearInterpolator());
-        anim.setRepeatCount(ValueAnimator.INFINITE);
-        anim.addUpdateListener(a -> {
-            t = (float) a.getAnimatedValue();
-            invalidateSelf();
-        });
-        anim.start();
+        running = true;
+        handler.removeCallbacks(frame);
+        handler.post(frame);
     }
 
     public void stop() {
-        if (anim != null) {
-            anim.cancel();
-            anim = null;
-        }
+        running = false;
+        handler.removeCallbacks(frame);
     }
 
     @Override

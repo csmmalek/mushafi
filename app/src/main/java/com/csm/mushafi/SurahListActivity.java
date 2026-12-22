@@ -43,6 +43,9 @@ public class SurahListActivity extends BaseActivity {
         Button tabSurah = findViewById(R.id.tab_surah);
         Button tabJuz = findViewById(R.id.tab_juz);
         Button tabHizb = findViewById(R.id.tab_hizb);
+        UiAssets.setStartIcon(this, tabSurah, R.drawable.ui_icon_mushaf, 18);
+        UiAssets.setStartIcon(this, tabJuz, R.drawable.ui_icon_grid, 18);
+        UiAssets.setStartIcon(this, tabHizb, R.drawable.ui_icon_list, 18);
         View indicator = findViewById(R.id.tab_indicator);
         indicator.post(() -> Motion.slideIndicator(indicator, tabSurah));
 

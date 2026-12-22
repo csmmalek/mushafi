@@ -4,12 +4,22 @@ import android.content.Context;
 import android.content.SharedPreferences;
 
 /** تفضيلات القراءة المحلية: آخر موضع، حجم الخط، ومدة الختمة. */
-final class ReadingPrefs {
+public final class ReadingPrefs {
     private static final String FILE = "mushafi_reading";
     private static final String KEY_SURAH = "last_surah";
     private static final String KEY_AYAH = "last_ayah";
     private static final String KEY_FONT = "font_sp";
     private static final String KEY_KHATMAH_DAYS = "khatmah_days";
+    private static final String KEY_UI_FONT = "ui_font";
+    private static final String KEY_UI_TEXT_PERCENT = "ui_text_percent";
+    private static final String KEY_QURAN_LINE_SPACING = "quran_line_spacing";
+    private static final String KEY_REDUCE_MOTION = "reduce_motion";
+    private static final String KEY_HAPTICS = "haptics_enabled";
+
+    static final int MIN_UI_TEXT_PERCENT = 85;
+    static final int MAX_UI_TEXT_PERCENT = 125;
+    static final int MIN_QURAN_LINE_SPACING = 80;
+    static final int MAX_QURAN_LINE_SPACING = 120;
 
     static final int DEFAULT_FONT = 24;
     static final int MIN_FONT = 16;
@@ -34,11 +44,65 @@ final class ReadingPrefs {
     }
 
     int fontSp() {
-        return prefs.getInt(KEY_FONT, DEFAULT_FONT);
+        return Math.max(MIN_FONT, Math.min(MAX_FONT, prefs.getInt(KEY_FONT, DEFAULT_FONT)));
     }
 
     void saveFontSp(int sp) {
         prefs.edit().putInt(KEY_FONT, Math.max(MIN_FONT, Math.min(MAX_FONT, sp))).apply();
+    }
+
+    /** حجم نص الواجهة بالنسبة المئوية؛ لا يطبّق على خط المصحف. */
+    int uiTextPercent() {
+        return Math.max(MIN_UI_TEXT_PERCENT,
+                Math.min(MAX_UI_TEXT_PERCENT, prefs.getInt(KEY_UI_TEXT_PERCENT, 100)));
+    }
+
+    void saveUiTextPercent(int percent) {
+        prefs.edit().putInt(KEY_UI_TEXT_PERCENT,
+                Math.max(MIN_UI_TEXT_PERCENT, Math.min(MAX_UI_TEXT_PERCENT, percent))).apply();
+    }
+
+    /** 0 = خط النظام، 1 = IBM Plex Sans Arabic. */
+    int uiFont() {
+        return Math.max(0, Math.min(1, prefs.getInt(KEY_UI_FONT, 0)));
+    }
+
+    void saveUiFont(int font) {
+        prefs.edit().putInt(KEY_UI_FONT, Math.max(0, Math.min(1, font))).apply();
+    }
+
+    /** تباعد أسطر القراءة الحرة؛ لا يغيّر تخطيط المصحف المطابق ذي الخمسة عشر سطراً. */
+    int quranLineSpacingPercent() {
+        return Math.max(MIN_QURAN_LINE_SPACING,
+                Math.min(MAX_QURAN_LINE_SPACING, prefs.getInt(KEY_QURAN_LINE_SPACING, 100)));
+    }
+
+    void saveQuranLineSpacingPercent(int percent) {
+        prefs.edit().putInt(KEY_QURAN_LINE_SPACING,
+                Math.max(MIN_QURAN_LINE_SPACING, Math.min(MAX_QURAN_LINE_SPACING, percent))).apply();
+    }
+
+    boolean reduceMotion() {
+        return prefs.getBoolean(KEY_REDUCE_MOTION, false);
+    }
+
+    void saveReduceMotion(boolean enabled) {
+        prefs.edit().putBoolean(KEY_REDUCE_MOTION, enabled).apply();
+    }
+
+    boolean haptics() {
+        return prefs.getBoolean(KEY_HAPTICS, true);
+    }
+
+    void saveHaptics(boolean enabled) {
+        prefs.edit().putBoolean(KEY_HAPTICS, enabled).apply();
+    }
+
+    /** تُستخدم من نظام الحركة دون إنشاء كائن تفضيلات لكل إطار. */
+    public static boolean reduceMotion(Context context) {
+        return context.getApplicationContext()
+                .getSharedPreferences(FILE, Context.MODE_PRIVATE)
+                .getBoolean(KEY_REDUCE_MOTION, false);
     }
 
     /** مقياس خط الصفحة بالنسبة المئوية (60–160)، 100 = الحجم الذي يملأ الصفحة. */

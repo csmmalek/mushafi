@@ -29,6 +29,9 @@ public interface DownloadDao {
     @Query("SELECT * FROM downloads ORDER BY createdAt, surah")
     List<DownloadEntity> all();
 
+    @Query("SELECT * FROM downloads WHERE server = :server")
+    List<DownloadEntity> forServer(String server);
+
     @Query("SELECT * FROM downloads WHERE server = :server AND state = 'COMPLETED'")
     List<DownloadEntity> completedFor(String server);
 

@@ -224,6 +224,14 @@
             android:layout_marginBottom="6dp"
             android:text="@string/reader_pick_ayah" />
 
+        <Button
+            android:id="@+id/btn_reader_notes"
+            style="@style/ChipButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="6dp"
+            android:text="@string/notes_add" />
+
         <TextView
             android:id="@+id/page_position"
             android:layout_width="match_parent"

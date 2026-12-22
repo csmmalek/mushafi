@@ -57,6 +57,9 @@ public interface QuranDao {
     @Query("UPDATE bookmarks SET label = :label WHERE id = :id")
     void renameBookmark(long id, String label);
 
+    @Query("UPDATE bookmarks SET label = :label, createdAt = :createdAt WHERE surah = :surah AND ayah = :ayah")
+    void updateBookmarkAtPosition(int surah, int ayah, String label, long createdAt);
+
     @Query("SELECT * FROM bookmarks ORDER BY surah, ayah")
     List<BookmarkEntity> allBookmarks();
 

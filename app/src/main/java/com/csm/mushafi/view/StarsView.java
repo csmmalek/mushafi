@@ -39,8 +39,7 @@ public class StarsView extends View {
     @Override
     protected void onAttachedToWindow() {
         super.onAttachedToWindow();
-        running = true;
-        postInvalidateOnAnimation();
+        updateRunning();
     }
 
     @Override
@@ -50,15 +49,38 @@ public class StarsView extends View {
     }
 
     @Override
+    protected void onWindowVisibilityChanged(int visibility) {
+        super.onWindowVisibilityChanged(visibility);
+        updateRunning();
+    }
+
+    @Override
+    protected void onVisibilityChanged(View changedView, int visibility) {
+        super.onVisibilityChanged(changedView, visibility);
+        updateRunning();
+    }
+
+    private void updateRunning() {
+        boolean shouldRun = isAttachedToWindow() && isShown()
+                && getWindowVisibility() == VISIBLE && !Motion.reduced(getContext());
+        if (running != shouldRun) {
+            running = shouldRun;
+            if (running) {
+                postInvalidate();
+            }
+        }
+    }
+
+    @Override
     protected void onDraw(Canvas canvas) {
-        double t = System.currentTimeMillis() / 1000.0;
+        double t = running ? System.currentTimeMillis() / 1000.0 : 0;
         for (int i = 0; i < N; i++) {
             float a = (float) (0.5 + 0.5 * Math.sin(t * 1.3 + phase[i]));
             paint.setAlpha((int) (40 + 150 * a));
             canvas.drawCircle(x[i] * getWidth(), y[i] * getHeight(), r[i] * (0.7f + 0.5f * a), paint);
         }
         if (running) {
-            postInvalidateOnAnimation();
+            postInvalidateDelayed(100);
         }
     }
 }

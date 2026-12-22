@@ -70,7 +70,7 @@ public class DownloadsActivity extends BaseActivity {
         boolean canRetry = DownloadEntity.FAILED.equals(item.state) || DownloadEntity.PAUSED.equals(item.state);
         boolean running = DownloadEntity.RUNNING.equals(item.state) || DownloadEntity.QUEUED.equals(item.state);
         if (DownloadEntity.COMPLETED.equals(item.state)) {
-            labels = new String[]{getString(R.string.download_delete)};
+            labels = new String[]{getString(R.string.download_play), getString(R.string.download_delete)};
         } else if (running) {
             labels = new String[]{getString(R.string.download_pause), getString(R.string.download_delete)};
         } else if (canRetry) {
@@ -82,6 +82,17 @@ public class DownloadsActivity extends BaseActivity {
                 .setTitle(SurahNames.title(this, item.surah))
                 .setItems(labels, (d, which) -> {
                     String label = labels[which];
+                    if (label.equals(getString(R.string.download_play))) {
+                        android.content.Intent play = new android.content.Intent(this,
+                                com.csm.mushafi.playback.PlayerActivity.class);
+                        play.putExtra(com.csm.mushafi.playback.PlayerActivity.EXTRA_RECITER, item.reciterName);
+                        play.putExtra(com.csm.mushafi.playback.PlayerActivity.EXTRA_MOSHAF, item.moshafName);
+                        play.putExtra(com.csm.mushafi.playback.PlayerActivity.EXTRA_SERVER, item.server);
+                        play.putExtra(com.csm.mushafi.playback.PlayerActivity.EXTRA_SURAHS, new int[]{item.surah});
+                        play.putExtra(com.csm.mushafi.playback.PlayerActivity.EXTRA_START_INDEX, 0);
+                        startActivity(play);
+                        return;
+                    }
                     io.execute(() -> {
                         if (label.equals(getString(R.string.download_delete))) {
                             dao.delete(item.id);

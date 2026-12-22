@@ -32,6 +32,7 @@ public class FitPageTextView extends AppCompatTextView {
     private CharSequence source;
     private boolean kashidaEnabled = true;
     private float fontScale = 1f;
+    private float lineSpacingScale = 1f;
     private int viewportHeight;
     private View.OnLayoutChangeListener parentListener;
     private boolean exact;
@@ -44,6 +45,15 @@ public class FitPageTextView extends AppCompatTextView {
         float clamped = Math.max(0.6f, Math.min(1.6f, scale));
         if (clamped != fontScale) {
             fontScale = clamped;
+            fit();
+        }
+    }
+
+    /** تباعد إضافي للعرض الحر فقط؛ وضع الأسطر المطابق يحتفظ بارتفاع الخانات الثابت. */
+    public void setLineSpacingScale(float scale) {
+        float clamped = Math.max(0.8f, Math.min(1.2f, scale));
+        if (Math.abs(clamped - lineSpacingScale) > 0.001f) {
+            lineSpacingScale = clamped;
             fit();
         }
     }
@@ -141,7 +151,7 @@ public class FitPageTextView extends AppCompatTextView {
         return StaticLayout.Builder.obtain(text, 0, text.length(), paint, width)
                 .setAlignment(Layout.Alignment.ALIGN_NORMAL)
                 .setTextDirection(TextDirectionHeuristics.RTL)
-                .setLineSpacing(extra, LINE_MULT)
+                .setLineSpacing(extra, LINE_MULT * lineSpacingScale)
                 .setJustificationMode(justify ? Layout.JUSTIFICATION_MODE_INTER_WORD
                         : Layout.JUSTIFICATION_MODE_NONE)
                 .setBreakStrategy(getBreakStrategy())
@@ -194,7 +204,7 @@ public class FitPageTextView extends AppCompatTextView {
         }
         fitting = true;
         setTextSize(TypedValue.COMPLEX_UNIT_PX, lo);
-        setLineSpacing(extra, LINE_MULT);
+        setLineSpacing(extra, LINE_MULT * lineSpacingScale);
         CharSequence shown = kashidaEnabled ? stretched(text, lo, extra, width) : text;
         if (shown != getText()) {
             super.setText(shown, BufferType.SPANNABLE);

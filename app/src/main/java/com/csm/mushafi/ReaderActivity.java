@@ -3,6 +3,7 @@ package com.csm.mushafi;
 import android.content.ClipData;
 import android.content.ClipboardManager;
 import android.content.Intent;
+import android.graphics.drawable.GradientDrawable;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
@@ -19,6 +20,7 @@ import com.csm.mushafi.data.AyahEntity;
 import com.csm.mushafi.data.BookmarkEntity;
 import com.csm.mushafi.data.QuranRepository;
 import com.csm.mushafi.quran.ArabicDigits;
+import com.csm.mushafi.view.PageTheme;
 
 import java.util.List;
 import java.util.concurrent.ExecutorService;
@@ -78,11 +80,20 @@ public class ReaderActivity extends BaseActivity {
         selectionText = findViewById(R.id.selection_text);
         findViewById(R.id.btn_copy_ayah).setOnClickListener(v -> copySelectedAyah());
         findViewById(R.id.btn_bookmark_ayah).setOnClickListener(v -> bookmarkSelectedAyah());
+        findViewById(R.id.btn_note_ayah).setOnClickListener(v -> createNoteForSelectedAyah());
         findViewById(R.id.btn_clear_selection).setOnClickListener(v -> selectAyah(0));
         list = findViewById(R.id.ayah_list);
+        PageTheme pageTheme = PageTheme.of(prefs.pageTheme());
+        GradientDrawable pageSurface = new GradientDrawable();
+        pageSurface.setColor(pageTheme.paper);
+        pageSurface.setStroke(Math.round(4 * getResources().getDisplayMetrics().density), pageTheme.frame);
+        list.setBackground(pageSurface);
         layout = new LinearLayoutManager(this);
         list.setLayoutManager(layout);
 
+        UiAssets.setStartIcon(this, (Button) findViewById(R.id.btn_bookmark), R.drawable.ui_icon_bookmark, 18);
+        UiAssets.setStartIcon(this, prevSurah, R.drawable.ui_icon_back, 18);
+        UiAssets.setStartIcon(this, nextSurah, R.drawable.ui_icon_forward, 18);
         findViewById(R.id.btn_back).setOnClickListener(v -> finish());
         findViewById(R.id.btn_bookmark).setOnClickListener(v -> saveBookmark());
         fontMinus.setOnClickListener(v -> changeFont(-2));
@@ -93,7 +104,8 @@ public class ReaderActivity extends BaseActivity {
         nextSurah.setEnabled(surah < QuranRepository.SURAH_TOTAL);
 
         titleText.setText(R.string.app_name);
-        adapter = new AyahAdapter(prefs.fontSp());
+        adapter = new AyahAdapter(prefs.fontSp(), prefs.quranLineSpacingPercent(),
+                pageTheme.ink, pageTheme.highlight);
         adapter.setOnAyahClick(this::selectAyah);
         list.setAdapter(adapter);
         list.addOnScrollListener(new RecyclerView.OnScrollListener() {
@@ -163,6 +175,18 @@ public class ReaderActivity extends BaseActivity {
         if (selectedAyah > 0) {
             bookmarkAyah(selectedAyah);
         }
+    }
+
+    private void createNoteForSelectedAyah() {
+        if (selectedAyah < 1) {
+            Toast.makeText(this, R.string.notes_reference_unavailable, Toast.LENGTH_SHORT).show();
+            return;
+        }
+        Intent intent = new Intent(this, NotesActivity.class);
+        intent.putExtra(EXTRA_SURAH, surah);
+        intent.putExtra(EXTRA_AYAH, selectedAyah);
+        intent.putExtra(NotesActivity.EXTRA_CREATE, true);
+        startActivity(intent);
     }
 
     private void bookmarkAyah(int ayah) {
