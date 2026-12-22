@@ -58,10 +58,10 @@
     <style name="Theme.Mushafi.Emerald" parent="Theme.Mushafi">
         <item name="appBackground">@drawable/bg_app_emerald</item>
         <item name="android:windowBackground">@drawable/bg_app_emerald</item>
-        <item name="glassTop">#24FFFFFF</item>
-        <item name="glassBottom">#0FFFFFFF</item>
+        <item name="glassTop">#FF164A3B</item>
+        <item name="glassBottom">#FF0A2C24</item>
         <item name="glassStroke">#4DE2C28B</item>
-        <item name="glassGloss">#14FFFFFF</item>
+        <item name="glassGloss">#00FFFFFF</item>
         <item name="textPrimary">#F6EFE0</item>
         <item name="textMuted">#A9BDBA</item>
         <item name="accent">#E2C28B</item>
@@ -75,10 +75,10 @@
     <style name="Theme.Mushafi.Ramadan" parent="Theme.Mushafi">
         <item name="appBackground">@drawable/bg_app_ramadan</item>
         <item name="android:windowBackground">@drawable/bg_app_ramadan</item>
-        <item name="glassTop">#661E9A6A</item>
-        <item name="glassBottom">#40063A2A</item>
+        <item name="glassTop">#FF176246</item>
+        <item name="glassBottom">#FF0A3828</item>
         <item name="glassStroke">#E0E2B84F</item>
-        <item name="glassGloss">#2EFFFFFF</item>
+        <item name="glassGloss">#00FFFFFF</item>
         <item name="textPrimary">#FFF6E0</item>
         <item name="textMuted">#B9D4C4</item>
         <item name="accent">#F0C85A</item>
@@ -92,10 +92,10 @@
     <style name="Theme.Mushafi.Night" parent="Theme.Mushafi">
         <item name="appBackground">@drawable/bg_app_night</item>
         <item name="android:windowBackground">@drawable/bg_app_night</item>
-        <item name="glassTop">#2EFFFFFF</item>
-        <item name="glassBottom">#0DFFFFFF</item>
+        <item name="glassTop">#FF1A1D2B</item>
+        <item name="glassBottom">#FF0C0F18</item>
         <item name="glassStroke">#55AAB4FF</item>
-        <item name="glassGloss">#26FFFFFF</item>
+        <item name="glassGloss">#00FFFFFF</item>
         <item name="textPrimary">#ECEEF5</item>
         <item name="textMuted">#9AA0B4</item>
         <item name="accent">#AEBBFF</item>
@@ -109,10 +109,10 @@
     <style name="Theme.Mushafi.Sapphire" parent="Theme.Mushafi">
         <item name="appBackground">@drawable/bg_app_sapphire</item>
         <item name="android:windowBackground">@drawable/bg_app_sapphire</item>
-        <item name="glassTop">#26FFFFFF</item>
-        <item name="glassBottom">#10FFFFFF</item>
+        <item name="glassTop">#FF17396B</item>
+        <item name="glassBottom">#FF0A1D4A</item>
         <item name="glassStroke">#668CC8FF</item>
-        <item name="glassGloss">#14FFFFFF</item>
+        <item name="glassGloss">#00FFFFFF</item>
         <item name="textPrimary">#EEF4FF</item>
         <item name="textMuted">#A9B9D6</item>
         <item name="accent">#8CC8FF</item>
@@ -126,10 +126,10 @@
     <style name="Theme.Mushafi.Amber" parent="Theme.Mushafi">
         <item name="appBackground">@drawable/bg_app_amber</item>
         <item name="android:windowBackground">@drawable/bg_app_amber</item>
-        <item name="glassTop">#26FFFFFF</item>
-        <item name="glassBottom">#10FFFFFF</item>
+        <item name="glassTop">#FF5A321C</item>
+        <item name="glassBottom">#FF2A1209</item>
         <item name="glassStroke">#66FFC27A</item>
-        <item name="glassGloss">#14FFFFFF</item>
+        <item name="glassGloss">#00FFFFFF</item>
         <item name="textPrimary">#FFF2E4</item>
         <item name="textMuted">#D9BFA8</item>
         <item name="accent">#FFC27A</item>
@@ -143,10 +143,10 @@
     <style name="Theme.Mushafi.Pearl" parent="Theme.Mushafi">
         <item name="appBackground">@drawable/bg_app_pearl</item>
         <item name="android:windowBackground">@drawable/bg_app_pearl</item>
-        <item name="glassTop">#CCFFFFFF</item>
-        <item name="glassBottom">#80FFFFFF</item>
+        <item name="glassTop">#FFF6FAF7</item>
+        <item name="glassBottom">#FFE4ECE7</item>
         <item name="glassStroke">#661C6B50</item>
-        <item name="glassGloss">#99FFFFFF</item>
+        <item name="glassGloss">#00FFFFFF</item>
         <item name="textPrimary">#12372A</item>
         <item name="textMuted">#4F6A5F</item>
         <item name="accent">#1C6B50</item>

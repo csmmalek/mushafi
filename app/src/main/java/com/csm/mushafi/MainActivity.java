@@ -79,7 +79,7 @@ public class MainActivity extends BaseActivity {
         UiAssets.setStartIcon(this, (Button) findViewById(R.id.btn_stats), R.drawable.ui_icon_trophy, 22);
         UiAssets.setStartIcon(this, btnSettings, R.drawable.ui_icon_settings, 22);
         UiAssets.setStartIcon(this, (Button) findViewById(R.id.btn_help), R.drawable.ui_icon_check, 22);
-        UiAssets.setTopIcon(this, (Button) findViewById(R.id.nav_home), R.drawable.ui_icon_home, 20);
+        UiAssets.setTopIcon(this, (Button) findViewById(R.id.nav_home), R.drawable.gl_home, 34);
         UiAssets.setTopIcon(this, (Button) findViewById(R.id.nav_quran), R.drawable.ui_icon_mushaf, 20);
         UiAssets.setTopIcon(this, (Button) findViewById(R.id.nav_recitations), R.drawable.ui_icon_headphones, 20);
         UiAssets.setTopIcon(this, (Button) findViewById(R.id.nav_adhkar), R.drawable.ui_icon_beads, 20);

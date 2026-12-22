@@ -93,15 +93,6 @@
         </FrameLayout>
 
         <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:gravity="center"
-            android:text="@string/app_tagline"
-            android:textColor="?attr/textMuted"
-            android:textSize="14sp" />
-
-        <TextView
             android:id="@+id/status_text"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -260,16 +251,6 @@
             </LinearLayout>
         </LinearLayout>
 
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="24dp"
-            android:gravity="start"
-            android:text="@string/home_quick_access"
-            android:textColor="?attr/accent"
-            android:textSize="16sp"
-            android:textStyle="bold" />
-
         <HorizontalScrollView
             android:id="@+id/main_carousel"
             android:layout_width="match_parent"
@@ -407,15 +388,6 @@
                     android:text="@string/ayah_day_share" />
             </LinearLayout>
         </LinearLayout>
-
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="32dp"
-            android:gravity="center"
-            android:text="@string/verification_notice"
-            android:textColor="?attr/accent"
-            android:textSize="12sp" />
     </LinearLayout>
 </ScrollView>
 
