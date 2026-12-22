@@ -383,10 +383,10 @@ public class MainActivity extends BaseActivity {
         });
     }
 
-    /** عند التمرير يخفت رأس المسجد ويتحرك أبطأ من المحتوى فيتقلص تدريجياً. */
+    /** عند التمرير تخفت زينة المسجد وتتحرك أبطأ من المحتوى ثم تتقلص تدريجياً. */
     private void setupHeaderCollapse() {
         final View bar = findViewById(R.id.ornament_bar);
-        final float range = 170 * getResources().getDisplayMetrics().density;
+        final float range = 144 * getResources().getDisplayMetrics().density;
         ((android.widget.ScrollView) findViewById(R.id.main_scroll)).setOnScrollChangeListener((v, x, y, ox, oy) -> {
             if (reducedMotion) {
                 bar.setTranslationY(0f);
@@ -563,7 +563,7 @@ public class MainActivity extends BaseActivity {
             card.setRotationY((cardCenter < center ? 1 : -1) * 10f * distance);
             card.setCameraDistance(9000f);
             card.setTranslationZ((1f - distance) * 8f);
-            card.setAlpha(Math.max(0.58f, 1f - 0.32f * distance));
+            card.setAlpha(1f);
         }
     }
 
@@ -709,6 +709,7 @@ public class MainActivity extends BaseActivity {
     private void loadQuran() {
         setQuranControlsEnabled(false);
         btnRetry.setVisibility(View.GONE);
+        statusText.setVisibility(View.VISIBLE);
         statusText.setText(R.string.quran_loading);
         quranProgress.setVisibility(Motion.reduced(this) ? View.GONE : View.VISIBLE);
 
@@ -716,7 +717,7 @@ public class MainActivity extends BaseActivity {
             try {
                 new QuranRepository(getApplicationContext()).verifyAndImportIfNeeded();
                 main.post(() -> {
-                    statusText.setText(R.string.quran_ready);
+                    statusText.setVisibility(View.GONE);
                     quranProgress.setVisibility(View.GONE);
                     setQuranControlsEnabled(true);
                     showAyahOfDay();
@@ -732,6 +733,7 @@ public class MainActivity extends BaseActivity {
     private void showError(String message) {
         main.post(() -> {
             statusText.setText(message);
+            statusText.setVisibility(View.VISIBLE);
             quranProgress.setVisibility(View.GONE);
             btnRetry.setVisibility(View.VISIBLE);
             setQuranControlsEnabled(false);

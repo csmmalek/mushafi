@@ -548,6 +548,15 @@
                 android:textColor="?attr/textPrimary"
                 android:textSize="14sp"
                 android:lineSpacingMultiplier="1.4" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:text="@string/verification_notice"
+                android:textColor="?attr/accent"
+                android:textSize="12sp"
+                android:lineSpacingMultiplier="1.3" />
     
         </LinearLayout>
         <TextView

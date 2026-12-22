@@ -2,8 +2,6 @@
 <resources>
     <string name="app_name">مصحفي</string>
     <string name="app_title">مصحفي</string>
-    <string name="app_tagline">رفيقك في القرآن الكريم ... دائماً وأبداً</string>
-    <string name="home_quick_access">وصول سريع</string>
     <string name="btn_continue">متابعة القراءة</string>
     <string name="home_start_reading">ابدأ القراءة</string>
     <string name="home_continue_accessibility">%1$s، %2$s</string>
@@ -15,7 +13,6 @@
     <string name="btn_retry">إعادة المحاولة</string>
     <string name="btn_back">رجوع</string>
     <string name="quran_loading">جارٍ التحقق من النص القرآني...</string>
-    <string name="quran_ready">تم التحقق من بنية النص واستيراده.</string>
     <string name="quran_error_generic">تعذّر تجهيز النص القرآني. أعد المحاولة.</string>
     <string name="verification_notice">تنبيه: تم التحقق من بنية النص (6236 آية، 114 سورة)، لكن المقارنة الحرفية مع المرجع الرسمي لم تكتمل. النص غير معتمد للإنتاج بعد.</string>
     <string name="index_title">القرآن الكريم</string>
